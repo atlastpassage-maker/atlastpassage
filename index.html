@@ -9565,5 +9565,9 @@ renderUnclaimed();
 renderSenderRequests();
 renderRouteWait(); updateStickySee(); initLocExample(); initCookieBanner();
 </script>
+<script>
+/* Deep links (e.g. from email footers): atlastpassage.com/#terms, #privacy, #legal, #cookies */
+(function(){function openHash(){var h=(location.hash||"").replace(/^#/,"");var map={terms:"terms",privacy:"privacy",cookies:"cookies",legal:"legal",notice:"legal"};if(map[h]&&typeof showView==="function"){showView(map[h]);}}window.addEventListener("load",openHash);window.addEventListener("hashchange",openHash);})();
+</script>
 </body>
 </html>
