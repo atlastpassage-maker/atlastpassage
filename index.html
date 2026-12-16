@@ -9203,6 +9203,16 @@ function prefillQuoteForm(){
   if(q.weight && q.weight<=30) setIfUntouched("qWeight",q.weight);
   if($("qCurrency")) $("qCurrency").value=state.currency;
 }
+function fallbackQuoteTotal(fromCode,toCode,fromCity,toCity,w,sepa){
+  /* The request form can be used without running the priced search first.
+     In that case there is no selected carrier, so price the cheapest
+     listing for the same cities (else the same countries), like runQuote. */
+  var exact=LISTINGS.filter(function(c){ return c.fromCity===fromCity && c.toCity===toCity; });
+  var matches=exact.length ? exact : LISTINGS.filter(function(c){ return c.from===fromCode && c.to===toCode; });
+  if(!matches.length) return null;
+  matches.sort(function(a,b){ return senderTotal(a,w,sepa)-senderTotal(b,w,sepa); });
+  return Math.round(senderTotal(matches[0],w,sepa)*100)/100;
+}
 function quoteEurTotal(payload){
   var c=state.selected, q=state.lastQuote;
   if(!c || !q) return null;
@@ -9310,6 +9320,7 @@ function submitQuoteNative(e){
     eur_total:null
   };
   payload.eur_total=quoteEurTotal(payload);
+  if(payload.eur_total==null) payload.eur_total=fallbackQuoteTotal(fromCode,toCode,fromCity,toCity,weight,payment==="sepa");
   nativeQuoteSending=true; nativeQuoteResult=null; renderQuoteResult(false); updateQuoteSubmit();
   supabaseInsert("/rest/v1/quote_requests",payload).then(function(){
     /* return=minimal returns no row; the payload, including the reference
