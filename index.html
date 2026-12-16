@@ -1575,6 +1575,11 @@ html.assistant-open,html.assistant-open body{overflow:hidden}
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center}
 .op-mini h2{font-size:1.3rem;line-height:1.25}
 .op-mini p{color:var(--grey);margin:6px 0 0;line-height:1.55}
+.launch-offer{max-width:860px;margin:0 auto 22px;background:#fff;border:2px solid var(--terra);
+  border-radius:18px;box-shadow:var(--shadow);padding:18px 22px;text-align:start}
+.launch-offer h3{font-size:1.15rem;line-height:1.3}
+.launch-offer .launch-note{color:var(--grey);margin:4px 0 10px;line-height:1.5;font-size:.95rem}
+.launch-offer .trial-points{margin:0}
 @media(max-width:900px){
   .op-grid{grid-template-columns:1fr}
   .op-offer{position:static}
@@ -2196,6 +2201,15 @@ button.cookie-state[aria-checked="false"]{background:#fff;color:var(--grey);bord
   </section>
   <section class="band aqua" style="padding-top:48px">
     <div class="wrap">
+      <div class="launch-offer">
+        <h3 data-i18n="launchSendT">Launch offer</h3>
+        <p class="launch-note" data-i18n="launchNote">Launch only — for a limited time.</p>
+        <ul class="trial-points">
+          <li data-i18n="launchSend1">First parcel with no service fee — one-time, launch only</li>
+          <li data-i18n="launchSend2">Refer a friend who sends a parcel — you both get your next parcel's service fee waived</li>
+          <li data-i18n="launchSend3">Name your price — senders name their price and operators can accept or counter</li>
+        </ul>
+      </div>
       <div id="quoteRequestSection">
         <div class="quote-request">
           <h2 data-i18n="quoteReqTitle">Request a quote</h2>
@@ -2436,6 +2450,15 @@ button.cookie-state[aria-checked="false"]{background:#fff;color:var(--grey);bord
   </section>
   <section class="signup-embed-band" id="operatorFormSection">
     <div class="wrap">
+      <div class="launch-offer">
+        <h3 data-i18n="launchOpT">Launch offer</h3>
+        <p class="launch-note" data-i18n="launchNote">Launch only — for a limited time.</p>
+        <ul class="trial-points">
+          <li data-i18n="launchOp1">60 days free — no monthly fee for 60 days, then €39/month + 4% or 10% pay-as-you-go</li>
+          <li data-i18n="launchOp2">0% commission on your first 10 parcels</li>
+          <li data-i18n="launchOp3">Founding carrier spot — a featured place on your corridor page during launch</li>
+        </ul>
+      </div>
       <div class="signup-embed">
         <p class="eyebrow" data-i18n="carrierTermsLabel">For carriers &amp; businesses — your terms</p>
         <h2 data-i18n="signupSaved">Sign up — saved</h2>
@@ -2661,6 +2684,15 @@ button.cookie-state[aria-checked="false"]{background:#fff;color:var(--grey);bord
 
   <section class="band aqua" id="tripFormSection" style="padding-top:48px">
     <div class="wrap">
+      <div class="launch-offer">
+        <h3 data-i18n="launchTravT">Launch offer</h3>
+        <p class="launch-note" data-i18n="launchNote">Launch only — for a limited time.</p>
+        <ul class="trial-points">
+          <li data-i18n="launchTrav1">First 3 trips: the sender pays no service fee, so your listed price wins</li>
+          <li data-i18n="launchTrav2">You keep 100% of your listed per-kg rate, always — the fee is on the sender, never deducted from you</li>
+          <li data-i18n="launchTrav3">Refer another traveller — you both get your next trip fee-free for the sender</li>
+        </ul>
+      </div>
       <div class="signup-embed">
         <p class="eyebrow" data-i18n="navTraveller">For travellers</p>
         <h2 data-i18n="tFormT">Post your trip</h2>
@@ -6917,7 +6949,7 @@ subClaim:"Takes you to the signup form — entries are saved",subClaimHere:"Take
 signupPanelP:"Join the waiting list or claim your listing on the signup form on this page. Your signup is saved — no ID upload yet, and no bookings or payments yet.",
 claimSub:"Already listed, or want to be? Claim your listing on the signup form — your signup is saved, and no documents are needed yet.",
 routeWaitNote:"Join the waiting list for your route on the signup form on this page — your signup is saved. In the form, choose “Sender” and write your route.",
-waitStep2p:"If your agency is shown as unclaimed below, tap “Claim this listing” and complete the signup form on this page to save your claim."},
+waitStep2p:"If your agency is shown as unclaimed below, tap “Claim this listing” and complete the signup form on this page to save your claim.",launchSendT:"Launch offer",launchOpT:"Launch offer",launchTravT:"Launch offer",launchNote:"Launch only \u2014 for a limited time.",launchSend1:"First parcel with no service fee \u2014 one-time, launch only",launchSend2:"Refer a friend who sends a parcel \u2014 you both get your next parcel's service fee waived",launchSend3:"Name your price \u2014 senders name their price and operators can accept or counter",launchOp1:"60 days free \u2014 no monthly fee for 60 days, then \u20ac39/month + 4% or 10% pay-as-you-go",launchOp2:"0% commission on your first 10 parcels",launchOp3:"Founding carrier spot \u2014 a featured place on your corridor page during launch",launchTrav1:"First 3 trips: the sender pays no service fee, so your listed price wins",launchTrav2:"You keep 100% of your listed per-kg rate, always \u2014 the fee is on the sender, never deducted from you",launchTrav3:"Refer another traveller \u2014 you both get your next trip fee-free for the sender"},
 fr:{signupYourSaved:"Votre inscription est enregistrée.",signupNoId:"Aucun envoi d’identité pour l’instant",signupNoBook:"Aucune réservation ni paiement pour l’instant",
 signupTrialLine:"Essai gratuit de 60 jours au lancement, sans carte, sans engagement, puis 10 % ou 39 €/mois + 4 %.",
 signupSavedSub:"Va au formulaire d’inscription — les inscriptions sont enregistrées",subWaitJump:"Va au formulaire d’inscription — les inscriptions sont enregistrées",
@@ -6925,7 +6957,7 @@ subClaim:"Va au formulaire d’inscription — les inscriptions sont enregistré
 signupPanelP:"Rejoignez la liste d’attente ou revendiquez votre annonce sur le formulaire d’inscription de cette page. Votre inscription est enregistrée — aucun envoi d’identité pour l’instant, et aucune réservation ni paiement pour l’instant.",
 claimSub:"Déjà référencé, ou vous voulez l’être ? Revendiquez votre annonce sur le formulaire d’inscription — votre inscription est enregistrée et aucun document n’est demandé pour l’instant.",
 routeWaitNote:"Rejoignez la liste d’attente de votre trajet sur le formulaire d’inscription de cette page — votre inscription est enregistrée. Dans le formulaire, choisissez « Expéditeur » et écrivez votre trajet.",
-waitStep2p:"Si votre agence apparaît comme non revendiquée ci-dessous, touchez « Revendiquer cette annonce » et remplissez le formulaire d’inscription de cette page pour enregistrer votre revendication."},
+waitStep2p:"Si votre agence apparaît comme non revendiquée ci-dessous, touchez « Revendiquer cette annonce » et remplissez le formulaire d’inscription de cette page pour enregistrer votre revendication.",launchSendT:"Offre de lancement",launchOpT:"Offre de lancement",launchTravT:"Offre de lancement",launchNote:"Offre de lancement uniquement \u2014 dur\u00e9e limit\u00e9e.",launchSend1:"Premier colis sans frais de service \u2014 une seule fois, lancement uniquement",launchSend2:"Parrainez un ami qui envoie un colis \u2014 vous b\u00e9n\u00e9ficiez tous les deux de l'exon\u00e9ration des frais de service sur votre prochain colis",launchSend3:"Proposez votre prix \u2014 les exp\u00e9diteurs proposent leur prix et les op\u00e9rateurs peuvent accepter ou contre-proposer",launchOp1:"60 jours gratuits \u2014 aucun abonnement mensuel pendant 60 jours, puis 39 \u20ac/mois + 4 % ou 10 % \u00e0 l'utilisation",launchOp2:"0 % de commission sur vos 10 premiers colis",launchOp3:"Place de transporteur fondateur \u2014 une place mise en avant sur la page de votre corridor pendant le lancement",launchTrav1:"3 premiers trajets : l'exp\u00e9diteur ne paie pas de frais de service, donc votre prix affich\u00e9 l'emporte",launchTrav2:"Vous gardez 100 % de votre tarif affich\u00e9 au kilo, toujours \u2014 les frais sont \u00e0 la charge de l'exp\u00e9diteur, jamais d\u00e9duits de votre tarif",launchTrav3:"Parrainez un autre voyageur \u2014 vous b\u00e9n\u00e9ficiez tous les deux d'un prochain trajet sans frais pour l'exp\u00e9diteur"},
 ar:{signupYourSaved:"يُحفظ تسجيلك.",signupNoId:"لا رفع هوية بعد",signupNoBook:"لا حجوزات أو مدفوعات بعد",
 signupTrialLine:"تجربة مجانية لمدة 60 يومًا عند الإطلاق، دون بطاقة ودون التزام، ثم 10٪ أو 39 €/شهر + 4٪.",
 signupSavedSub:"يأخذك إلى نموذج التسجيل — تُحفظ التسجيلات",subWaitJump:"يأخذك إلى نموذج التسجيل — تُحفظ التسجيلات",
@@ -6933,7 +6965,7 @@ subClaim:"يأخذك إلى نموذج التسجيل — تُحفظ التسج�
 signupPanelP:"انضم إلى قائمة الانتظار أو طالِب بإعلانك على نموذج التسجيل في هذه الصفحة. يُحفظ تسجيلك — لا رفع هوية بعد، ولا حجوزات أو مدفوعات بعد.",
 claimSub:"مدرج بالفعل، أو تريد ذلك؟ طالِب بإعلانك على نموذج التسجيل — يُحفظ تسجيلك ولا حاجة لأي مستندات بعد.",
 routeWaitNote:"انضم إلى قائمة الانتظار لمسارك على نموذج التسجيل في هذه الصفحة — يُحفظ تسجيلك. في النموذج اختر «مرسل» واكتب مسارك.",
-waitStep2p:"إذا ظهرت وكالتك غير مُطالَب بها أدناه، اضغط «طالِب بهذا الإعلان» وأكمل نموذج التسجيل في هذه الصفحة لحفظ مطالبتك."},
+waitStep2p:"إذا ظهرت وكالتك غير مُطالَب بها أدناه، اضغط «طالِب بهذا الإعلان» وأكمل نموذج التسجيل في هذه الصفحة لحفظ مطالبتك.",launchSendT:"\u0639\u0631\u0636 \u0627\u0644\u0625\u0637\u0644\u0627\u0642",launchOpT:"\u0639\u0631\u0636 \u0627\u0644\u0625\u0637\u0644\u0627\u0642",launchTravT:"\u0639\u0631\u0636 \u0627\u0644\u0625\u0637\u0644\u0627\u0642",launchNote:"\u0639\u0631\u0636 \u0627\u0644\u0625\u0637\u0644\u0627\u0642 \u0641\u0642\u0637 \u2014 \u0644\u0641\u062a\u0631\u0629 \u0645\u062d\u062f\u0648\u062f\u0629.",launchSend1:"\u0627\u0644\u0637\u0631\u062f \u0627\u0644\u0623\u0648\u0644 \u0628\u062f\u0648\u0646 \u0631\u0633\u0648\u0645 \u062e\u062f\u0645\u0629 \u2014 \u0645\u0631\u0629 \u0648\u0627\u062d\u062f\u0629\u060c \u0639\u0646\u062f \u0627\u0644\u0625\u0637\u0644\u0627\u0642 \u0641\u0642\u0637",launchSend2:"\u0627\u062f\u0639\u064f \u0635\u062f\u064a\u0642\u064b\u0627 \u064a\u0631\u0633\u0644 \u0637\u0631\u062f\u064b\u0627 \u2014 \u062a\u062d\u0635\u0644\u0627\u0646 \u0645\u0639\u064b\u0627 \u0639\u0644\u0649 \u0625\u0639\u0641\u0627\u0621 \u0645\u0646 \u0631\u0633\u0648\u0645 \u0627\u0644\u062e\u062f\u0645\u0629 \u0639\u0644\u0649 \u0637\u0631\u062f\u0643\u0645\u0627 \u0627\u0644\u062a\u0627\u0644\u064a",launchSend3:"\u062d\u062f\u0651\u062f \u0633\u0639\u0631\u0643 \u2014 \u064a\u062d\u062f\u062f \u0627\u0644\u0645\u0631\u0633\u0644\u0648\u0646 \u0633\u0639\u0631\u0647\u0645 \u0648\u064a\u0645\u0643\u0646 \u0644\u0644\u0645\u0634\u063a\u0651\u0644\u064a\u0646 \u0627\u0644\u0642\u0628\u0648\u0644 \u0623\u0648 \u062a\u0642\u062f\u064a\u0645 \u0639\u0631\u0636 \u0645\u0636\u0627\u062f",launchOp1:"60 \u064a\u0648\u0645\u064b\u0627 \u0645\u062c\u0627\u0646\u064b\u0627 \u2014 \u0644\u0627 \u0631\u0633\u0648\u0645 \u0634\u0647\u0631\u064a\u0629 \u0644\u0645\u062f\u0629 60 \u064a\u0648\u0645\u064b\u0627\u060c \u062b\u0645 39 \u20ac/\u0634\u0647\u0631 + 4\u066a \u0623\u0648 10\u066a \u062d\u0633\u0628 \u0627\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645",launchOp2:"\u0639\u0645\u0648\u0644\u0629 0\u066a \u0639\u0644\u0649 \u0623\u0648\u0644 10 \u0637\u0631\u0648\u062f \u0644\u0643",launchOp3:"\u0645\u0643\u0627\u0646 \u0646\u0627\u0642\u0644 \u0645\u0624\u0633\u0633 \u2014 \u0645\u0643\u0627\u0646 \u0645\u0645\u064a\u0632 \u0639\u0644\u0649 \u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u0645\u0631 \u0627\u0644\u062e\u0627\u0635 \u0628\u0643 \u0623\u062b\u0646\u0627\u0621 \u0627\u0644\u0625\u0637\u0644\u0627\u0642",launchTrav1:"\u0623\u0648\u0644 3 \u0631\u062d\u0644\u0627\u062a: \u0644\u0627 \u064a\u062f\u0641\u0639 \u0627\u0644\u0645\u0631\u0633\u0644 \u0631\u0633\u0648\u0645 \u062e\u062f\u0645\u0629\u060c \u0641\u064a\u0641\u0648\u0632 \u0633\u0639\u0631\u0643 \u0627\u0644\u0645\u0639\u0644\u0646",launchTrav2:"\u062a\u062d\u062a\u0641\u0638 \u0628\u0646\u0633\u0628\u0629 100\u066a \u0645\u0646 \u0633\u0639\u0631\u0643 \u0627\u0644\u0645\u0639\u0644\u0646 \u0644\u0643\u0644 \u0643\u064a\u0644\u0648\u063a\u0631\u0627\u0645\u060c \u062f\u0627\u0626\u0645\u064b\u0627 \u2014 \u0627\u0644\u0631\u0633\u0648\u0645 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0633\u0644\u060c \u0648\u0644\u0627 \u062a\u064f\u062e\u0635\u0645 \u0645\u0646\u0643 \u0623\u0628\u062f\u064b\u0627",launchTrav3:"\u0627\u062f\u0639\u064f \u0645\u0633\u0627\u0641\u0631\u064b\u0627 \u0622\u062e\u0631 \u2014 \u062a\u062d\u0635\u0644\u0627\u0646 \u0645\u0639\u064b\u0627 \u0639\u0644\u0649 \u0631\u062d\u0644\u0629 \u062a\u0627\u0644\u064a\u0629 \u0628\u062f\u0648\u0646 \u0631\u0633\u0648\u0645 \u0639\u0644\u0649 \u0627\u0644\u0645\u0631\u0633\u0644"},
 de:{signupYourSaved:"Ihre Anmeldung wird gespeichert.",signupNoId:"Noch kein ID-Upload",signupNoBook:"Noch keine Buchungen oder Zahlungen",
 signupTrialLine:"Kostenlose 60-tägige Testphase zum Start, keine Karte, keine Verpflichtung, danach 10 % oder 39 €/Monat + 4 %.",
 signupSavedSub:"Führt zum Anmeldeformular — Einträge werden gespeichert",subWaitJump:"Führt zum Anmeldeformular — Einträge werden gespeichert",
