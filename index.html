@@ -2215,6 +2215,14 @@ details[open] summary::after{transform:rotate(180deg)}
   .ux-map .ux-arc{animation:none}
 }
 
+/* (i) info buttons (Script I): a long informational paragraph hides behind
+   a small circled-i button in its heading; tap to expand. The paragraph
+   keeps its data-i18n key, so language switching still fills it. */
+.info-btn{display:inline-flex;align-items:center;justify-content:center;width:1.5rem;height:1.5rem;min-height:1.5rem;margin-inline-start:.35rem;padding:0;border-radius:9999px;border:1.5px solid var(--azure);color:var(--azure);background:var(--surface);font-size:.85rem;font-weight:800;line-height:1;vertical-align:-.35rem;flex:none;cursor:pointer}
+.info-btn[aria-expanded="true"]{background:var(--azure);color:#fff}
+.info-body{display:none}
+.info-body.open{display:block}
+
 </style>
 </head>
 <body>
@@ -2821,13 +2829,13 @@ details[open] summary::after{transform:rotate(180deg)}
         <button type="button" class="btn terra" data-signup-goto data-i18n="trialCta">Sign up now — free trial when we launch</button>
       </div>
       <div class="model">
-        <div class="panel"><div class="big-fee">10%</div><h3 data-i18n="feeT">Platform fee</h3><p data-i18n="feeP">Only after the 60-day trial: 10% pay-as-you-go (9% with SEPA) or €39/month + 4% (3% with SEPA), charged to the business. The sender pays the EUR price shown, nothing added.</p></div>
+        <div class="panel"><div class="big-fee">10%</div><h3><span data-i18n="feeT">Platform fee</span> <button type="button" class="info-btn" data-info-for="feeP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p data-i18n="feeP" class="info-body">Only after the 60-day trial: 10% pay-as-you-go (9% with SEPA) or €39/month + 4% (3% with SEPA), charged to the business. The sender pays the EUR price shown, nothing added.</p></div>
         <div class="panel"><div class="big-fee" data-i18n="subBig">€39/mo</div><h3 data-i18n="subT">Or subscribe</h3><p data-i18n="subP">An optional monthly or yearly subscription will replace the percentage fee for regular carriers.</p></div>
-        <div class="panel"><div class="big-fee" data-i18n="payBig">SEPA −1 pt</div><h3 data-i18n="payT">How you'll get paid</h3><p data-i18n="payP">Cash is paid to you at handover. Card payment via a secure card payment provider is planned, not live yet.</p></div>
+        <div class="panel"><div class="big-fee" data-i18n="payBig">SEPA −1 pt</div><h3><span data-i18n="payT">How you'll get paid</span> <button type="button" class="info-btn" data-info-for="payP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p data-i18n="payP" class="info-body">Cash is paid to you at handover. Card payment via a secure card payment provider is planned, not live yet.</p></div>
       </div>
       <div class="pay-options">
-        <h3 data-i18n="payOptTitle">Payment options at launch — charged in EUR</h3>
-        <p data-i18n="payOptIntro">Launch plan only: no payments are live yet. Every price is charged in EUR; amounts shown in another currency are approximate, for display only, and are never deducted. SEPA gets a discount because it costs less to process — card and cash stay at the standard fee, with no surcharge.</p>
+        <h3><span data-i18n="payOptTitle">Payment options at launch — charged in EUR</span> <button type="button" class="info-btn" data-info-for="payOptIntro" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
+        <p data-i18n="payOptIntro" class="info-body">Launch plan only: no payments are live yet. Every price is charged in EUR; amounts shown in another currency are approximate, for display only, and are never deducted. SEPA gets a discount because it costs less to process — card and cash stay at the standard fee, with no surcharge.</p>
         <p class="cur-note" data-i18n="displayCurrencyNote">Display only: converted amounts are approximate (indicative rate) and are never charged. The amount deducted is always the EUR amount shown.</p>
         <div class="pay-grid">
           <article class="pay-card recommended"><span class="pay-badge" data-i18n="payRecommended">Recommended — discounted fee</span><h4 data-i18n="paySepaT">SEPA Direct Debit</h4><p data-i18n="paySepaP">Platform fee 1 point lower: businesses 9% instead of 10% (3% instead of 4% on subscription); traveller sender fee 9%, minimum €2.69, instead of 10%, minimum €2.99.</p></article>
@@ -2842,8 +2850,8 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow" data-i18n="carrierTermsLabel">For carriers &amp; businesses — your terms</p>
-        <h2 data-i18n="simTitle">Set your rates. See what you keep.</h2>
-        <p data-i18n="simSub">Businesses set their own per-kilo rates. The chosen hybrid model is highlighted: businesses 10% pay-as-you-go or €39/month + 4% after a free trial; travellers keep their listed rate and the sender pays a 10% service fee (minimum €2.99). Other options are comparisons only.</p>
+        <h2><span data-i18n="simTitle">Set your rates. See what you keep.</span> <button type="button" class="info-btn" data-info-for="simSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
+        <p data-i18n="simSub" class="info-body">Businesses set their own per-kilo rates. The chosen hybrid model is highlighted: businesses 10% pay-as-you-go or €39/month + 4% after a free trial; travellers keep their listed rate and the sender pays a 10% service fee (minimum €2.99). Other options are comparisons only.</p>
       </div>
       <details class="sim-details"><summary><span data-i18n="simWorkedT">See a worked example</span> <span class="read-more" data-i18n="readMore">Read more</span></summary><p class="sim-worked" id="simWorked"></p></details>
       <form class="card quote-card" id="simForm" novalidate style="margin-top:26px">
@@ -3210,8 +3218,8 @@ details[open] summary::after{transform:rotate(180deg)}
             <li><span class="tick">✓</span><span data-i18n="locRule5"></span></li>
           </ul>
           <div class="loc-consent">
-            <h3 data-i18n="locConsentT">Consent at acceptance</h3>
-            <p data-i18n="locConsentP"></p>
+            <h3><span data-i18n="locConsentT">Consent at acceptance</span> <button type="button" class="info-btn" data-info-for="locConsentP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
+            <p data-i18n="locConsentP" class="info-body"></p>
             <div class="loc-switch-row">
               <button type="button" class="loc-switch" id="locSwitch" role="switch" aria-checked="true" data-i18n-aria="locShareLabel" aria-label="Share my live location for this delivery"></button>
               <span class="loc-switch-label" data-i18n="locShareLabel">Share my live location for this delivery</span>
@@ -9092,6 +9100,18 @@ document.addEventListener("click",function(e){
     showView("send","quoteRequestSection");
   }
 });
+/* (i) info buttons (Script I): tap the circled-i to expand/collapse the
+   long paragraph named in data-info-for (its data-i18n key). */
+document.addEventListener("click",function(e){
+  var b=e.target.closest ? e.target.closest(".info-btn[data-info-for]") : null;
+  if(!b) return;
+  var p=document.querySelector('[data-i18n="'+b.getAttribute("data-info-for")+'"]');
+  if(!p) return;
+  var open=!p.classList.contains("open");
+  p.classList.toggle("open",open);
+  b.setAttribute("aria-expanded",open ? "true" : "false");
+});
+
 document.querySelectorAll("[data-post-type]").forEach(function(b){
   b.addEventListener("click",function(){
     setPostType(b.getAttribute("data-post-type"));
