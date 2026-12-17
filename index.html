@@ -127,6 +127,11 @@ select,input[type="text"],input[type="number"],input[type="tel"],input[type="ema
 textarea{min-height:5.5rem;resize:vertical}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+/* Rates/form grids: each field is a flex column and its label absorbs
+   any extra height, so inputs in a row share one baseline even when
+   labels wrap to different lengths (same fix as the app Post screen). */
+.grid2>.field,.grid3>.field{display:flex;flex-direction:column}
+.grid2>.field>label,.grid3>.field>label{flex:1}
 .swap-row{display:flex;justify-content:center;margin:-2px 0 12px}
 .swap-btn{border:1px solid var(--line);background:var(--chip);border-radius:50%;width:44px;height:44px;
   cursor:pointer;font-size:1.05rem;color:var(--azure-dark)}
