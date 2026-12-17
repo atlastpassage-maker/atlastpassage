@@ -1050,6 +1050,7 @@ nav.main,.head-tools,.assistant-fab{display:none!important}
 .site-menu .menu-item[aria-current="page"]{background:var(--chip);color:var(--sea-dark)}
 .site-menu .menu-item.menu-cta{background:var(--sea);color:#fff;justify-content:center}
 .site-menu .menu-item.menu-cta:hover{background:var(--sea-dark)}
+.site-menu .menu-item.menu-cta small{color:rgba(255,255,255,.88)}
 .site-menu .menu-item.menu-assistant{background:var(--band-olive);color:var(--olive-dark)}
 .menu-tools{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);
   margin-top:10px;padding:14px 6px 4px}
@@ -1288,7 +1289,7 @@ button:active{transform:translateY(1px)}
 .journey-head{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
 .journey-head strong{font-size:1rem}.journey-head span{color:var(--grey);font-size:.9rem}
 .journey-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;margin:0;padding:0}
-.journey-steps li{text-align:center;color:var(--grey);font-size:.78rem;font-weight:700;line-height:1.3;position:relative;padding:22px 3px 0;--seg-start:#c8dcd8;--seg-end:#c8dcd8;background-image:linear-gradient(to right,var(--seg-start) 0 50%,var(--seg-end) 50% 100%);background-repeat:no-repeat;background-size:100% 3px;background-position:0 11px}
+.journey-steps li{text-align:center;color:var(--grey);font-size:.78rem;font-weight:700;line-height:1.3;position:relative;padding:22px 2px 0;white-space:nowrap;overflow-wrap:normal;hyphens:none;--seg-start:#c8dcd8;--seg-end:#c8dcd8;background-image:linear-gradient(to right,var(--seg-start) 0 50%,var(--seg-end) 50% 100%);background-repeat:no-repeat;background-size:100% 3px;background-position:0 11px}
 [dir="rtl"] .journey-steps li{background-image:linear-gradient(to left,var(--seg-start) 0 50%,var(--seg-end) 50% 100%)}
 .journey-steps li::before{content:"";position:absolute;top:5px;inset-inline-start:50%;transform:translateX(-50%);
   width:13px;height:13px;border-radius:50%;background:#c8dcd8;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);z-index:1}
@@ -1309,7 +1310,7 @@ button:active{transform:translateY(1px)}
 .code-msg{flex-basis:100%;color:var(--grey);font-size:.9rem;line-height:1.55}
 @media(max-width:640px){
   .header-in{gap:7px}.brand-name{font-size:.88rem}.brand svg{width:25px;height:25px}
-  .lang-switch button{padding:6px 7px;font-size:.76rem}  .journey-steps li{font-size:.68rem}.journey-meta{grid-template-columns:1fr}
+  .lang-switch button{padding:6px 7px;font-size:.76rem}  .journey-steps li{font-size:.62rem}.journey-meta{grid-template-columns:1fr}
 }
 @media(max-width:640px){.header-lang{max-width:7.2rem;padding-inline:9px 22px;font-size:.8rem}}
 @media(max-width:380px){.brand-name{display:none}}
@@ -1722,6 +1723,7 @@ select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 .not-sent p{margin:0 0 12px;color:#5f4214;line-height:1.6}
 .not-sent .btn{white-space:normal;text-align:center;line-height:1.35}
 .quote-not-sent{max-width:1120px;margin:26px auto 0}
+@media(max-width:640px){.not-sent{padding-inline-end:4.75rem}}
 .pay-options{margin-top:22px;background:#fff;border:2px solid var(--sea);border-radius:24px;
   box-shadow:var(--shadow);padding:26px;text-align:start}
 .pay-options h3{font-size:1.35rem;margin-bottom:8px;color:var(--sea-dark)}
@@ -1937,7 +1939,7 @@ body.signed-in .first-time{display:none}
 .foot-rights{font-size:.85rem;color:var(--grey);margin:0}
 @media(max-width:640px){
   #quoteForm .grid2{grid-template-columns:1fr 1fr!important;gap:10px}
-  .hero .quote-actions{grid-template-columns:1fr 1.25fr!important;gap:10px}
+  .hero .quote-actions{grid-template-columns:1fr!important;gap:10px}
   #quoteForm{padding:16px}
   .hero{padding-top:20px}
   .hero .price-anchor{font-size:.92rem;line-height:1.45;margin-top:10px}
@@ -2044,6 +2046,11 @@ details[open] summary::after{transform:rotate(180deg)}
 .header-tools .ux-select{flex:0 0 auto;min-width:0}
 .header-tools .ux-select-btn{width:auto;min-height:2.7rem;padding:7px 10px;border-radius:980px;white-space:nowrap;font-size:.85rem}
 .header-tools .ux-select-list{inset-inline:auto 0;min-width:200px;max-width:calc(100vw - 24px);max-height:250px}
+.ux-sheet-scrim{position:fixed;inset:0;background:rgba(10,40,45,.45);z-index:68}
+.ux-select-list.ux-sheet{position:fixed;left:0;right:0;bottom:0;top:auto;inset-inline:0;min-width:0;max-width:none;max-height:62vh;border-radius:18px 18px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:70;overflow-y:auto;box-shadow:0 -12px 40px rgba(14,80,90,.25)}
+.ux-select-list.ux-sheet button{padding:13px 14px;font-size:1rem}
+.ux-select-list.ux-sheet:not([hidden]){animation:uxSheetUp .25s ease}
+@keyframes uxSheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 /* Price breakdown */
 .fee-breakdown{margin:12px 0 0;border-top:1px solid var(--line);padding-top:10px;display:grid;gap:6px;font-size:.92rem}
 .fee-breakdown .fee-line{display:flex;justify-content:space-between;gap:12px}
@@ -2127,7 +2134,7 @@ details[open] summary::after{transform:rotate(180deg)}
 .ux-magnetic{transition:transform .3s cubic-bezier(.2,.8,.3,1.15),box-shadow .3s ease;will-change:transform;transform:translate(var(--ux-mx,0px),var(--ux-my,0px)) scale(var(--ux-ms,1))}
 .ux-magnetic:active{--ux-ms:.96}
 /* Hold to confirm: progress fill behind the label */
-.ux-hold{position:relative;overflow:hidden;isolation:isolate}
+.ux-hold{position:relative;overflow:hidden;isolation:isolate;touch-action:none;-webkit-user-select:none;user-select:none}
 .ux-hold::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.30);transform:scaleX(var(--ux-hold,0));transform-origin:left center;z-index:-1}
 .ux-hold.secondary::before,.ux-hold.neg-decline::before{background:rgba(1,88,96,.18)}
 /* Skeleton handoff */
@@ -2197,7 +2204,7 @@ details[open] summary::after{transform:rotate(180deg)}
 .ux-map .ux-pin-label{font-size:16px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .ux-map .ux-pin:hover{filter:drop-shadow(0 4px 6px rgba(14,80,90,.35))}
 .ux-map-sea{font-size:16px;letter-spacing:.18em;fill:#5b7d8c;text-transform:uppercase}
-.ux-map-controls{position:absolute;top:10px;inset-inline-end:10px;inset-inline-start:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.ux-map-controls{position:absolute;top:10px;inset-inline-end:10px;inset-inline-start:auto;display:flex;flex-direction:row;align-items:center;gap:6px}
 .ux-map-controls button{min-width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(14,50,60,.14);padding:0 8px}
 .ux-map-legend{position:absolute;bottom:10px;inset-inline-end:10px;inset-inline-start:auto;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border-radius:980px;padding:5px 10px;font-size:.78rem;font-weight:700}
 .ux-legend-pin{width:10px;height:10px;border-radius:50% 50% 50% 0;background:var(--teal);transform:rotate(-45deg);display:inline-block}
@@ -7393,7 +7400,7 @@ function journeyHtml(c){
     +(c.journeyStage<4
       ? '<form class="code-form" data-code-form="'+esc(c.id)+'"><div class="field"><label for="code-'+esc(c.id)+'">'
         +esc(t("codeEnter"))+'</label><input id="code-'+esc(c.id)+'" inputmode="numeric" autocomplete="one-time-code" maxlength="4" placeholder="••••"></div>'
-        +'<button type="submit" class="btn secondary">'+esc(t("codeConfirm"))+'</button>'
+        +'<button type="submit" class="btn secondary ux-hold">'+esc(t("codeConfirm"))+'</button>'
         +'<p class="code-msg" data-code-msg>'+esc(t("codeRelease"))+'</p></form>'
       : '<p class="code-msg" style="margin-top:14px">'+esc(t("codeDone"))+'</p>')
     +'</section>';
@@ -7431,7 +7438,7 @@ function bindJourney(root){
    Example only: the marker moves along a drawn route; no real location is
    requested or collected. Acceptance is gated on the sharing switch, sharing
    stays on for the whole active delivery, and the 4-digit code stops it. */
-var locEx={phase:"active",progress:0.38,sharing:true,nextIn:8,timer:null,sec:0};
+var locEx={phase:"active",progress:0.38,sharing:true,nextIn:8,timer:null,sec:0,msgLock:false};
 function locStageIndex(){
   if(locEx.phase==="gate") return 1;
   if(locEx.phase==="done") return 4;
@@ -7473,7 +7480,7 @@ function renderLocState(){
      state; only the code field stays locked until the parcel arrives. */
   if(codeBtn) codeBtn.disabled=false;
   codeInput.disabled=!atHandover;
-  if(locEx.phase!=="done") $("locCodeMsg").textContent=t(atHandover?"locCodeArrived":"locCodeWait");
+  if(locEx.phase!=="done" && !locEx.msgLock) $("locCodeMsg").textContent=t(atHandover?"locCodeArrived":"locCodeWait");
 }
 function locTick(){
   if(document.hidden) return;
@@ -7492,7 +7499,7 @@ function initLocExample(){
   $("locSwitch").addEventListener("click",function(){
     if(locEx.phase==="active"||locEx.phase==="arrived"){ toast(t("locActiveNote")); return; }
     if(locEx.phase==="done"){ toast(t("locStatusOff")); return; }
-    locEx.sharing=!locEx.sharing; renderLocState();
+    locEx.msgLock=false; locEx.sharing=!locEx.sharing; renderLocState();
   });
   $("locAcceptBtn").addEventListener("click",function(){
     if(locEx.phase!=="gate"||!locEx.sharing) return;
@@ -7500,7 +7507,7 @@ function initLocExample(){
     renderLocState(); toast(t("stageAccepted"));
   });
   $("locReplayBtn").addEventListener("click",function(){
-    locEx.phase="gate"; locEx.progress=0.02; locEx.sharing=false; locEx.nextIn=10; locEx.sec=0;
+    locEx.phase="gate"; locEx.progress=0.02; locEx.sharing=false; locEx.nextIn=10; locEx.sec=0; locEx.msgLock=false;
     $("locCode").value=""; renderLocState();
     $("locSwitch").focus();
   });
@@ -7508,7 +7515,7 @@ function initLocExample(){
     e.preventDefault();
     var codeBtn=$("locCodeBtn");
     if(locEx.phase!=="arrived"){
-      if(codeBtn && codeBtn._uxHoldDone){ codeBtn._uxHoldDone=false; $("locCodeMsg").textContent=t("locCodePreview"); }
+      if(codeBtn && codeBtn._uxHoldDone){ codeBtn._uxHoldDone=false; locEx.msgLock=true; $("locCodeMsg").textContent=t("locCodePreview"); }
       else { toast(t("holdHint")); if(codeBtn) codeBtn.focus(); }
       return;
     }
@@ -7524,6 +7531,10 @@ function initLocExample(){
   var locCodeBtn=$("locCodeBtn");
   if(locCodeBtn) attachHold(locCodeBtn, function(){
     locCodeBtn._uxHoldDone=true;
+    /* Preview path: set the message directly. The 250ms locTick would
+       otherwise overwrite it before it can be read; the "arrived" path
+       still goes through the form submit for the code check. */
+    if(locEx.phase!=="arrived"){ locEx.msgLock=true; $("locCodeMsg").textContent=t("locCodePreview"); return; }
     var f=$("locCodeForm"); if(f.requestSubmit) f.requestSubmit(); else locCodeBtn.click();
   });
   renderLocState();
@@ -9652,7 +9663,8 @@ var legalPhoneMq=window.matchMedia ? window.matchMedia("(max-width:900px)") : nu
 if(legalPhoneMq && legalPhoneMq.addEventListener) legalPhoneMq.addEventListener("change",function(){ renderLegal(); });
 window.addEventListener("scroll",function(){ updateStickySee(); updateFabOnScroll(); updateBackTop(); },{passive:true});
 var fabHideTimer=null, fabFocused=false, fabLastY=window.scrollY||0;
-function updateFabOnScroll(){ var y=window.scrollY||0; var f=$("assistantFab"); if(!f) return; if(y>fabLastY+8){ f.classList.add("fab-hidden"); if(fabHideTimer) clearTimeout(fabHideTimer); fabHideTimer=setTimeout(function(){ if(!fabFocused) f.classList.remove("fab-hidden"); },1200); } else if(y<fabLastY-8){ if(!fabFocused) f.classList.remove("fab-hidden"); } fabLastY=y; }
+function fabBoxInWay(){ var ex=document.querySelector(".quote-not-sent"); if(!ex) return false; var r=ex.getBoundingClientRect(); if(!r.width && !r.height) return false; var vh=window.innerHeight||0; return r.bottom>vh-170 && r.top<vh; }
+function updateFabOnScroll(){ var y=window.scrollY||0; var f=$("assistantFab"); if(!f) return; var inWay=fabBoxInWay(); if(y>fabLastY+8){ f.classList.add("fab-hidden"); if(fabHideTimer) clearTimeout(fabHideTimer); fabHideTimer=setTimeout(function(){ if(!fabFocused && !fabBoxInWay()) f.classList.remove("fab-hidden"); },1200); } else if(y<fabLastY-8){ if(!fabFocused && !inWay) f.classList.remove("fab-hidden"); } else if(inWay){ f.classList.add("fab-hidden"); } fabLastY=y; }
 document.addEventListener("focusin",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=true; var f=$("assistantFab"); if(f) f.classList.add("fab-hidden"); } });
 document.addEventListener("focusout",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=false; var f=$("assistantFab"); if(f) f.classList.remove("fab-hidden"); } });
 $("stickySeeBtn").addEventListener("click",function(){ showView("home"); runQuote(true); });
@@ -10787,6 +10799,9 @@ function attachHold(btn, onDone){
     btn.style.setProperty("--ux-hold","0");
   }
   btn.addEventListener("pointerdown",start);
+  /* A touch long-press must not open the browser context menu or hand the
+     gesture to scrolling, either of which cancels the hold. */
+  btn.addEventListener("contextmenu",function(e){ e.preventDefault(); });
   ["pointerup","pointerleave","pointercancel","blur"].forEach(function(ev){ btn.addEventListener(ev,cancel); });
   btn.addEventListener("keydown",start);
   btn.addEventListener("keyup",cancel);
@@ -10877,6 +10892,17 @@ document.querySelectorAll("[data-notif-open]").forEach(function(b){
 });
 /* Custom dropdowns: the native select stays in the DOM as the fallback;
    the custom button + list mirror it and drive the existing handlers. */
+var uxSheetScrim=null;
+function uxSheetScrimEl(){ if(!uxSheetScrim){ uxSheetScrim=document.createElement("div"); uxSheetScrim.className="ux-sheet-scrim"; uxSheetScrim.hidden=true; document.body.appendChild(uxSheetScrim); uxSheetScrim.addEventListener("click",function(){ uxCloseAllSelects(); }); } return uxSheetScrim; }
+function uxIsSheetSel(sel){ return !!sel.closest(".header-tools") && window.matchMedia("(max-width:820px)").matches; }
+function uxCloseAllSelects(){
+  document.querySelectorAll(".ux-select-list").forEach(function(l){
+    if(l.classList.contains("ux-sheet")){ l.classList.remove("ux-sheet"); if(l._uxWrap) l._uxWrap.appendChild(l); }
+    l.hidden=true;
+  });
+  document.querySelectorAll(".ux-select-btn[aria-expanded=\"true\"]").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
+  if(uxSheetScrim) uxSheetScrim.hidden=true;
+}
 function buildUxSelect(sel){
   if(!sel || sel.parentElement.classList.contains("ux-select")) return;
   var wrap=document.createElement("div"); wrap.className="ux-select";
@@ -10885,7 +10911,7 @@ function buildUxSelect(sel){
   var btn=document.createElement("button"); btn.type="button"; btn.className="ux-select-btn";
   btn.setAttribute("aria-haspopup","listbox"); btn.setAttribute("aria-expanded","false");
   if(sel.getAttribute("aria-label")) btn.setAttribute("aria-label", sel.getAttribute("aria-label"));
-  var list=document.createElement("div"); list.className="ux-select-list"; list.hidden=true; list.setAttribute("role","listbox");
+  var list=document.createElement("div"); list.className="ux-select-list"; list.hidden=true; list.setAttribute("role","listbox"); list._uxWrap=wrap;
   wrap.appendChild(btn); wrap.appendChild(list);
   function sync(){
     var opt=sel.options[sel.selectedIndex];
@@ -10907,7 +10933,7 @@ function buildUxSelect(sel){
       b.addEventListener("click",function(){
         sel.value=opt.value;
         sel.dispatchEvent(new Event("change",{bubbles:true}));
-        list.hidden=true; btn.setAttribute("aria-expanded","false"); sync();
+        uxCloseAllSelects(); sync();
       });
       list.appendChild(b);
     });
@@ -10916,25 +10942,25 @@ function buildUxSelect(sel){
   btn.addEventListener("click",function(e){
     e.stopPropagation();
     var open=list.hidden;
-    document.querySelectorAll(".ux-select-list").forEach(function(l){ l.hidden=true; });
-    document.querySelectorAll(".ux-select-btn").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
-    if(open){ list.hidden=false; btn.setAttribute("aria-expanded","true"); }
+    uxCloseAllSelects();
+    if(open){
+      if(uxIsSheetSel(sel)){ list.classList.add("ux-sheet"); document.body.appendChild(list); uxSheetScrimEl().hidden=false; }
+      list.hidden=false; btn.setAttribute("aria-expanded","true");
+    }
   });
   document.addEventListener("click",function(e){
-    if(!wrap.contains(e.target)){ list.hidden=true; btn.setAttribute("aria-expanded","false"); }
+    if(!wrap.contains(e.target) && !e.target.closest(".ux-select-list.ux-sheet")){ uxCloseAllSelects(); }
   });
   document.addEventListener("keydown",function(e){
-    if(e.key==="Escape"){ list.hidden=true; btn.setAttribute("aria-expanded","false"); }
+    if(e.key==="Escape"){ uxCloseAllSelects(); }
   });
   buildList();
   sel._uxSync=sync;
 }
 /* Close any open custom dropdown when the page scrolls, so an open
    header list never sits on top of the hero headline or the Paris field. */
-window.addEventListener("scroll",function(){
-  document.querySelectorAll(".ux-select-list").forEach(function(l){ l.hidden=true; });
-  document.querySelectorAll(".ux-select-btn[aria-expanded=\"true\"]").forEach(function(b){ b.setAttribute("aria-expanded","false"); });
-},{passive:true});
+window.addEventListener("scroll",function(){ uxCloseAllSelects(); },{passive:true});
+window.addEventListener("resize",function(){ uxCloseAllSelects(); });
 function refreshUxSelects(){
   document.querySelectorAll("select.ux-native").forEach(function(sel){
     if(sel._uxSync) sel._uxSync();
