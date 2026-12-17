@@ -3122,7 +3122,7 @@ Set-Cookie: …; Secure; HttpOnly; SameSite=Lax</div>
   </div>
 </footer>
 
-<div class="sticky-see" id="stickySee" hidden><button type="button" class="sticky-see-btn" id="stickySeeBtn">See carriers</button><button type="button" class="sticky-see-x" id="stickySeeX" aria-label="Dismiss" data-i18n-aria="stickySeeX">&times;</button></div>
+<div class="sticky-see" id="stickySee" hidden><button type="button" class="sticky-see-btn" id="stickySeeBtn">Request a quote</button><button type="button" class="sticky-see-x" id="stickySeeX" aria-label="Dismiss" data-i18n-aria="stickySeeX">&times;</button></div>
 <button type="button" id="backTop" data-i18n-aria="backTop" aria-label="Back to top">&uarr;</button>
 <nav class="bottom-nav" aria-label="Main">
   <span class="nav-pill" id="navPill" aria-hidden="true"></span>
@@ -7754,12 +7754,9 @@ var stickySeeLastY=window.scrollY||0, stickySeeScrolling=false, stickySeeIdleTim
 function updateStickySee(matches){
   var el=$("stickySee"); if(!el) return;
   var btn=$("stickySeeBtn"); if(!btn) return;
-  var list=(matches&&matches.length)?matches:LISTINGS.filter(function(c){
-    return c.fromCity===$("fromCity").value && c.toCity===$("toCity").value;});
-  if(list.length){
-    var cheapest=list.slice().sort(function(a,b){return a.rate-b.rate})[0];
-    btn.textContent=tpl(t("seeCarriersFrom"),{rate:money(cheapest.rate)});
-  } else btn.textContent=t("seeCarriers");
+  /* Owner 2026-12-17: the bar opens the quote form on /#/send (goQuoteRequest),
+     so its label is "Request a quote" (quoteReqBtn), not "See carriers". */
+  btn.textContent=t("quoteReqBtn");
   var homeEl=$("view-home");
   var isHome = homeEl ? (state.view==="home" && homeEl.classList.contains("active")) : (state.view==="home");
   /* Scroll-direction tracking (mirrors updateFabOnScroll): hide while the
