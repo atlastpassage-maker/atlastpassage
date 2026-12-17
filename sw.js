@@ -4,7 +4,7 @@
  * Same-origin GET requests only. Best-effort: if the cache or the network
  * fails, the request falls through to the browser's normal behaviour.
  */
-const VERSION = 'ap-v1';
+const VERSION = 'ap-v2';
 const CACHE = 'atlastpassage-' + VERSION;
 const SHELL = [
   '/',
