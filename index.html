@@ -146,13 +146,16 @@ textarea{min-height:5.5rem;resize:vertical}
 .error{color:#b3401e;font-weight:700;font-size:.94rem;margin:12px 0 0;display:none;text-align:center}
 
 /* Results */
-.results-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;
-  max-width:1120px;margin:52px auto 18px}
+.results-head{display:flex;align-items:start;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1120px;margin:28px auto 18px}
 .results-head h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
 .results-head p{color:var(--grey);margin:6px 0 0}
-.sort-box{display:flex;align-items:center;gap:9px}
+.sort-box{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.sort-box .watch-wrap{display:block}
+.sort-box .watch-wrap .btn{width:100%}
+.sort-box .sort-field{display:flex;flex-direction:column;gap:6px}
 .sort-box label{margin:0}
-.sort-box select{width:auto;background:#fff}
+.sort-box select{width:100%;background:#fff}
 .results-layout{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;max-width:1120px;margin:0 auto}
 .results{display:grid;gap:14px}
 .nearby-head{font-size:1.08rem;margin:6px 0 -2px}
@@ -229,7 +232,7 @@ textarea{min-height:5.5rem;resize:vertical}
 .dir-grid .price-box{text-align:start;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 /* Business / traveller */
-.model{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.model{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .model .panel{text-align:center;padding:38px 28px}
 .big-fee{font-size:2.7rem;font-weight:700;color:var(--teal);letter-spacing:-.03em}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
@@ -773,7 +776,8 @@ footer{background:var(--band);color:#3d5a5e}
   .price-box{text-align:end}
   .dir-grid{grid-template-columns:repeat(2,1fr)}
   .tiles{grid-template-columns:1fr 1fr}
-  .steps,.model,.founding-grid{grid-template-columns:repeat(3,1fr)}
+  .steps,.founding-grid{grid-template-columns:repeat(3,1fr)}
+  .model{grid-template-columns:repeat(2,1fr)}
   .two-col,.city-groups,.sec-grid{grid-template-columns:1fr 1fr}
   .sec-status{grid-template-columns:repeat(3,1fr)}
   .filters{grid-template-columns:repeat(4,1fr)}
@@ -805,7 +809,7 @@ footer{background:var(--band);color:#3d5a5e}
     display:flex;flex-direction:column;align-items:center;gap:3px}
   .bottom-nav button .ic{font-size:1.15rem;line-height:1}
   .bottom-nav button.post-tab .ic{width:34px;height:34px;border-radius:50%;color:#fff;
-    display:grid;place-items:center;font-size:1.25rem;margin-top:-11px}
+    display:grid;place-items:center;font-size:1.25rem;margin-top:-10px}
   .hero{padding:44px 28px 0;max-width:860px}
   .hero h1{font-size:clamp(2.6rem,6.5vw,3.8rem)}
   .hero .lede{display:block;font-size:1.18rem}
@@ -875,7 +879,7 @@ footer{background:var(--band);color:#3d5a5e}
     display:flex;flex-direction:column;align-items:center;gap:3px;white-space:normal;line-height:1.15}
   .bottom-nav button .ic{font-size:1.08rem;line-height:1}
   .bottom-nav button.post-tab .ic{width:32px;height:32px;border-radius:50%;color:#fff;
-    display:grid;place-items:center;font-size:1.2rem;margin-top:-10px}
+    display:grid;place-items:center;font-size:1.2rem;margin-top:-9px}
   .hero{padding:24px 16px 0}
   .hero h1{font-size:2.1rem}
   .hero-ctas,.cta-row{flex-direction:column;align-items:stretch}
@@ -898,8 +902,6 @@ footer{background:var(--band);color:#3d5a5e}
   .price-box{text-align:start}
   .price{font-size:1.8rem}
   .results-head{flex-direction:column;align-items:stretch}
-  .sort-box{flex-wrap:wrap}
-  .sort-box select{flex:1 1 10rem;min-width:0}
   .tile{padding:40px 20px 0}
   .segmented{flex-direction:column;border-radius:24px;gap:6px}
   .segmented button{border-radius:18px}
@@ -1066,8 +1068,7 @@ footer{background:var(--band);color:#3d5a5e}
 /* Below the fold on home: calm single column */
 #view-home .tiles{grid-template-columns:1fr;max-width:760px;margin:0 auto;padding:12px 22px;gap:16px}
 #view-home .tile{border-radius:24px;padding:44px 30px 0}
-#view-home .steps,#view-home .founding-grid{grid-template-columns:1fr;max-width:760px;margin-inline:auto;gap:22px}
-#view-home .corridor-stats{max-width:760px}
+#view-home .steps{grid-template-columns:1fr;max-width:760px;margin-inline:auto;gap:22px}
 #view-home .results-layout{grid-template-columns:1fr;max-width:760px}
 #view-home .results-head,#view-home .note{max-width:760px}
 #view-home .band .wrap{max-width:860px}
@@ -1278,7 +1279,7 @@ button:active{transform:translateY(1px)}
 .listing-details{grid-column:1/-1}
 .listing-date{margin-top:10px;color:var(--grey);font-size:.95rem;display:flex;gap:8px;flex-wrap:wrap}
 .listing-date strong{color:var(--sea-dark)}
-.step-label{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--sea-dark);margin:0 0 14px}
+.step-label{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--sea-dark);margin:28px 0 14px}
 .step-label .step-num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font-size:.95rem}
 .hero .step-label{justify-content:center}
 .watch-details{margin-top:18px}
@@ -1851,12 +1852,6 @@ button.cookie-state[aria-checked="false"]{background:#fff;color:var(--grey);bord
 .quote-total{margin:12px 0 0;font-size:1.08rem;font-weight:750;color:var(--sea-dark)}
 .quote-total .quote-total-rate{font-weight:600;color:var(--grey);font-size:.92rem;white-space:nowrap}
 .price-anchor strong{color:var(--cta);font-size:1.18rem}
-.founding-card{border-top:4px dashed var(--cta);padding-top:24px}
-.founding-card .badge{background:var(--cta);color:#171207}
-.founding-card .route-chips{display:flex;flex-direction:column;align-items:stretch;gap:0}
-.founding-card .chip{display:flex;align-items:center;width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;padding:14px 4px;min-height:3.25rem;font-size:1.06rem;font-weight:700;color:var(--teal);text-align:start}
-.founding-card .chip:last-child{border-bottom:0}
-.founding-card .chip:hover{border-color:var(--line);color:var(--cta)}
 /* scroll moments: fade/slide once, quick */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .55s ease,transform .55s ease}
 .reveal.in{opacity:1;transform:none}
@@ -1907,9 +1902,6 @@ button.cookie-state[aria-checked="false"]{background:#fff;color:var(--grey);bord
 /* first-time blocks + cut-down home — 2026-12-17. Accounts build hides .first-time for signed-in users. */
 .first-time-label{font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--terra);margin:0 0 10px}
 body.signed-in .first-time{display:none}
-.routes-line{text-align:center}
-.routes-line p{margin:0 0 14px}
-.routes-line p:last-child{margin:0}
 .trust-line{font-size:1.05rem;line-height:1.6}
 .trust-line button{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 
@@ -2176,11 +2168,6 @@ details[open] summary::after{transform:rotate(180deg)}
 .info-btn:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .info-body{display:none}
 .info-body.open{display:block}
-/* Info-button fixes (2026-12-17): the hero lede-short is forced visible on
-   phones by `.hero .lede-short{display:block}` (max-width:640px), which
-   beats `.info-body{display:none}` — so its button did nothing. This
-   higher-specificity rule keeps it hidden until its button opens it. */
-.hero .lede-short.info-body:not(.open){display:none}
 /* Guide lists: the prohibited-items and cancellation <ul>s sit outside the
    toggled <p>, so they stayed visible and their buttons could not close
    them. Hide each list until its button opens it. */
@@ -2265,9 +2252,9 @@ details[open] summary::after{transform:rotate(180deg)}
 <!-- ============ HOME / SEND ============ -->
 <div class="view" id="view-home">
   <section class="hero">
-    <h1><span data-i18n="h1a">Send a parcel home.</span><br><span class="accent" data-i18n="h1b">Priced by the kilo.</span> <button type="button" class="info-btn" data-info-for="ledeShort" aria-controls="info-ledeShort" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede-short info-body" id="info-ledeShort" data-i18n="ledeShort">Businesses and travellers between North Africa and Europe — total price first, no surprises at handover.</p>
-      <p class="step-label"><span class="step-num" aria-hidden="true">1</span><span data-i18n="step1Label">Step 1 — your route and weight</span></p>
+    <h1><span data-i18n="h1a">Send a parcel home.</span><br><span class="accent" data-i18n="h1b">Priced by the kilo.</span></h1>
+    <p class="lede-short" id="info-ledeShort" data-i18n="ledeShort">Businesses and travellers between North Africa and Europe — total price first, no surprises at handover.</p>
+      <!-- Piece F: Home is a compact entry (From/To/weight + Request a quote) — no Step 1 calculator chrome on Home. -->
 <form class="card quote-card" id="quoteForm" novalidate>
         <div class="grid2">
           <div class="field"><label for="fromCountry" data-i18n="departureCountry">Departure country</label><select id="fromCountry"></select></div>
@@ -2283,11 +2270,10 @@ details[open] summary::after{transform:rotate(180deg)}
             <label for="weight" data-i18n="weight">Parcel weight (kg)</label>
             <input type="number" id="weight" min="0.5" max="30" step="0.5" value="12" inputmode="decimal">
           </div>
-          <button class="btn" type="submit" data-i18n="seeCarriers">See carriers</button>
+          <button type="button" class="btn" data-quote-goto data-i18n="quoteReqBtn">Request a quote</button>
         </div>
         <p class="quote-total" id="quoteTotal" aria-live="polite" hidden></p>
         <p class="error" id="quoteError" role="alert"></p>
-        <button type="button" class="btn secondary" data-quote-goto data-i18n="quoteReqBtn">Request a quote</button>
       </form>
 
   </section>
@@ -2304,12 +2290,12 @@ details[open] summary::after{transform:rotate(180deg)}
         <div class="results-head">
           <div><h2 id="resultsTitle">Quotes</h2><p id="resultsSub"></p></div>
           <div class="sort-box">
-            <span><button type="button" class="btn secondary" id="watchBtn">Watch this route</button><span class="btn-hint" style="display:block" data-i18n="subWatch">Keeps this route on this page only</span></span>
-            <label for="sortSel" data-i18n="sortBy">Sort by</label>
+            <span class="watch-wrap"><button type="button" class="btn secondary" id="watchBtn">Watch this route</button><span class="btn-hint" style="display:block" data-i18n="subWatch">Keeps this route on this page only</span></span>
+            <span class="sort-field"><label for="sortSel" data-i18n="sortBy">Sort by</label>
             <select id="sortSel">
               <option value="price" data-i18n="cheapest">Cheapest first</option>
               <option value="fastest" data-i18n="fastest">Fastest first</option>
-            </select>
+            </select></span>
           </div>
         </div>
         <div class="results-layout">
@@ -2343,22 +2329,11 @@ details[open] summary::after{transform:rotate(180deg)}
   <section class="band sky first-time">
     <div class="wrap">
       <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
-      <div class="section-head"><h2><span data-i18n="homeTrustT">Trust, built into every handover.</span> <button type="button" class="info-btn" data-info-for="homeTrustSub" aria-controls="info-homeTrustSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2><p class="info-body" id="info-homeTrustSub" data-i18n="homeTrustSub">Live location, a 4-digit delivery code and clear rules — planned for launch.</p></div>
+      <div class="section-head"><h2><span data-i18n="homeTrustT">Trust, built into every handover.</span></h2><p id="info-homeTrustSub" data-i18n="homeTrustSub">Live location, a 4-digit delivery code and clear rules — planned for launch.</p></div>
       <p class="trust-line"><span data-i18n="trustLine">ID checks, payment held until delivery, and a 4-digit code at handover.</span> <button type="button" data-goto="security"><span data-i18n="secFullTitle">Security &amp; trust — how your parcel and payment are protected</span></button></p>
     </div>
   </section>
-
-
-  <section class="band routes-line first-time">
-    <div class="wrap">
-      <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
-      <p hidden><strong id="homeCorridorStats"></strong></p>
-      <div class="founding-grid" id="foundingGrid"></div>
-      <p><button type="button" class="btn secondary" data-goto="corridors"><span data-i18n="trCorridorsBtn">See all corridors</span></button></p>
-      <p><button type="button" class="btn secondary" data-goto="browse"><span data-i18n="navBrowse">Browse ads</span></button>
-      <button type="button" class="btn secondary" data-goto="guide"><span data-i18n="navGuide">Guide &amp; FAQ</span></button></p>
-    </div>
-  </section></div>
+</div>
 
 <!-- ============ SEND A PARCEL ============ -->
 <div class="view" id="view-send">
@@ -2434,8 +2409,8 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-corridors">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="scCorridors">All corridors</p>
-    <h1><span data-i18n="corridorsExplorerT">All corridors explorer</span> <button type="button" class="info-btn" data-info-for="expandSub allCorridorsNote" aria-controls="info-expandSub info-allCorridorsNote" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-expandSub" data-i18n="expandSub">The three founding routes come first, but your rate card is not limited to them. Post an ad for any North African city to any European city — and back — and set your own price per kilo on each route you add.</p>
+    <h1><span data-i18n="corridorsExplorerT">All corridors explorer</span></h1>
+    <p class="lede" id="info-expandSub" data-i18n="expandSub">The three founding routes come first, but your rate card is not limited to them. Post an ad for any North African city to any European city — and back — and set your own price per kilo on each route you add.</p>
     <div class="hero-ctas">
       <button class="btn btn-desc" id="corridorsGetQuote"><span class="btn-title" data-i18n="ctaQuote">Get a quote</span><span class="btn-sub" data-i18n="subQuote">See prices per kilo for your route</span></button>
       <button class="btn secondary btn-desc" data-post-type="business"><span class="btn-title" data-i18n="bizCta">Post a business ad</span><span class="btn-sub" data-i18n="subBizAd">List your route and your price per kilo</span></button>
@@ -2446,7 +2421,7 @@ details[open] summary::after{transform:rotate(180deg)}
       <div class="founding-grid" id="explorerFoundingGrid"></div>
       <div class="corridor-stats">
         <strong id="explorerCorridorStats" hidden></strong>
-        <p class="info-body" id="info-allCorridorsNote" data-i18n="allCorridorsNote">Every pair is selectable in quote search, Browse ads filters, Post an ad and business rate-setting — so a business can expand to any route, not just the founding three. Routes with no example supply yet say so honestly instead of inventing carriers.</p>
+        <p id="info-allCorridorsNote" data-i18n="allCorridorsNote">Every pair is selectable in quote search, Browse ads filters, Post an ad and business rate-setting — so a business can expand to any route, not just the founding three. Routes with no example supply yet say so honestly instead of inventing carriers.</p>
       </div>
       <details class="city-details"><summary><span data-i18n="seeAllCities">See all cities</span> <span class="read-more" data-i18n="readMore">Read more</span></summary>
       <div class="city-groups">
@@ -2460,16 +2435,16 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-browse">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="navBrowse">Browse ads</p>
-    <h1><span data-i18n="dirTitle">Every ad, one shore to the other.</span> <button type="button" class="info-btn" data-info-for="dirSub" aria-controls="info-dirSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-dirSub" data-i18n="dirSub">Example ads from transport businesses and individual travellers. Real ads will appear here as carriers and travellers join at launch.</p>
+    <h1><span data-i18n="dirTitle">Every ad, one shore to the other.</span></h1>
+    <p class="lede" id="info-dirSub" data-i18n="dirSub">Example ads from transport businesses and individual travellers. Real ads will appear here as carriers and travellers join at launch.</p>
   </section>
   <section class="band" style="padding-top:44px">
     <div class="wrap">
       <p style="margin:0 0 18px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" data-goto="post" data-i18n="navPost">Post an ad</button><button type="button" class="btn secondary" data-goto="guide" data-i18n="navGuide">Guide &amp; FAQ</button></p>
       <p class="note" data-i18n="displayCurrencyNote" style="margin:0 0 18px">Display only: converted amounts are approximate (indicative rate) and are never charged. The amount deducted is always the EUR amount shown.</p>
       <div class="sender-head">
-        <h2><span data-i18n="dirTripsT">Traveller trips.</span> <button type="button" class="info-btn" data-info-for="dirTripsSub" aria-controls="info-dirTripsSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
-        <p class="info-body" id="info-dirTripsSub" data-i18n="dirTripsSub">A traveller or a transport business carrying parcels on a trip they are already making — pick an ad and make an offer, or book the listed price.</p>
+        <h2><span data-i18n="dirTripsT">Traveller trips.</span></h2>
+        <p id="info-dirTripsSub" data-i18n="dirTripsSub">A traveller or a transport business carrying parcels on a trip they are already making — pick an ad and make an offer, or book the listed price.</p>
       </div>
       <p class="btn-hint start" style="margin:0 0 20px" data-i18n="subFilters">Choose a route below. The ads under the filters update straight away.</p>
       <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="browseFilters"><span data-i18n="filtersT">Search &amp; filters</span><span class="chev" aria-hidden="true">&#9662;</span></button>
@@ -2492,8 +2467,8 @@ details[open] summary::after{transform:rotate(180deg)}
       <div class="dir-grid" id="dirGrid"></div>
       <p class="note" data-i18n="exampleNote2">Ads marked “Example” are not live offers. “New on AtlasPassage” means the advertiser has not completed deliveries through the platform yet — no ratings are shown before real deliveries happen.</p>
       <div class="sender-head">
-        <h2><span data-i18n="senderRequestsT">Sender requests.</span> <button type="button" class="info-btn" data-info-for="senderRequestsSub" aria-controls="info-senderRequestsSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
-        <p class="info-body" id="info-senderRequestsSub" data-i18n="senderRequestsSub">The other side of the marketplace: people with a parcel looking for space on their route. Senders post a parcel and their price for negotiation. Operators accept, decline, or counter-offer, and the sender can counter back until a price is agreed. Example posts; nothing is live yet.</p>
+        <h2><span data-i18n="senderRequestsT">Sender requests.</span></h2>
+        <p id="info-senderRequestsSub" data-i18n="senderRequestsSub">The other side of the marketplace: people with a parcel looking for space on their route. Senders post a parcel and their price for negotiation. Operators accept, decline, or counter-offer, and the sender can counter back until a price is agreed. Example posts; nothing is live yet.</p>
       </div>
       <div class="dir-grid" id="senderGrid"></div>
       <div id="negPanelBrowse" aria-live="polite"></div>
@@ -2514,8 +2489,8 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="op-mini">
       <div>
         <span class="op-pill" data-i18n="opPill">Founding carriers — limited spots</span>
-        <h2><span data-i18n="opMiniBizT">Sign up now free. 60-day free trial at launch.</span> <button type="button" class="info-btn" data-info-for="opWaitP" aria-controls="info-opWaitP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
-        <p class="info-body" id="info-opWaitP" data-i18n="opWaitP">No payment, no card, no commitment. Only after your 60-day trial do you choose: 10% per accepted order, or €39/month + 4%. Founding spots are limited and offered in signup order — be the name senders see first.</p>
+        <h2><span data-i18n="opMiniBizT">Sign up now free. 60-day free trial at launch.</span></h2>
+        <p id="info-opWaitP" data-i18n="opWaitP">No payment, no card, no commitment. Only after your 60-day trial do you choose: 10% per accepted order, or €39/month + 4%. Founding spots are limited and offered in signup order — be the name senders see first.</p>
         <ul class="trial-points"><li data-i18n="trialPoint1">60 days free</li><li data-i18n="trialPoint3">No card</li><li data-i18n="trialPoint4">No commitment</li></ul>
       </div>
       <button type="button" class="btn terra" data-signup-goto data-i18n="trialCta">Sign up now — free trial when we launch</button>
@@ -2549,11 +2524,11 @@ details[open] summary::after{transform:rotate(180deg)}
   </section>
   <section class="band sand" id="routeWaitSection">
     <div class="wrap">
-      <div class="section-head"><h2><span data-i18n="routeWaitT">Waiting list by route.</span> <button type="button" class="info-btn" data-info-for="routeWaitSub" aria-controls="info-routeWaitSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2><p class="info-body" id="info-routeWaitSub" data-i18n="routeWaitSub">Demand is counted per route and direction, so carriers can see exactly where parcels are waiting.</p></div>
+      <div class="section-head"><h2><span data-i18n="routeWaitT">Waiting list by route.</span></h2><p id="info-routeWaitSub" data-i18n="routeWaitSub">Demand is counted per route and direction, so carriers can see exactly where parcels are waiting.</p></div>
       <div class="route-wait-grid" id="routeWaitGrid" aria-live="polite"></div>
       <div class="card route-wait-form">
-        <h3 style="font-size:1.3rem;margin-bottom:8px"><span data-i18n="joinRouteWait">Join a route waiting list</span> <button type="button" class="info-btn" data-info-for="routeWaitNote" aria-controls="info-routeWaitNote" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-        <p class="info-body" style="color:var(--grey)" id="info-routeWaitNote" data-i18n="routeWaitNote">Join the waiting list for your route on the signup form on this page. In the form, choose “Sender” and add your collection and destination cities.</p>
+        <h3 style="font-size:1.3rem;margin-bottom:8px"><span data-i18n="joinRouteWait">Join a route waiting list</span></h3>
+        <p style="color:var(--grey)" id="info-routeWaitNote" data-i18n="routeWaitNote">Join the waiting list for your route on the signup form on this page. In the form, choose “Sender” and add your collection and destination cities.</p>
         <button type="button" class="btn block btn-desc" data-signup-goto><span class="btn-title" data-i18n="joinRouteWait">Join a route waiting list</span><span class="btn-sub" data-i18n="signupSavedSub">Takes you to the signup form — entries are saved</span></button>
       </div>
     </div>
@@ -2621,8 +2596,8 @@ details[open] summary::after{transform:rotate(180deg)}
               <p class="field-error" id="sContactError" hidden></p></div>
           </div>
           <div id="opRoutesArea">
-            <h3 class="route-head"><span data-i18n="opCollectT">Where do you collect parcels?</span> <button type="button" class="info-btn" data-info-for="opCollectHint" aria-controls="info-opCollectHint" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-            <p class="signup-embed-lede info-body" id="info-opCollectHint" data-i18n="opCollectHint">Add every city you collect parcels from. You can add cities from different countries.</p>
+            <h3 class="route-head"><span data-i18n="opCollectT">Where do you collect parcels?</span></h3>
+            <p class="signup-embed-lede" id="info-opCollectHint" data-i18n="opCollectHint">Add every city you collect parcels from. You can add cities from different countries.</p>
             <div class="grid2">
               <div class="field"><label for="opCollCountry" data-i18n="qFromCountry">From country</label>
                 <select id="opCollCountry" aria-describedby="opCollError"></select></div>
@@ -2633,8 +2608,8 @@ details[open] summary::after{transform:rotate(180deg)}
             <p class="field-error" id="opCollError" hidden></p>
             <div class="op-chip-list" id="opCollChips" aria-live="polite"></div>
 
-            <h3 class="route-head"><span data-i18n="opDestT">Where do you deliver parcels?</span> <button type="button" class="info-btn" data-info-for="opDestHint" aria-controls="info-opDestHint" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-            <p class="signup-embed-lede info-body" id="info-opDestHint" data-i18n="opDestHint">Add every city you deliver parcels to.</p>
+            <h3 class="route-head"><span data-i18n="opDestT">Where do you deliver parcels?</span></h3>
+            <p class="signup-embed-lede" id="info-opDestHint" data-i18n="opDestHint">Add every city you deliver parcels to.</p>
             <div class="grid2">
               <div class="field"><label for="opDestCountry" data-i18n="qToCountry">To country</label>
                 <select id="opDestCountry" aria-describedby="opDestError"></select></div>
@@ -2646,8 +2621,8 @@ details[open] summary::after{transform:rotate(180deg)}
             <div class="op-chip-list" id="opDestChips" aria-live="polite"></div>
 
           <div id="opRoutesBuilder">
-            <h3 class="route-head"><span data-i18n="opRoutesT">Your routes and dates</span> <button type="button" class="info-btn" data-info-for="opRoutesHint" aria-controls="info-opRoutesHint" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-            <p class="signup-embed-lede info-body" id="info-opRoutesHint" data-i18n="opRoutesHint">Pair a collection city with a destination city, then tap the dates you collect and deliver. Add as many routes as you run.</p>
+            <h3 class="route-head"><span data-i18n="opRoutesT">Your routes and dates</span></h3>
+            <p class="signup-embed-lede" id="info-opRoutesHint" data-i18n="opRoutesHint">Pair a collection city with a destination city, then tap the dates you collect and deliver. Add as many routes as you run.</p>
             <div id="opRoutes"></div>
             <button type="button" class="btn secondary" id="opAddRouteBtn" data-i18n="opAddRoute">Add another route</button>
             <p class="field-error" id="opRoutesError" hidden></p>
@@ -2669,16 +2644,16 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-business">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="navBusiness">For businesses</p>
-    <h1><span data-i18n="bizTitle">Your routes. Your prices. Fuller vans.</span> <button type="button" class="info-btn" data-info-for="bizSub" aria-controls="info-bizSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-bizSub" data-i18n="bizSub">Publish the routes you run and your price per kilogram. Senders will find you and pay your price — AtlasPassage never adds a markup for the sender.</p>
+    <h1><span data-i18n="bizTitle">Your routes. Your prices. Fuller vans.</span></h1>
+    <p class="lede" id="info-bizSub" data-i18n="bizSub">Publish the routes you run and your price per kilogram. Senders will find you and pay your price — AtlasPassage never adds a markup for the sender.</p>
     <div class="hero-ctas">
       <button type="button" class="btn terra btn-desc" data-signup-goto><span class="btn-title" data-i18n="trialCta">Sign up now — free trial when we launch</span><span class="btn-sub" data-i18n="opCtaSub">Two minutes on the signup form — entries are saved</span></button>
     </div>
     <div class="op-mini">
       <div>
         <span class="op-pill" data-i18n="opPill">Founding carriers — limited spots</span>
-        <h2><span data-i18n="opMiniBizT">Sign up now free. 60-day free trial at launch.</span> <button type="button" class="info-btn" data-info-for="opMiniBizP" aria-controls="info-opMiniBizP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
-        <p class="info-body" id="info-opMiniBizP" data-i18n="opMiniBizP">Free listing and featured placement for founding carriers. No payment, no card, no commitment — only after your 60-day trial do you choose 10% per accepted order, or €39/month + 4%. You set your price per kilo and your departure days; customers find you.</p>
+        <h2><span data-i18n="opMiniBizT">Sign up now free. 60-day free trial at launch.</span></h2>
+        <p id="info-opMiniBizP" data-i18n="opMiniBizP">Free listing and featured placement for founding carriers. No payment, no card, no commitment — only after your 60-day trial do you choose 10% per accepted order, or €39/month + 4%. You set your price per kilo and your departure days; customers find you.</p>
         <ul class="trial-points"><li data-i18n="trialPoint1">60 days free</li><li data-i18n="trialPoint3">No card</li><li data-i18n="trialPoint4">No commitment</li></ul>
         <p style="margin-top:14px"><button type="button" class="link-arrow" data-goto="fees"><span data-i18n="feesLink">How fees work &rarr;</span></button></p>
       </div>
@@ -2689,12 +2664,12 @@ details[open] summary::after{transform:rotate(180deg)}
   <section class="band sand first-time">
     <div class="wrap">
       <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
-      <div class="section-head"><h2><span data-i18n="onboardT">Two ways to carry.</span> <button type="button" class="info-btn" data-info-for="onboardSub" aria-controls="info-onboardSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2><p class="info-body" id="info-onboardSub" data-i18n="onboardSub">Free listing on both tracks. Verification is planned for launch.</p></div>
+      <div class="section-head"><h2><span data-i18n="onboardT">Two ways to carry.</span></h2><p id="info-onboardSub" data-i18n="onboardSub">Free listing on both tracks. Verification is planned for launch.</p></div>
       <div class="onboard-grid">
-        <article class="onboard-card"><h3><span data-i18n="bizTrackT">Business — verified company</span> <button type="button" class="info-btn" data-info-for="bizTrackP" aria-controls="info-bizTrackP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p class="info-body" id="info-bizTrackP" data-i18n="bizTrackP">For agencies and transport companies on regular routes.</p>
+        <article class="onboard-card"><h3><span data-i18n="bizTrackT">Business — verified company</span></h3><p id="info-bizTrackP" data-i18n="bizTrackP">For agencies and transport companies on regular routes.</p>
           <ul><li data-i18n="bizTrack1">Sign up yourself, free.</li><li data-i18n="bizTrack2">At launch: company registration, transport licence and CMR insurance checked.</li><li data-i18n="bizTrack3">Publish €/kg, minimum, departure days, capacity and tracking.</li></ul>
           <button type="button" class="btn terra" data-signup-goto data-i18n="trialCta">Sign up now — free trial when we launch</button></article>
-        <article class="onboard-card"><h3><span data-i18n="travTrackT">Traveller — verified ID + verified trip</span> <button type="button" class="info-btn" data-info-for="travTrackP" aria-controls="info-travTrackP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p class="info-body" id="info-travTrackP" data-i18n="travTrackP">For individuals carrying on a journey they are already making.</p>
+        <article class="onboard-card"><h3><span data-i18n="travTrackT">Traveller — verified ID + verified trip</span></h3><p id="info-travTrackP" data-i18n="travTrackP">For individuals carrying on a journey they are already making.</p>
           <ul><li data-i18n="travTrack1">Post your trip free — route, date and spare kilos.</li><li data-i18n="travTrack2">At launch: government ID and trip proof checked before accepting.</li><li data-i18n="travTrack3">First name only in public; delivery confirmed by recipient code.</li></ul>
           <button type="button" class="link-arrow" data-goto="traveller"><span data-i18n="tileTravLink">See how it works for travellers</span></button></article>
       </div>
@@ -2725,19 +2700,18 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="wrap">
       <div class="two-col">
         <div class="panel" id="signupPanel">
-          <h3><span data-i18n="signupSaved">Sign up</span> <button type="button" class="info-btn" data-info-for="signupPanelP" aria-controls="info-signupPanelP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
+          <h3><span data-i18n="signupSaved">Sign up</span></h3>
           <p data-i18n="signupTrialLine">Free 60-day trial when we launch, no card, no commitment, then 10% or €39/month + 4%.</p>
           <div class="signup-saved">
-            <p class="info-body" id="info-signupPanelP" data-i18n="signupPanelP">Join the waiting list or sign up as an operator on the signup form on this page. Your signup is saved — no ID upload yet, and no bookings or payments yet.</p>
+            <p id="info-signupPanelP" data-i18n="signupPanelP">Join the waiting list or sign up as an operator on the signup form on this page. Your signup is saved — no ID upload yet, and no bookings or payments yet.</p>
             <button type="button" class="btn block" data-signup-goto data-i18n="signupSaved">Sign up</button>
           </div>
           <div class="no-id-note" data-i18n="noIdYet">No ID upload yet — we will ask for licence/CMR verification by a secure link once the secure backend is ready. Please do not send ID documents now.</div>
         </div>
 
         <div class="panel">
-          <h3><span data-i18n="portalTitle">Your company portal</span> <button type="button" class="info-btn" data-info-for="portalSub portalNote" aria-controls="info-portalSub info-portalNote" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-          <p class="info-body" id="info-portalSub" data-i18n="portalSub">Signed-up carriers will manage everything in one place:</p>
-          <p class="info-body" id="info-portalNote" data-i18n="portalNote">Senders will track orders in “My deliveries” once a carrier accepts a request. Portal and tracking open with carrier and sender accounts at launch.</p>
+          <h3><span data-i18n="portalTitle">Your company portal</span></h3>
+          <p id="info-portalNote" data-i18n="portalNote">Senders will track orders in “My deliveries” once a carrier accepts a request. Portal and tracking open with carrier and sender accounts at launch.</p>
           <p style="margin-top:14px"><button type="button" class="btn terra" data-signup-goto data-i18n="trialCta">Sign up now — free trial when we launch</button></p>
           <p style="margin-top:28px"><span data-i18n="verifyOnboard">Verification is part of onboarding after you sign up.</span> <button type="button" class="link-arrow" data-signup-goto><span data-i18n="signupSaved">Sign up</span></button></p>
         </div>
@@ -2750,8 +2724,8 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-fees">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="feesEyebrow">For carriers &amp; businesses — your terms</p>
-    <h1><span data-i18n="feesTitle">How fees work.</span> <button type="button" class="info-btn" data-info-for="feesLede" aria-controls="info-feesLede" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-feesLede" data-i18n="feesLede">Join free — no fees while we launch. The full fee model is here, in one place, before you sign up.</p>
+    <h1><span data-i18n="feesTitle">How fees work.</span></h1>
+    <p class="lede" id="info-feesLede" data-i18n="feesLede">Join free — no fees while we launch. The full fee model is here, in one place, before you sign up.</p>
     <div class="hero-ctas"><button type="button" class="btn terra btn-desc" data-signup-goto><span class="btn-title" data-i18n="trialCta">Sign up now — free trial when we launch</span><span class="btn-sub" data-i18n="opCtaSub">Two minutes on the signup form — entries are saved</span></button></div>
   </section>
   <section class="band aqua" id="feesSection">
@@ -2760,16 +2734,15 @@ details[open] summary::after{transform:rotate(180deg)}
       <div class="trial-card">
         <div>
           <span class="op-pill" data-i18n="trialPill">60-day free trial at launch</span>
-          <h3><span data-i18n="trialFeesT">Free for your first 60 days. Fees only after that.</span> <button type="button" class="info-btn" data-info-for="trialFeesP" aria-controls="info-trialFeesP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-          <p class="info-body" id="info-trialFeesP" data-i18n="trialFeesP">Sign up now for free — your trial starts when we launch. For 60 days there is no platform fee. Only after the trial do you choose 10% per order or €39/month + 4%.</p>
+          <h3><span data-i18n="trialFeesT">Free for your first 60 days. Fees only after that.</span></h3>
+          <p id="info-trialFeesP" data-i18n="trialFeesP">Sign up now for free — your trial starts when we launch. For 60 days there is no platform fee. Only after the trial do you choose 10% per order or €39/month + 4%.</p>
           <ul class="trial-points"><li data-i18n="trialPoint2">No payment now</li><li data-i18n="trialPoint3">No card</li><li data-i18n="trialPoint4">No commitment</li></ul>
         </div>
         <button type="button" class="btn terra" data-signup-goto data-i18n="trialCta">Sign up now — free trial when we launch</button>
       </div>
       <div class="model">
-        <div class="panel"><div class="big-fee">10%</div><h3><span data-i18n="feeT">Platform fee</span> <button type="button" class="info-btn" data-info-for="feeP" aria-controls="info-feeP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p id="info-feeP" data-i18n="feeP" class="info-body">Only after the 60-day trial: 10% pay-as-you-go (9% with SEPA) or €39/month + 4% (3% with SEPA), charged to the business. The sender pays the EUR price shown, nothing added.</p></div>
-        <div class="panel"><div class="big-fee" data-i18n="subBig">€39/mo</div><h3><span data-i18n="subT">Or subscribe</span> <button type="button" class="info-btn" data-info-for="subP" aria-controls="info-subP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p class="info-body" id="info-subP" data-i18n="subP">An optional monthly or yearly subscription will replace the percentage fee for regular carriers.</p></div>
-        <div class="panel"><div class="big-fee" data-i18n="payBig">SEPA −1 pt</div><h3><span data-i18n="payT">How you'll get paid</span> <button type="button" class="info-btn" data-info-for="payP" aria-controls="info-payP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3><p id="info-payP" data-i18n="payP" class="info-body">Cash is paid to you at handover. Card payment via a secure card payment provider is planned, not live yet.</p></div>
+        <div class="panel"><div class="big-fee">10%</div><h3><span data-i18n="feeT">Platform fee</span></h3><p id="info-feeP" data-i18n="feeP">Only after the 60-day trial: 10% pay-as-you-go (9% with SEPA) or €39/month + 4% (3% with SEPA), charged to the business. The sender pays the EUR price shown, nothing added.</p></div>
+        <div class="panel"><div class="big-fee" data-i18n="subBig">€39/mo</div><h3><span data-i18n="subT">Or subscribe</span></h3><p id="info-subP" data-i18n="subP">An optional monthly or yearly subscription will replace the percentage fee for regular carriers.</p></div>
       </div>
       <p class="note" style="max-width:880px;margin:0 auto 16px">The full 4-model comparison — your own orders, kilos and rates under each model — lives in the operator dashboard once you sign up. It uses your numbers, not examples.</p>
     </div>
@@ -2780,8 +2753,8 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-traveller">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="navTraveller">For travellers</p>
-    <h1><span data-i18n="travTitle">Travelling anyway? Carry a parcel.</span> <button type="button" class="info-btn" data-info-for="travSub" aria-controls="info-travSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-travSub" data-i18n="travSub">Post the trip you are already making — by car, ferry or plane — set your price per kilo, and keep your listed rate. Sign up now for free and get a 60-day free trial when we launch — no payment, no card, no commitment.</p>
+    <h1><span data-i18n="travTitle">Travelling anyway? Carry a parcel.</span></h1>
+    <p class="lede" id="info-travSub" data-i18n="travSub">Post the trip you are already making — by car, ferry or plane — set your price per kilo, and keep your listed rate. Sign up now for free and get a 60-day free trial when we launch — no payment, no card, no commitment.</p>
     <div class="hero-ctas">
       <button class="btn btn-desc" data-goto="post"><span class="btn-title" data-i18n="travCta">Post your trip</span><span class="btn-sub" data-i18n="subTrip">List your route, date and spare kilos</span></button>
       <button class="btn secondary btn-desc" data-goto-anchor="browse:dirGrid"><span class="btn-title" data-i18n="travBrowse">See example ads</span><span class="btn-sub" data-i18n="subBrowse">See carriers and travellers on a route</span></button>
@@ -2790,8 +2763,8 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="op-mini">
       <div>
         <span class="op-pill" data-i18n="opPillTrav">Founding travellers — limited spots</span>
-        <h2><span data-i18n="opMiniTravT">Your trip is already happening. Your spare kilos can pay for it.</span> <button type="button" class="info-btn" data-info-for="opMiniTravP" aria-controls="info-opMiniTravP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
-        <p class="info-body" id="info-opMiniTravP" data-i18n="opMiniTravP">Sign up now for free and get a 60-day free trial when we launch — no payment, no card, no commitment. Post free, set your own price per kilo, and keep your listed rate; the sender pays the service fee, not you.</p>
+        <h2><span data-i18n="opMiniTravT">Your trip is already happening. Your spare kilos can pay for it.</span></h2>
+        <p id="info-opMiniTravP" data-i18n="opMiniTravP">Sign up now for free and get a 60-day free trial when we launch — no payment, no card, no commitment. Post free, set your own price per kilo, and keep your listed rate; the sender pays the service fee, not you.</p>
         <ul class="trial-points"><li data-i18n="trialPoint1">60 days free</li><li data-i18n="trialPoint3">No card</li><li data-i18n="trialPoint4">No commitment</li></ul>
       </div>
       <button type="button" class="btn terra" data-signup-goto data-i18n="trialCta">Sign up now — free trial when we launch</button>
@@ -2803,8 +2776,8 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="wrap">
       <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
       <div class="section-head">
-        <h2><span data-i18n="trustTitle">Traveller trust &amp; safety rules.</span> <button type="button" class="info-btn" data-info-for="trustSub" aria-controls="info-trustSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
-        <p class="info-body" id="info-trustSub" data-i18n="trustSub">Rules for travellers. For review only — not legal advice. No ID check happens here.</p>
+        <h2><span data-i18n="trustTitle">Traveller trust &amp; safety rules.</span></h2>
+        <p id="info-trustSub" data-i18n="trustSub">Rules for travellers. For review only — not legal advice. No ID check happens here.</p>
       </div>
       <div class="trust-quote"><p data-i18n="trustQuote">Carrying for someone else means you're responsible for what's in your bag at the border. Only accept parcels you've seen inside, never sealed ones. If you can't describe it to a customs officer, don't carry it. You can refuse any item, at any point, no questions asked.</p></div>
       <div class="rules-grid" id="trustRules"></div>
@@ -2826,10 +2799,10 @@ details[open] summary::after{transform:rotate(180deg)}
           </ul>
         </div>
         <div class="panel">
-          <h3><span data-i18n="travFeeT">What it will cost you</span> <button type="button" class="info-btn" data-info-for="travFeeP" aria-controls="info-travFeeP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-          <p class="info-body" id="info-travFeeP" data-i18n="travFeeP">Posting an ad will be free. A small platform fee on accepted bookings is planned; the rate for travellers will be confirmed before launch. Senders always pay the price shown in your ad — nothing is added for them.</p>
-          <h3 style="margin-top:28px"><span data-i18n="travWhoT">Who can post?</span> <button type="button" class="info-btn" data-info-for="travWhoP" aria-controls="info-travWhoP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-          <p class="info-body" id="info-travWhoP" data-i18n="travWhoP">Anyone making the trip: visiting family, driving home for the holidays, taking the ferry with an empty boot. Businesses with regular routes have their own page and portal.</p>
+          <h3><span data-i18n="travFeeT">What it will cost you</span></h3>
+          <p id="info-travFeeP" data-i18n="travFeeP">Posting an ad will be free. A small platform fee on accepted bookings is planned; the rate for travellers will be confirmed before launch. Senders always pay the price shown in your ad — nothing is added for them.</p>
+          <h3 style="margin-top:28px"><span data-i18n="travWhoT">Who can post?</span></h3>
+          <p id="info-travWhoP" data-i18n="travWhoP">Anyone making the trip: visiting family, driving home for the holidays, taking the ferry with an empty boot. Businesses with regular routes have their own page and portal.</p>
       <div class="launch-offer">
         <h3 data-i18n="launchTravT">Launch offer</h3>
         <p class="launch-note" data-i18n="launchNote">Launch only — for a limited time.</p>
@@ -2850,8 +2823,8 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-post">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="navPost">Post an ad</p>
-    <h1><span data-i18n="postTitle">Put your route on the map.</span> <button type="button" class="info-btn" data-info-for="postSub" aria-controls="info-postSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-postSub" data-i18n="postSub">A business running regular routes, or a person making one trip — post an ad with your price per kilo and how much you can carry.</p>
+    <h1><span data-i18n="postTitle">Put your route on the map.</span></h1>
+    <p class="lede" id="info-postSub" data-i18n="postSub">A business running regular routes, or a person making one trip — post an ad with your price per kilo and how much you can carry.</p>
   </section>
   <section class="band aqua" style="padding-top:48px">
     <div class="wrap">
@@ -2907,8 +2880,8 @@ details[open] summary::after{transform:rotate(180deg)}
         <div class="field"><label for="adNotes" data-i18n="adNotes">Anything senders should know?</label>
           <textarea id="adNotes" maxlength="1000" placeholder="Meeting point, what you can and can't carry…"></textarea></div>
         <div class="biz-fields" id="businessFields" hidden>
-          <h3><span data-i18n="bizFieldsT">Business rate-setting</span> <button type="button" class="info-btn" data-info-for="bizFieldsP" aria-controls="info-bizFieldsP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-          <p class="info-body" id="info-bizFieldsP" data-i18n="bizFieldsP">Departure days, cut-off and your terms. Nothing is published.</p>
+          <h3><span data-i18n="bizFieldsT">Business rate-setting</span></h3>
+          <p id="info-bizFieldsP" data-i18n="bizFieldsP">Departure days, cut-off and your terms. Nothing is published.</p>
           <div class="grid3">
             <div class="field"><label for="adDepDays" data-i18n="depDays">Departure days</label><input type="text" id="adDepDays" maxlength="80" data-i18n-ph="depDaysPh" placeholder="Mon, Thu"></div>
             <div class="field"><label for="adCutoff" data-i18n="cutoff">Booking cut-off</label><input type="text" id="adCutoff" maxlength="80" placeholder="18:00 day before"></div>
@@ -2955,9 +2928,9 @@ details[open] summary::after{transform:rotate(180deg)}
       </form>
 
       <form class="card post-card" id="senderForm" novalidate hidden>
-        <div class="neg-expl"><h3><span data-i18n="negMenu">Post a parcel — name your price</span> <button type="button" class="info-btn" data-info-for="negExplP negRulesLine" aria-controls="info-negExplP info-negRulesLine" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-          <p class="info-body" id="info-negExplP" data-i18n="negExplP">Price negotiation for parcels: you post the route and your price, and operators reply.</p>
-          <p class="neg-rules info-body" id="info-negRulesLine" data-i18n="negRulesLine">Fair rules: maximum 2 counter-offers per side, each step expires after 24 hours, the total is shown at every step, and the agreed price is frozen at acceptance.</p>
+        <div class="neg-expl"><h3><span data-i18n="negMenu">Post a parcel — name your price</span></h3>
+          <p id="info-negExplP" data-i18n="negExplP">Price negotiation for parcels: you post the route and your price, and operators reply.</p>
+          <p class="neg-rules" id="info-negRulesLine" data-i18n="negRulesLine">Fair rules: maximum 2 counter-offers per side, each step expires after 24 hours, the total is shown at every step, and the agreed price is frozen at acceptance.</p>
           <ol class="neg-steps">
             <li><strong>1</strong><span data-i18n="negStep1">You offer a price per kilo — or a total.</span></li>
             <li><strong>2</strong><span data-i18n="negStep2">Businesses and travellers accept, decline, or counter-offer.</span></li>
@@ -3016,28 +2989,28 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-guide">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="navGuide">Guide &amp; FAQ</p>
-    <h1><span data-i18n="guideTitle">Parcel guide.</span> <button type="button" class="info-btn" data-info-for="guideSub" aria-controls="info-guideSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-guideSub" data-i18n="guideSub">Pack it well, declare it honestly, hand it over carefully — whether a business or a traveller carries it.</p>
+    <h1><span data-i18n="guideTitle">Parcel guide.</span></h1>
+    <p class="lede" id="info-guideSub" data-i18n="guideSub">Pack it well, declare it honestly, hand it over carefully — whether a business or a traveller carries it.</p>
   </section>
   <section class="band first-time" style="padding-top:40px">
     <div class="wrap prose">
       <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
-      <h3><span data-i18n="packT">Packing</span> <button type="button" class="info-btn" data-info-for="packP" aria-controls="info-packP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-      <p class="info-body" id="info-packP" data-i18n="packP">Use a strong box or suitcase, cushion fragile items, and seal every seam. Write the receiver's name, address and phone number on the outside — and put a copy inside too.</p>
+      <h3><span data-i18n="packT">Packing</span></h3>
+      <p id="info-packP" data-i18n="packP">Use a strong box or suitcase, cushion fragile items, and seal every seam. Write the receiver's name, address and phone number on the outside — and put a copy inside too.</p>
       <h3><span data-i18n="prohibTitle">Prohibited items</span> <button type="button" class="info-btn" data-info-for="prohibSub" aria-controls="info-prohibSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
       <p class="info-body" id="info-prohibSub" data-i18n="prohibSub">Businesses and travellers cannot accept these. When in doubt, ask before you pack.</p>
       <ul class="prohibited" id="prohibList"></ul>
-      <h3><span data-i18n="declareT">Declare what's inside</span> <button type="button" class="info-btn" data-info-for="declareP" aria-controls="info-declareP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-      <p class="info-body" id="info-declareP" data-i18n="declareP">Tell the carrier or traveller exactly what you are sending, and let them check. The exporter is responsible for customs declarations, duties and taxes, and undeclared goods can be seized at the border.</p>
-      <h3><span data-i18n="handoverT">Handover</span> <button type="button" class="info-btn" data-info-for="handoverP" aria-controls="info-handoverP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-      <p class="info-body" id="info-handoverP" data-i18n="handoverP">Agree the pickup place and time, weigh the parcel together, and keep your receipt until the receiver confirms delivery.</p>
-      <h3><span data-i18n="guideTravT">Sending with a traveller</span> <button type="button" class="info-btn" data-info-for="guideTravP" aria-controls="info-guideTravP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-      <p class="info-body" id="info-guideTravP" data-i18n="guideTravP">Extra rules apply: ID checks, a contents list with a photo, no sealed parcels, and a delivery code.</p>
+      <h3><span data-i18n="declareT">Declare what's inside</span></h3>
+      <p id="info-declareP" data-i18n="declareP">Tell the carrier or traveller exactly what you are sending, and let them check. The exporter is responsible for customs declarations, duties and taxes, and undeclared goods can be seized at the border.</p>
+      <h3><span data-i18n="handoverT">Handover</span></h3>
+      <p id="info-handoverP" data-i18n="handoverP">Agree the pickup place and time, weigh the parcel together, and keep your receipt until the receiver confirms delivery.</p>
+      <h3><span data-i18n="guideTravT">Sending with a traveller</span></h3>
+      <p id="info-guideTravP" data-i18n="guideTravP">Extra rules apply: ID checks, a contents list with a photo, no sealed parcels, and a delivery code.</p>
       <div class="guide-actions"><button type="button" class="shortcut-card" data-goto-anchor="traveller:travellerRules"><span class="sc-title" data-i18n="guideTravLink">Read the traveller rules</span><span class="sc-sub" data-i18n="subRules">Safety rules if a traveller carries your parcel</span></button></div>
-      <h3><span data-i18n="guideGuardT">Keep the deal on AtlasPassage</span> <button type="button" class="info-btn" data-info-for="guideGuardP" aria-controls="info-guideGuardP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-      <p class="info-body" id="info-guideGuardP" data-i18n="guideGuardP"></p>
-      <h3><span data-i18n="guideSecT">Security &amp; the AtlasPassage Assistant</span> <button type="button" class="info-btn" data-info-for="guideSecP" aria-controls="info-guideSecP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h3>
-      <p class="info-body" id="info-guideSecP" data-i18n="guideSecP"></p>
+      <h3><span data-i18n="guideGuardT">Keep the deal on AtlasPassage</span></h3>
+      <p id="info-guideGuardP" data-i18n="guideGuardP"></p>
+      <h3><span data-i18n="guideSecT">Security &amp; the AtlasPassage Assistant</span></h3>
+      <p id="info-guideSecP" data-i18n="guideSecP"></p>
       <div class="guide-actions">
         <button type="button" class="shortcut-card security" data-goto="security"><span class="sc-title" data-i18n="secFullTitle">Security &amp; trust — how your parcel and payment are protected</span><span class="sc-sub" data-i18n="subSecurity">What is protected, what is not live yet, and how to report a problem.</span></button>
         <button type="button" class="shortcut-card primary" data-open-assistant><span class="sc-title">✦ <span data-i18n="asstOpen">Ask AtlasPassage Assistant</span></span><span class="sc-sub" data-i18n="subAssistant">Get guided help. No personal data needed.</span></button>
@@ -3075,8 +3048,8 @@ details[open] summary::after{transform:rotate(180deg)}
 <div class="view" id="view-security">
   <section class="page-hero">
     <p class="eyebrow" data-i18n="navSecurity">Security &amp; trust</p>
-    <h1><span data-i18n="secTitle">Security &amp; trust</span> <button type="button" class="info-btn" data-info-for="secSub" aria-controls="info-secSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h1>
-    <p class="lede info-body" id="info-secSub" data-i18n="secSub">How your parcel and payment are protected — and what is not live yet.</p>
+    <h1><span data-i18n="secTitle">Security &amp; trust</span></h1>
+    <p class="lede" id="info-secSub" data-i18n="secSub">How your parcel and payment are protected — and what is not live yet.</p>
     <div class="hero-ctas">
       <button class="btn btn-desc" data-open-assistant><span class="btn-title" data-i18n="asstOpen">Ask AtlasPassage Assistant</span><span class="btn-sub" data-i18n="subAssistant">Get guided help. No personal data needed.</span></button>
       <button class="btn secondary btn-desc" data-goto="guide"><span class="btn-title" data-i18n="navGuide">Guide &amp; FAQ</span><span class="btn-sub" data-i18n="subGuide">Packing, customs and common questions</span></button>
@@ -3086,7 +3059,7 @@ details[open] summary::after{transform:rotate(180deg)}
     <div class="wrap">
       <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
       <div class="sec-summary">
-        <h2><span data-i18n="secSummaryT">The short version</span> <button type="button" class="info-btn" data-info-for="secNeverP" aria-controls="info-secNeverP" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2>
+        <h2><span data-i18n="secSummaryT">The short version</span></h2>
         <ul>
           <li><span class="tick">✓</span><span data-i18n="secSum1">Your contact details stay hidden until a booking is confirmed. A delivery code confirms arrival, and you can report or block a problem.</span></li>
           <li><span class="tick">!</span><span data-i18n="secSum2">Not live yet: no accounts, no ID checks and no real payment in this preview. Only the quote request form and the signup form send anything.</span></li>
@@ -3096,7 +3069,7 @@ details[open] summary::after{transform:rotate(180deg)}
           <span><button type="button" class="report-btn" data-sec-report data-i18n="reportBtn">Report</button><span class="btn-hint start" style="display:block" data-i18n="subReport">Notes a problem on this device only</span></span>
           <span><button type="button" class="btn secondary" data-open-assistant data-i18n="asstHuman">I need a human</button><span class="btn-hint start" style="display:block" data-i18n="subHuman">Opens the Assistant and explains the next step</span></span>
         </div>
-        <p class="disclaimer info-body" style="text-align:start" id="info-secNeverP" data-i18n="secNeverP"></p>
+        <p class="disclaimer" style="text-align:start" id="info-secNeverP" data-i18n="secNeverP"></p>
       </div>
       <div class="sec-details">
         <details><summary><span data-i18n="secNowT">What is protected now</span> <span class="read-more" data-i18n="readMore">Read more</span></summary>
@@ -3184,18 +3157,18 @@ Set-Cookie: …; Secure; HttpOnly; SameSite=Lax</div>
         <div class="chat-preview" id="chatPreview" aria-live="polite"></div>
       </div>
       <div class="sheet-break" id="sheetBreak"></div>
-      <div class="field"><div class="label-row"><label for="reqCounter" data-i18n="counterOfferLabel">Counter-offer (€ / kg, optional)</label> <button type="button" class="info-btn" data-info-for="counterOfferHint" aria-controls="info-counterOfferHint" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></div>
+      <div class="field"><div class="label-row"><label for="reqCounter" data-i18n="counterOfferLabel">Counter-offer (€ / kg, optional)</label></div>
         <input type="number" id="reqCounter" min="0.1" max="100" step="0.1" inputmode="decimal" data-i18n-ph="counterOfferPh" placeholder="Leave blank to use the listed price at launch">
         <div class="quick-chips" id="reqQuickChips"></div>
         <p class="field-hint" id="reqCounterHint" aria-live="polite"></p>
-        <p class="disclaimer info-body" style="text-align:start;margin-top:8px" id="info-counterOfferHint" data-i18n="counterOfferHint">Planned for launch — booking is not live yet. Leave blank to use the listed price at launch, or name your price: the operator can accept, decline, or counter-offer, and you can counter back. The total you pay is shown above before anything is agreed. To reach us now, use the quote request form.</p></div>
+        <p class="disclaimer" style="text-align:start;margin-top:8px" id="info-counterOfferHint" data-i18n="counterOfferHint">Planned for launch — booking is not live yet. Leave blank to use the listed price at launch, or name your price: the operator can accept, decline, or counter-offer, and you can counter back. The total you pay is shown above before anything is agreed. To reach us now, use the quote request form.</p></div>
       <div class="booking-note" id="reqTrustNote" hidden>
         <h3 data-i18n="reqTrustT">Sending with a traveller — please read</h3>
         <ul class="rule-list" id="reqTrustList"></ul>
       </div>
-      <div class="field"><div class="label-row"><label for="reqPay" data-i18n="payHow">How will you pay?</label> <button type="button" class="info-btn" data-info-for="payReqHint" aria-controls="info-payReqHint" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></div>
+      <div class="field"><div class="label-row"><label for="reqPay" data-i18n="payHow">How will you pay?</label></div>
         <select id="reqPay"><option value="sepa" data-i18n="paySepaOption">SEPA Direct Debit — recommended, discounted, charged in EUR (planned at launch)</option><option value="card" data-i18n="payCard">Card — standard price, charged in EUR (planned at launch)</option><option value="cash" data-i18n="payCash">Cash direct to carrier — standard price, in EUR, where applicable</option></select>
-        <p class="field-hint info-body" id="info-payReqHint" data-i18n="payReqHint">Launch plan only — no payment is taken. SEPA is recommended, with any discount shown in your SEPA total; card and cash are at the standard price. You will be charged in EUR; any converted amount is approximate, for display only.</p></div>
+        <p class="field-hint" id="info-payReqHint" data-i18n="payReqHint">Launch plan only — no payment is taken. SEPA is recommended, with any discount shown in your SEPA total; card and cash are at the standard price. You will be charged in EUR; any converted amount is approximate, for display only.</p></div>
       <p class="disclaimer" style="text-align:start" data-i18n="cancelSheet">Cancellation: free over 48 hours before handover. Up to 50% at 24–48 hours. Up to 100% under 24 hours. No payment is taken here.</p>
       <div class="hp-field" aria-hidden="true"><label>Leave this field empty<input type="text" id="reqHp" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="human-check"><label for="reqHuman"><span data-i18n="humanCheckT">Human check</span>: <span id="reqHumanQ"></span></label>
@@ -7485,7 +7458,12 @@ function updateQuoteTotal(){
   el.hidden=false;
 }
 function runQuote(scroll){
-  updateQuoteTotal();
+  /* Piece F (2026-12-17): the Home quote entry is compact — From/To/weight
+     plus the "Request a quote" handoff to /#/send. Carrier results and the
+     hero total are no longer rendered on Home, so runQuote only validates
+     the entry and records state.lastQuote (used by prefillQuoteForm and the
+     request sheet). The results/total rendering below is kept, unreachable,
+     so the flow can be restored without rewriting it. */
   var w = parseFloat($("weight").value);
   var err = $("quoteError");
   if(!w || w<0.5 || w>30){ err.textContent=t("weightErr"); err.style.display="block"; return; }
@@ -7507,6 +7485,9 @@ function runQuote(scroll){
   exact.sort(sorter); nearby.sort(sorter);
   var matches = exact.length ? exact : nearby;
   state.lastQuote={from:from,to:to,fromCity:fromCity,toCity:toCity,weight:w};
+  state.quoteUsed=true;
+  updateStickySee(matches);
+  return; /* Piece F: no results/total on Home — the handoff is goQuoteRequest(). */
   $("resultsTitle").textContent = t("quotesFor")+" "+cityLabel(fromCity)+" → "+cityLabel(toCity);
   $("resultsSub").textContent = w+" "+t("kgParcel")+" · "+matches.length+" "+t("listingsWord");
   var heroBtn=document.querySelector('#quoteForm>button[type="submit"]');
@@ -7557,6 +7538,17 @@ function runQuote(scroll){
     $("results").innerHTML = skeletonCards(3);
     setTimeout(renderReal, 300);
   } else renderReal();
+}
+/* Piece F: Home compact entry -> full form. Validates the Home entry via
+   runQuote (same path, same error messages), then prefills and opens the
+   native quote form on /#/send. Returns false when the entry is invalid,
+   leaving the visitor on Home with the error shown. */
+function goQuoteRequest(){
+  runQuote(false);
+  if($("quoteError") && $("quoteError").style.display==="block") return false;
+  if(typeof prefillQuoteForm==="function") prefillQuoteForm();
+  showView("send","quoteRequestSection");
+  return true;
 }
 
 function cityCountry(city){
@@ -7716,10 +7708,9 @@ function renderStatic(){
         }).join("")
       + '</div></div>';
   }).join("");
-  if($("foundingGrid")) $("foundingGrid").innerHTML = foundingHtml;
   if($("bizFoundingGrid")) $("bizFoundingGrid").innerHTML = foundingHtml;
   if($("explorerFoundingGrid")) $("explorerFoundingGrid").innerHTML = foundingHtml;
-  document.querySelectorAll("#foundingGrid [data-route], #bizFoundingGrid [data-route], #explorerFoundingGrid [data-route]").forEach(function(b){
+  document.querySelectorAll("#bizFoundingGrid [data-route], #explorerFoundingGrid [data-route]").forEach(function(b){
     b.addEventListener("click",function(){
       var r=b.getAttribute("data-route").split("|");
       $("fromCountry").value=r[0]; fillCities($("fromCity"),r[0]); $("fromCity").value=r[1];
@@ -7732,7 +7723,7 @@ function renderStatic(){
   var pairsN=naCount*euCount, bothN=pairsN*2;
   var statsText=tpl(t("corridorStats"),{na:naCount,eu:euCount,
     pairs:'<span class="count" data-count="'+pairsN+'">0</span>',both:'<span class="count" data-count="'+bothN+'">0</span>'});
-  ["homeCorridorStats","bizCorridorStats","explorerCorridorStats"].forEach(function(id){
+  ["bizCorridorStats","explorerCorridorStats"].forEach(function(id){
     var el=$(id); if(!el) return; el.innerHTML=statsText;
     var sec=el.closest("section");
     if(sec&&sec.classList.contains("in")&&window.runCounts) window.runCounts(sec);
@@ -7782,7 +7773,6 @@ function updateStickySee(matches){
     || stickySeeScrolling
     || secInView($("resultsSection"))
     || secInView(document.querySelector("#view-home .how-band"))
-    || secInView(document.querySelector("#view-home .routes-line"))
     || secInView(document.querySelector("footer"));
 }
 var ROUTE_WAIT=[
@@ -8942,7 +8932,7 @@ $("requestForm").addEventListener("submit",function(e){
 
 
 /* ---------- Wiring: instant quote updates + working swap ---------- */
-$("quoteForm").addEventListener("submit",function(e){ e.preventDefault(); runQuote(true); });
+$("quoteForm").addEventListener("submit",function(e){ e.preventDefault(); goQuoteRequest(); });
 $("sortSel").addEventListener("change",function(){ runQuote(false); });
 $("fromCountry").addEventListener("change",function(){ fillCities($("fromCity"),this.value); runQuote(false); });
 $("toCountry").addEventListener("change",function(){ fillCities($("toCity"),this.value); runQuote(false); });
@@ -9195,9 +9185,9 @@ document.addEventListener("focusout",function(e){ if(e.target&&(e.target.tagName
 window.addEventListener("resize",function(){ refreshFloatButtons(); });
 window.addEventListener("load",function(){ refreshFloatButtons(); });
 refreshFloatButtons();
-$("stickySeeBtn").addEventListener("click",function(){ showView("home"); runQuote(true); });
+$("stickySeeBtn").addEventListener("click",function(){ if(!goQuoteRequest()) showView("home"); });
 $("stickySeeX").addEventListener("click",function(e){ e.stopPropagation(); state.stickySeeDismissed=true; updateStickySee(); });
-if($("corridorsGetQuote")) $("corridorsGetQuote").addEventListener("click",function(){ state.searched=true; showView("home"); runQuote(true); });
+if($("corridorsGetQuote")) $("corridorsGetQuote").addEventListener("click",function(){ if(!goQuoteRequest()) showView("home"); });
 
 /* Keep Tab inside whichever panel is open (menu, Assistant, request sheet). */
 document.addEventListener("keydown",function(e){
