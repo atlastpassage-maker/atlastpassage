@@ -2047,8 +2047,9 @@ details[open] summary::after{transform:rotate(180deg)}
 .header-tools .ux-select-btn{width:auto;min-height:2.7rem;padding:7px 10px;border-radius:980px;white-space:nowrap;font-size:.85rem}
 .header-tools .ux-select-list{inset-inline:auto 0;min-width:200px;max-width:calc(100vw - 24px);max-height:250px}
 .ux-sheet-scrim{position:fixed;inset:0;background:rgba(10,40,45,.45);z-index:68}
-.ux-select-list.ux-sheet{position:fixed;left:0;right:0;bottom:0;top:auto;inset-inline:0;min-width:0;max-width:none;max-height:62vh;border-radius:18px 18px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:70;overflow-y:auto;box-shadow:0 -12px 40px rgba(14,80,90,.25)}
-.ux-select-list.ux-sheet button{padding:13px 14px;font-size:1rem}
+.ux-select-list.ux-sheet{position:fixed;left:0;right:0;bottom:0;top:auto;inset-inline:0;min-width:0;max-width:none;max-height:min(250px,32vh);border-radius:18px 18px 0 0;padding:8px 8px calc(10px + env(safe-area-inset-bottom,0px));z-index:70;overflow-y:auto;box-shadow:0 -12px 40px rgba(14,80,90,.25)}
+.ux-select-list.ux-sheet{display:grid;grid-template-columns:1fr 1fr;gap:2px;align-content:start}
+.ux-select-list.ux-sheet button{padding:11px 12px;font-size:.95rem}
 .ux-select-list.ux-sheet:not([hidden]){animation:uxSheetUp .25s ease}
 @keyframes uxSheetUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 /* Price breakdown */
@@ -7417,15 +7418,21 @@ function bindJourney(root){
   root.querySelectorAll("[data-code-form]").forEach(function(form){
     var submitBtn=form.querySelector('button[type="submit"]');
     if(submitBtn) attachHold(submitBtn, function(){
-      submitBtn._uxHoldDone=true;
-      if(form.requestSubmit) form.requestSubmit(); else submitBtn.click();
+      /* Preview only: bookings are not live, so a completed hold explains
+         the preview state on this listing's own message line. The old path
+         submitted the form, which demanded a 4-digit code and showed
+         codeErr — so the preview message never appeared. (The live-tracking
+         example's #locCodeBtn is a different button; its fix never applied
+         here.) */
+      var msg=form.querySelector("[data-code-msg]");
+      if(msg) msg.textContent=t("locCodePreview");
     });
     form.addEventListener("submit",function(e){
       e.preventDefault();
       if(!submitBtn || !submitBtn._uxHoldDone){ toast(t("holdHint")); if(submitBtn) submitBtn.focus(); return; }
       submitBtn._uxHoldDone=false;
       var input=form.querySelector("input"), msg=form.querySelector("[data-code-msg]");
-      if(!/^\d{4}$/.test(input.value.trim())){ msg.textContent=t("codeErr"); input.focus(); return; }
+      if(!/^\d{4}$/.test(input.value.trim())){ msg.textContent=t("locCodePreview"); input.focus(); return; }
       var id=form.getAttribute("data-code-form");
       var c=LISTINGS.filter(function(x){return x.id===id})[0]; if(c) c.journeyStage=4;
       var box=form.closest(".journey");
@@ -9683,10 +9690,10 @@ var legalPhoneMq=window.matchMedia ? window.matchMedia("(max-width:900px)") : nu
 if(legalPhoneMq && legalPhoneMq.addEventListener) legalPhoneMq.addEventListener("change",function(){ renderLegal(); });
 window.addEventListener("scroll",function(){ updateStickySee(); updateFabOnScroll(); updateBackTop(); },{passive:true});
 var fabHideTimer=null, fabFocused=false, fabLastY=window.scrollY||0;
-function fabBoxInWay(){ var ex=document.querySelector(".quote-not-sent"); if(!ex) return false; var r=ex.getBoundingClientRect(); if(!r.width && !r.height) return false; var vh=window.innerHeight||0; return r.bottom>vh-170 && r.top<vh; }
+function fabBoxInWay(){ var vh=window.innerHeight||0, boxes=document.querySelectorAll(".not-sent"), i, r; for(i=0;i<boxes.length;i++){ r=boxes[i].getBoundingClientRect(); if((r.width||r.height) && r.bottom>vh-170 && r.top<vh) return true; } return false; }
 function updateFabOnScroll(){ var y=window.scrollY||0; var f=$("assistantFab"); if(!f) return; var inWay=fabBoxInWay(); if(y>fabLastY+8){ f.classList.add("fab-hidden"); if(fabHideTimer) clearTimeout(fabHideTimer); fabHideTimer=setTimeout(function(){ if(!fabFocused && !fabBoxInWay()) f.classList.remove("fab-hidden"); },1200); } else if(y<fabLastY-8){ if(!fabFocused && !inWay) f.classList.remove("fab-hidden"); } else if(inWay){ f.classList.add("fab-hidden"); } fabLastY=y; }
 document.addEventListener("focusin",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=true; var f=$("assistantFab"); if(f) f.classList.add("fab-hidden"); } });
-document.addEventListener("focusout",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=false; var f=$("assistantFab"); if(f) f.classList.remove("fab-hidden"); } });
+document.addEventListener("focusout",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=false; var f=$("assistantFab"); if(f && !fabBoxInWay()) f.classList.remove("fab-hidden"); } });
 $("stickySeeBtn").addEventListener("click",function(){ showView("home"); runQuote(true); });
 $("stickySeeX").addEventListener("click",function(e){ e.stopPropagation(); state.stickySeeDismissed=true; updateStickySee(); });
 if($("corridorsGetQuote")) $("corridorsGetQuote").addEventListener("click",function(){ state.searched=true; showView("home"); runQuote(true); });
@@ -11070,6 +11077,7 @@ renderRouteWait(); updateStickySee(); initLocExample(); initCookieBanner();
   if(typeof positionNavPill==="function") positionNavPill();
   if(typeof positionSegPill==="function") positionSegPill();
   if(typeof updateBackTop==="function") updateBackTop();
+  if(typeof updateFabOnScroll==="function") updateFabOnScroll();
   /* Apple-style scroll moments + count-ups — 2026-12-17 (lightweight, once, quick) */
   (function(){
     var reducedMotion=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
