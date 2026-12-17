@@ -313,7 +313,7 @@ textarea{min-height:5.5rem;resize:vertical}
 
 /* Guide / legal */
 .prose{max-width:46rem;margin:0 auto}
-.prose h3{margin:30px 0 8px;font-size:1.25rem}
+.prose h3{margin:30px 0 8px;font-size:1.25rem;scroll-margin-top:76px}
 .prose p,.prose li{color:var(--grey);font-size:1.05rem}
 .prose ul{padding-inline-start:1.25rem}
 details{background:#fff;border-radius:18px;padding:4px 22px;margin-bottom:10px;box-shadow:0 4px 18px rgba(14,80,90,.05)}
@@ -805,7 +805,7 @@ footer{background:var(--band);color:#3d5a5e}
     display:flex;flex-direction:column;align-items:center;gap:3px}
   .bottom-nav button .ic{font-size:1.15rem;line-height:1}
   .bottom-nav button.post-tab .ic{width:34px;height:34px;border-radius:50%;color:#fff;
-    display:grid;place-items:center;font-size:1.25rem;margin-top:-14px}
+    display:grid;place-items:center;font-size:1.25rem;margin-top:-11px}
   .hero{padding:44px 28px 0;max-width:860px}
   .hero h1{font-size:clamp(2.6rem,6.5vw,3.8rem)}
   .hero .lede{display:block;font-size:1.18rem}
@@ -875,7 +875,7 @@ footer{background:var(--band);color:#3d5a5e}
     display:flex;flex-direction:column;align-items:center;gap:3px;white-space:normal;line-height:1.15}
   .bottom-nav button .ic{font-size:1.08rem;line-height:1}
   .bottom-nav button.post-tab .ic{width:32px;height:32px;border-radius:50%;color:#fff;
-    display:grid;place-items:center;font-size:1.2rem;margin-top:-13px}
+    display:grid;place-items:center;font-size:1.2rem;margin-top:-10px}
   .hero{padding:24px 16px 0}
   .hero h1{font-size:2.1rem}
   .hero-ctas,.cta-row{flex-direction:column;align-items:stretch}
@@ -2176,6 +2176,16 @@ details[open] summary::after{transform:rotate(180deg)}
 .info-btn:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
 .info-body{display:none}
 .info-body.open{display:block}
+/* Info-button fixes (2026-12-17): the hero lede-short is forced visible on
+   phones by `.hero .lede-short{display:block}` (max-width:640px), which
+   beats `.info-body{display:none}` — so its button did nothing. This
+   higher-specificity rule keeps it hidden until its button opens it. */
+.hero .lede-short.info-body:not(.open){display:none}
+/* Guide lists: the prohibited-items and cancellation <ul>s sit outside the
+   toggled <p>, so they stayed visible and their buttons could not close
+   them. Hide each list until its button opens it. */
+#info-prohibSub:not(.open) + #prohibList{display:none}
+#info-cancelIntro:not(.open) + #cancelList{display:none}
 
 </style>
 </head>
@@ -2333,7 +2343,7 @@ details[open] summary::after{transform:rotate(180deg)}
   <section class="band sky first-time">
     <div class="wrap">
       <p class="first-time-label"><span data-i18n="firstTimeLabel">New here?</span></p>
-      <div class="section-head"><h2><span data-i18n="homeTrustT">Trust, built into every handover.</span> <button type="button" class="info-btn" data-info-for="homeTrustSub" aria-controls="info-homeTrustSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2><p class="info-body open" id="info-homeTrustSub" data-i18n="homeTrustSub">Live location, a 4-digit delivery code and clear rules — planned for launch.</p></div>
+      <div class="section-head"><h2><span data-i18n="homeTrustT">Trust, built into every handover.</span> <button type="button" class="info-btn" data-info-for="homeTrustSub" aria-controls="info-homeTrustSub" data-i18n-aria="readMore" aria-expanded="false" aria-label="Read more">i</button></h2><p class="info-body" id="info-homeTrustSub" data-i18n="homeTrustSub">Live location, a 4-digit delivery code and clear rules — planned for launch.</p></div>
       <p class="trust-line"><span data-i18n="trustLine">ID checks, payment held until delivery, and a 4-digit code at handover.</span> <button type="button" data-goto="security"><span data-i18n="secFullTitle">Security &amp; trust — how your parcel and payment are protected</span></button></p>
     </div>
   </section>
