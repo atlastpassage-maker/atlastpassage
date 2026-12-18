@@ -9897,21 +9897,20 @@ function detectLocale(){
 var legalPhoneMq=window.matchMedia ? window.matchMedia("(max-width:900px)") : null;
 if(legalPhoneMq && legalPhoneMq.addEventListener) legalPhoneMq.addEventListener("change",function(){ renderLegal(); });
 window.addEventListener("scroll",function(){ updateStickySee(); updateFabOnScroll(); updateBackTop(); },{passive:true});
-var fabHideTimer=null, fabFocused=false, fabLastY=window.scrollY||0;
-/* Single general keep-out for the floating buttons (assistant fab +
-   back-to-top): hide a button whenever any page content is underneath it,
-   wherever it sits — no per-element list. Verified by construction: the
-   check is geometric (elementsFromPoint on 5 sample points per button,
-   buttons hidden from hit-testing during the probe), so it covers every
-   view, scroll position, viewport width and direction. Fixed chrome
-   (bottom nav, sticky-see bar, the buttons, the assistant panel) is
-   excluded, so a button never hides itself; while the assistant panel
-   is open the fab stays visible as its toggle. The assistant is also
-   reachable from the menu, so it stays reachable when the fab hides. */
+/* Assistant fab — ALWAYS VISIBLE (owner standing rule; Audit #8 P1-1,
+   2026-12-18). The old hide-on-content check hid the button permanently:
+   a floating button always floats over page content, so elementsFromPoint
+   always found "blocking" content under its sample points. The
+   hide-while-scrolling-down and hide-while-typing rules hid it too. All
+   three are removed for the fab: it stays visible on first load (before
+   the cookie banner is accepted), while scrolling, and after idle. The
+   cookie banner still clears it (14px gap at load, verified Audit #8)
+   and the fab z-index is deliberately NOT raised over the banner.
+   floatZoneBlocked now only serves the back-to-top button, which keeps
+   its keep-out check. */
 var FLOAT_OK_SEL="#assistantFab,#backTop,.bottom-nav,#stickySee,.assistant-panel";
 function floatZoneBlocked(which){
   var btns=[];
-  if(!which||which==="assistantFab"){ var f=$("assistantFab"); if(f && !($("assistantPanel") && !$("assistantPanel").hidden)) btns.push(f); }
   if(!which||which==="backTop"){ var b=$("backTop"); if(b) btns.push(b); }
   if(!btns.length) return false;
   btns.forEach(function(el){ el.classList.add("fab-probe"); });
@@ -9934,13 +9933,11 @@ function floatZoneBlocked(which){
 }
 function refreshFloatButtons(){
   var f=$("assistantFab");
-  if(f && !fabFocused) f.classList.toggle("fab-hidden", floatZoneBlocked("assistantFab"));
+  if(f) f.classList.remove("fab-hidden");
   var b=$("backTop");
   if(b && floatZoneBlocked("backTop")) b.classList.remove("show");
 }
-function updateFabOnScroll(){ var y=window.scrollY||0; var f=$("assistantFab"); if(!f) return; if(y>fabLastY+8){ f.classList.add("fab-hidden"); if(fabHideTimer) clearTimeout(fabHideTimer); fabHideTimer=setTimeout(function(){ if(!fabFocused && !floatZoneBlocked("assistantFab")) f.classList.remove("fab-hidden"); },1200); } else if(y<fabLastY-8){ if(!fabFocused && !floatZoneBlocked("assistantFab")) f.classList.remove("fab-hidden"); else f.classList.add("fab-hidden"); } else if(floatZoneBlocked("assistantFab")){ f.classList.add("fab-hidden"); } fabLastY=y; }
-document.addEventListener("focusin",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=true; var f=$("assistantFab"); if(f) f.classList.add("fab-hidden"); } });
-document.addEventListener("focusout",function(e){ if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"||e.target.tagName==="SELECT")){ fabFocused=false; var f=$("assistantFab"); if(f && !floatZoneBlocked("assistantFab")) f.classList.remove("fab-hidden"); } });
+function updateFabOnScroll(){ var f=$("assistantFab"); if(f) f.classList.remove("fab-hidden"); }
 window.addEventListener("resize",function(){ refreshFloatButtons(); });
 window.addEventListener("load",function(){ refreshFloatButtons(); });
 refreshFloatButtons();
@@ -11175,9 +11172,10 @@ var backTopLastY=window.scrollY||0, backTopHideTimer=null;
 function updateBackTop(){
   var b=$("backTop"); if(!b) return;
   var y=window.scrollY||0;
-  /* Hide while scrolling down (like the assistant fab) so it never sits
-     on top of content; back on scroll-up or idle — and only when no page
-     content is underneath it (same general keep-out as the fab). */
+  /* Hide while scrolling down so it never sits on top of content; back
+     on scroll-up or idle — and only when no page content is underneath
+     it (keep-out check below). The assistant fab no longer hides: it is
+     always visible (owner rule, Audit #8 P1-1). */
   var want=false;
   if(y>backTopLastY+8){ if(backTopHideTimer) clearTimeout(backTopHideTimer); backTopHideTimer=setTimeout(function(){ if((window.scrollY||0)>600 && !floatZoneBlocked("backTop")) b.classList.add("show"); },1200); }
   else if(y<backTopLastY-8){ if(y>600) want=true; }
