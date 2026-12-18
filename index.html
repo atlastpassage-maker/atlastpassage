@@ -334,7 +334,7 @@ textarea{min-height:5.5rem;resize:vertical}
 details{background:#fff;border-radius:16px;padding:4px 22px;margin-bottom:10px;box-shadow:0 4px 18px rgba(16,42,67,.05)}
 summary{cursor:pointer;font-weight:700;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:1.35rem;color:var(--azure)}
+summary::after{content:"+";font-size:1.35rem;color:var(--azure);flex:none;width:1.35rem;text-align:center}
 details[open] summary::after{content:"–"}
 details p{color:var(--grey);margin:0 0 16px}
 .prohibited{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;list-style:none}
@@ -576,10 +576,10 @@ details p,details li{line-height:1.7}
   display:grid;place-items:center;font-size:.9rem;margin-top:2px}
 .sec-summary .btn-row{margin-top:26px}
 .sec-details{max-width:860px;margin:0 auto;display:grid;gap:14px}
-.sec-details details{margin:0;padding:8px 26px 10px}
+.sec-details details{margin:0;padding:8px 24px 10px}
 .sec-details details .panel{box-shadow:none;padding:6px 0 18px;border-radius:0}
 .sec-details .sec-status{margin:8px 0 16px}
-.read-more{color:var(--azure);font-weight:700;font-size:.95rem}
+.read-more{color:var(--azure);font-weight:700;font-size:.95rem;margin-inline-start:auto;white-space:nowrap;flex:none}
 details.fee-details{box-shadow:none;border:1px solid var(--line);padding:2px 16px;margin:12px 0;text-align:start}
 details.fee-details summary{min-height:3rem;padding:12px 0;font-size:.95rem;color:var(--azure-dark)}
 details.fee-details .fee-break{margin:0 0 14px;font-size:.94rem;line-height:1.65}
