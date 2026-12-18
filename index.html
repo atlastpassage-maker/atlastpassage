@@ -15,7 +15,7 @@
 <!-- Preview CSP: restricts where scripts, styles, fonts, images and connections may load from.
      'unsafe-inline' is still needed for this single-file preview's own script/style; at launch,
      move to nonce/hash-based CSP plus server security headers (see Security page). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://unpkg.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
 <link rel="canonical" href="https://www.atlastpassage.com/" />
 <meta property="og:url" content="https://www.atlastpassage.com/" />
@@ -1262,8 +1262,6 @@ button:active{transform:translateY(1px)}
     bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .sticky-see-btn{flex:1;min-height:3.7rem;border:0;border-radius:980px;background:var(--cta-dark);color:#fff;
     font-weight:800;font-size:1.02rem;padding:14px 20px;box-shadow:0 14px 34px rgba(122,58,28,.35);cursor:pointer}
-  .sticky-see-x{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(23,32,33,.6);color:#fff;
-    font-size:1.35rem;line-height:1;cursor:pointer;display:grid;place-items:center}
   .sticky-see[hidden]{display:none}
   .assistant-fab{bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .assistant-panel{bottom:calc(142px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -4420,7 +4418,7 @@ Set-Cookie: …; Secure; HttpOnly; SameSite=Lax</div>
   </div>
 </footer>
 
-<div class="sticky-see" id="stickySee" hidden><button type="button" class="sticky-see-btn" id="stickySeeBtn">Request a quote</button><button type="button" class="sticky-see-x" id="stickySeeX" aria-label="Dismiss" data-i18n-aria="stickySeeX">&times;</button></div>
+<div class="sticky-see" id="stickySee" hidden><button type="button" class="sticky-see-btn" id="stickySeeBtn">Request a quote</button></div>
 <button type="button" id="backTop" data-i18n-aria="backTop" aria-label="Back to top">&uarr;</button>
 <nav class="bottom-nav" aria-label="Main">
   <span class="nav-pill" id="navPill" aria-hidden="true"></span>
@@ -9193,7 +9191,10 @@ function secInView(el){ if(!el) return false; var r=el.getBoundingClientRect(); 
    fields and the weight field whenever the form was scrolled to the lower
    half of a phone screen (reproduced 390x758 scrollY=300: both Destination
    dropdowns covered). The bar only exists to summon the form when it is
-   off-screen; when the form is visible the bar is redundant. */
+   off-screen; when the form is visible the bar is redundant.
+   Map fix 2026-12-18: also hide while the route map (#routeExplorerMap)
+   is in view — the bar sat across the "Explore all corridors" button
+   below the map (owner screenshot 14:47 CET). */
 var stickySeeLastY=window.scrollY||0, stickySeeScrolling=false, stickySeeIdleTimer=null;
 function updateStickySee(matches){
   var el=$("stickySee"); if(!el) return;
@@ -9213,6 +9214,7 @@ function updateStickySee(matches){
   el.hidden = !isHome || window.scrollY<260 || !!state.stickySeeDismissed
     || stickySeeScrolling
     || secInView($("quoteForm"))
+    || secInView($("routeExplorerMap"))
     || secInView($("resultsSection"))
     || secInView(document.querySelector("#view-home .how-band"))
     || secInView(document.querySelector("footer"));
@@ -10633,7 +10635,6 @@ window.addEventListener("resize",function(){ refreshFloatButtons(); });
 window.addEventListener("load",function(){ refreshFloatButtons(); });
 refreshFloatButtons();
 $("stickySeeBtn").addEventListener("click",function(){ if(!goQuoteRequest()) showView("home"); });
-$("stickySeeX").addEventListener("click",function(e){ e.stopPropagation(); state.stickySeeDismissed=true; updateStickySee(); });
 if($("corridorsGetQuote")) $("corridorsGetQuote").addEventListener("click",function(){ if(!goQuoteRequest()) showView("home"); });
 
 /* Keep Tab inside whichever panel is open (menu, Assistant, request sheet). */
@@ -12887,11 +12888,31 @@ function m5InitMap(){
   if(m5Map || M5.mapReady) return;
   var container = m5EnsureMapContainer();
   if(!container) return;
-  var view = m5el("view-corridors");
-  if(view && !view.classList.contains("active")) return;
+  /* Map lives on the home view (#view-home), NOT view-corridors — the old
+     guard waited for #view-corridors to be active, so the map never
+     initialised on first load (home) and could never initialise on
+     corridors either (home hidden => zero size). The size check below is
+     the correct guard: a hidden container has zero size, a visible one
+     is safe to initialise. The 1.5s interval retries until it is. */
   if(container.offsetWidth < 50 || container.offsetHeight < 50) return;
   if(typeof window.L === "undefined"){
     if(!M5.leafletFailedAt){ M5.leafletFailedAt = Date.now(); }
+    /* Defensive: if unpkg failed, try cdnjs once (same version 1.9.4, no
+       SRI so a CDN hiccup cannot block the map). The 1.5s interval
+       retries init and picks it up once loaded. */
+    if(!M5.leafletFallbackTried && Date.now() - M5.leafletFailedAt > 3000){
+      M5.leafletFallbackTried = true;
+      try{
+        var fbS = document.createElement("script");
+        fbS.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+        document.head.appendChild(fbS);
+        var fbL = document.createElement("link");
+        fbL.rel = "stylesheet";
+        fbL.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css";
+        document.head.appendChild(fbL);
+        M5.path += "+leaflet-cdnjs-fallback";
+      }catch(e){}
+    }
     if(Date.now() - M5.leafletFailedAt > 10000 && !M5.leafletFailedMsg){
       M5.leafletFailedMsg = true;
       container.innerHTML = "<p class=\"m5-empty\" style=\"margin:12px\">" + m5esc(t("mapLoadFail")) + "</p>";
