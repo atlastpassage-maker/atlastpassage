@@ -68,8 +68,8 @@ h1,h2,h3{margin:0;font-family:"Manrope","Inter",-apple-system,"Segoe UI","Noto S
 button,select,input,textarea{font:inherit;color:inherit}
 button,select,summary{min-height:2.75rem}
 :focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:8px}
-a{color:var(--azure);text-decoration:none}
-a:hover{text-decoration:underline}
+a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* Preview ribbon */
@@ -684,7 +684,7 @@ nav.main button:hover{color:#fff}
 nav.main button[aria-current="page"]{color:#fff}
 .head-tools select{color:rgba(255,255,255,.85)}
 :focus-visible{outline:3px solid var(--terra);outline-offset:2px}
-a,.link-arrow,.read-more{color:var(--azure)}
+a,.link-arrow,.read-more{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .hero .eyebrow,.page-hero .eyebrow{color:var(--terra)}
 .hero h1 .accent{color:var(--sea-dark)}
 .btn.secondary{background:var(--chip);color:var(--sea-dark)}
@@ -1016,7 +1016,7 @@ footer{background:var(--band);color:#3d4f5e}
 .ig-pill:hover{background:var(--band);text-decoration:none}
 .foot-contact{flex-wrap:wrap;justify-content:center;text-align:center;overflow-wrap:anywhere}
 .contact-line{margin:24px auto 0;text-align:center;color:var(--grey);font-weight:600;line-height:1.6}
-.contact-line a{color:var(--sea-dark);font-weight:750;text-underline-offset:3px;overflow-wrap:anywhere}
+.contact-line a{color:var(--teal);font-weight:750;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .menu-contact-text{display:flex;flex-direction:column;gap:1px;min-width:0}
 .menu-contact-text small{font-size:.86rem;font-weight:600;color:var(--grey);overflow-wrap:anywhere}
 @media(max-width:1600px){.ig-header .ig-handle{display:none}}
@@ -2012,7 +2012,7 @@ a.btn{text-decoration:none}
 .first-time-label{font-size:.8rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--terra);margin:0 0 10px}
 body.signed-in .first-time{display:none}
 .trust-line{font-size:1.05rem;line-height:1.6}
-.trust-line button{background:none;border:0;padding:0;color:var(--navy);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
+.trust-line button{background:none;border:0;padding:0;color:var(--teal);font:inherit;font-weight:800;text-decoration:underline;cursor:pointer}
 
 /* Home cut-down + slim footer — 2026-12-17. Piece H: two-column footer. */
 #quoteBand[hidden]{display:none}
@@ -2020,9 +2020,9 @@ body.signed-in .first-time{display:none}
 .foot-note{font-size:.9rem;font-weight:700;color:var(--sea-dark);margin:0 0 10px}
 .foot-cols-slim{display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;text-align:start}
 .foot-links-slim{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:0}
-.foot-links-slim button{background:none;border:0;padding:5px 2px;color:var(--navy);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;cursor:pointer;text-align:start}
+.foot-links-slim button{background:none;border:0;padding:5px 2px;color:var(--teal);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;cursor:pointer;text-align:start}
 .foot-contact-slim{display:flex;flex-direction:column;align-items:flex-start;gap:0}
-.foot-contact-slim a{padding:5px 2px;color:var(--navy);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline}
+.foot-contact-slim a{padding:5px 2px;color:var(--teal);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline}
 .foot-rights{font-size:.8rem;color:var(--grey);margin:6px 0 0;line-height:1.5}
 @media(max-width:640px){
   #quoteForm .grid2{grid-template-columns:1fr 1fr!important;gap:10px}
@@ -2137,7 +2137,7 @@ body.signed-in .first-time{display:none}
 .foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:8px 28px;text-align:start;margin-bottom:14px}
 .foot-col h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);margin:0 0 6px}
 .foot-col p{margin:0 0 8px;font-size:.88rem;line-height:1.55}
-.foot-col a,.foot-col button{display:block;background:none;border:0;padding:5px 2px;color:var(--navy);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;cursor:pointer;text-align:start}
+.foot-col a,.foot-col button{display:block;background:none;border:0;padding:5px 2px;color:var(--teal);font:inherit;font-size:.85rem;font-weight:700;text-decoration:underline;cursor:pointer;text-align:start}
 @media(max-width:640px){.foot-cols{grid-template-columns:1fr 1fr}}
 
 /* ===== UX upgrade Phase 2 (2026-12-17) ===== */
@@ -2186,7 +2186,7 @@ body.signed-in .first-time{display:none}
 .menu-foot{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
 .menu-foot .menu-group-title{margin-top:10px}
 .menu-legal-strip{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center;padding:2px 8px 8px}
-.menu-legal-link{border:0;background:none;cursor:pointer;padding:6px 2px;font-size:.92rem;font-weight:600;color:var(--sea-dark);text-decoration:underline;text-underline-offset:3px}
+.menu-legal-link{border:0;background:none;cursor:pointer;padding:6px 2px;font-size:.92rem;font-weight:600;color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .menu-legal-link:hover{color:var(--ink)}
 .menu-legal-strip span[aria-hidden="true"]{color:var(--grey)}
 .menu-meta{border-top:1px solid var(--line);margin-top:6px;padding-top:8px}
@@ -2681,7 +2681,7 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
 #routeExplorerMap{height:360px;min-height:300px;width:100%;border-radius:14px;overflow:hidden;background:#e8eef2;border:1px solid #d7e0e8;position:relative;z-index:1}
 #routeExplorerMap .leaflet-container{font:inherit}
 #routeExplorerMap .leaflet-control-zoom{border:1px solid #d7e0e8;border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(16,42,67,.14)}
-#routeExplorerMap .leaflet-control-zoom a{color:var(--navy)}
+#routeExplorerMap .leaflet-control-zoom a{color:var(--navy);text-decoration:none}
 #routeExplorerMap .leaflet-control-attribution{background:rgba(255,255,255,.85);font-size:.65rem}
 .m5-map-note{margin:10px 2px 0;color:#41586b;font-size:14px}
 .m5-explore-links{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
