@@ -9960,7 +9960,32 @@ function updateTitle(name){
   if(label) document.title=label;
 }
 var hashSyncOn=false;
-function showView(name, anchorId){
+/* ---------- Scroll restoration (back navigation) ---------- */
+/* When the user leaves a view, remember where they were; when they come
+   BACK to it — browser back/forward, or an in-app "Back to home" control —
+   put them back at that spot instead of the top. Forward navigation to a
+   fresh view still starts at the top, as before. Positions are per view,
+   kept in memory for this session only, and clamped to the page height in
+   case the content changed (e.g. another language is longer or shorter).
+   Restores are always instant, never smooth, so they also respect
+   prefers-reduced-motion. */
+var scrollPos = {};
+try{ if("scrollRestoration" in history) history.scrollRestoration = "manual"; }catch(e){}
+function saveScrollPos(){
+  if(typeof state !== "undefined" && state.view) scrollPos[state.view] = window.scrollY || 0;
+}
+function restoreScrollPos(name){
+  var y = scrollPos[name];
+  if(typeof y !== "number" || isNaN(y)) return false;
+  var max = Math.max(0, (document.documentElement.scrollHeight || 0) - window.innerHeight);
+  y = Math.max(0, Math.min(y, max));
+  window.scrollTo(0, y);
+  return true;
+}
+function showView(name, anchorId, restore){
+  /* Remember where the user was on the view they are leaving, before
+     switching — so coming back can put them back there. */
+  if(typeof state !== "undefined" && state.view && state.view !== name) saveScrollPos();
   state.view=name;
   /* Keep the address bar on the current view (every view has a hash
      route; home has none) so a view can be shared and the back button
@@ -9985,11 +10010,14 @@ function showView(name, anchorId){
   if(anchorId && $(anchorId)){
     window.scrollTo(0,0);
     $(anchorId).scrollIntoView({behavior:"auto",block:"start"});
+  } else if(restore && restoreScrollPos(name)){
+    /* Returning to a view: back at the saved spot (instant, never smooth). */
   } else {
     window.scrollTo(0,0);
   }
   requestAnimationFrame(function(){
     if(anchorId && $(anchorId)) $(anchorId).scrollIntoView({behavior:"auto",block:"start"});
+    else if(restore) restoreScrollPos(name); /* re-assert after layout settles */
     root.style.scrollBehavior=prevBehavior;
     if(typeof refreshFloatButtons==="function") refreshFloatButtons();
   });
@@ -10000,7 +10028,10 @@ document.querySelectorAll("[data-goto]").forEach(function(b){
     if(v==="post"){ goPostForm(); return; }
     /* showView() syncs the hash for every view (menu, footer, bottom nav),
        so the address bar, deep links and the back button all follow. */
-    showView(v);
+    /* "Back to home" is a return, not a fresh page: put the user back
+       where they were on home instead of at the top. */
+    var isBack = !!b.querySelector('[data-i18n="roleBack"]');
+    showView(v, null, isBack);
   });
 });
 document.querySelectorAll("[data-goto-anchor]").forEach(function(b){
@@ -13691,7 +13722,24 @@ document.addEventListener("click", function(e){
 </script>
 <script>
 /* Deep links (e.g. from email footers): atlastpassage.com/#terms, #privacy, #legal, #cookies */
-(function(){function openHash(){var h=(location.hash||"").replace(/^#/,"").replace(/^\//,"");var map={send:"send",operator:"operator",traveller:"traveller",browse:"browse",business:"business",fees:"fees",guide:"guide",security:"security",legal:"legal",terms:"terms",privacy:"privacy",cookies:"cookies",notice:"notice",corridors:"corridors",waitlist:"waitlist",post:"post","carriers":"carriers",partner:"partner","dashboard-preview":"dashboard-preview","crm":"crm","contact":"contact",capacity:"capacity",demand:"demand",search:"search",dashboard:"dashboard",alerts:"alerts"};if(map[h]&&typeof showView==="function"){showView(map[h]);}else if(!h&&typeof showView==="function"&&typeof state!=="undefined"&&state.view!=="home"){showView("home");}}window.addEventListener("load",openHash);window.addEventListener("hashchange",openHash);})();
+(function(){
+  function openHash(){
+    var h=(location.hash||"").replace(/^#/,"").replace(/^\//,"");
+    var map={send:"send",operator:"operator",traveller:"traveller",browse:"browse",business:"business",fees:"fees",guide:"guide",security:"security",legal:"legal",terms:"terms",privacy:"privacy",cookies:"cookies",notice:"notice",corridors:"corridors",waitlist:"waitlist",post:"post","carriers":"carriers",partner:"partner","dashboard-preview":"dashboard-preview","crm":"crm","contact":"contact",capacity:"capacity",demand:"demand",search:"search",dashboard:"dashboard",alerts:"alerts"};
+    if(map[h]&&typeof showView==="function"){
+      /* Skip if we are already on that view: a click-driven navigation
+         sets the hash first, and its hashchange echo must not re-run
+         showView (it would undo a restore or re-scroll to the top). A
+         genuine browser back/forward arrives here with a different view
+         and restores its saved scroll position. */
+      if(typeof state==="undefined"||map[h]!==state.view) showView(map[h], null, true);
+    }else if(!h&&typeof showView==="function"&&typeof state!=="undefined"&&state.view!=="home"){
+      showView("home", null, true);
+    }
+  }
+  window.addEventListener("load",openHash);
+  window.addEventListener("hashchange",openHash);
+})();
 </script>
 <script>
 /* PWA: register the service worker (HTTPS only, same origin). Best-effort: the site works without it. */
