@@ -3221,7 +3221,46 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
         </ul>
         <p class="signup-embed-trial" data-i18n="signupTrialLine">Free to join — no card, no commitment</p>
         <p style="margin-top:10px"><button type="button" class="link-arrow" data-goto="fees"><span data-i18n="feesLink">Free to join &rarr;</span></button></p>
-        <form class="native-form" id="signupNativeForm" novalidate>
+        <form class="native-form" id="opMinimalForm" novalidate>
+          <h3 class="opw-step-title" tabindex="-1" data-i18n="opMinT">Create your operator account</h3>
+          <p class="opw-step-lede" data-i18n="opMinP">Six fields, under a minute. Your services, routes and prices come next, inside your account.</p>
+          <div class="field"><label for="mBizName" data-i18n="sBusinessName">Business name</label>
+            <input type="text" id="mBizName" autocomplete="organization" aria-describedby="mBizNameError">
+            <p class="field-error" id="mBizNameError" hidden></p></div>
+          <div class="field"><label for="mBizType" data-i18n="opMinBizType">Business type</label>
+            <select id="mBizType" aria-describedby="mBizTypeError"></select>
+            <p class="field-error" id="mBizTypeError" hidden></p></div>
+          <div class="grid2">
+            <div class="field"><label for="mContactName" data-i18n="sContactName">Your name</label>
+              <input type="text" id="mContactName" autocomplete="name" aria-describedby="mContactNameError">
+              <p class="field-error" id="mContactNameError" hidden></p></div>
+            <div class="field"><label for="mEmail" data-i18n="opMinEmail">Email</label>
+              <input type="email" id="mEmail" autocomplete="email" dir="ltr" aria-describedby="mEmailError">
+              <p class="field-error" id="mEmailError" hidden></p></div>
+          </div>
+          <div class="grid2">
+            <div class="field"><label for="mPhone" data-i18n="opMinPhone">Telephone / WhatsApp</label>
+              <input type="tel" id="mPhone" autocomplete="tel" dir="ltr" aria-describedby="mPhoneError">
+              <p class="field-error" id="mPhoneError" hidden></p></div>
+            <div class="field"><label for="mPassword" data-i18n="opMinPassword">Password</label>
+              <input type="password" id="mPassword" autocomplete="new-password" aria-describedby="mPasswordError">
+              <p class="field-hint" data-i18n="opMinPasswordHint">Choose a password for your account. Accounts open at launch — you'll sign in with this email and password.</p>
+              <p class="field-error" id="mPasswordError" hidden></p></div>
+          </div>
+          <div class="opw-nav"><button type="submit" class="btn native-submit" id="mSubmit" data-i18n="opMinSubmit">Create my account</button></div>
+          <p class="opw-role-links">
+            <button type="button" class="link-arrow" id="mTravLink"><span data-i18n="opTravLink">Travelling with spare space? Join as a traveller</span></button><br>
+            <button type="button" class="link-arrow" id="mSendLink"><span data-i18n="opSendLink">Sending a parcel? Sign up as a sender</span></button>
+          </p>
+        </form>
+        <div class="op-completion-banner" id="opCompletionBanner" hidden>
+          <h3 data-i18n="opCompleteNow">Complete your profile now</h3>
+          <p data-i18n="opMinNext2">Complete your profile — add your services, routes and price per kilo, and your profile becomes visible to senders</p>
+          <p class="op-pc-progress" id="opPcProgressLine" aria-live="polite"></p>
+          <p class="op-pc-visible" id="opPcVisibleLine"></p>
+        </div>
+        <form class="native-form" id="signupNativeForm" novalidate hidden>
+          <p id="opBackToBizRow"><button type="button" class="link-arrow" id="opBackToBizBtn"><span data-i18n="opBackToBiz">Back to business signup</span></button></p>
           <div class="opw-progress">
             <p class="opw-stepof" aria-live="polite"><span data-i18n="opwStepWord">Step</span> <span id="opwStepNum">1 / 6</span></p>
             <div class="opw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="1" id="opwBar"><div class="opw-bar-fill" id="opwBarFill"></div></div>
@@ -3230,7 +3269,7 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
             <h3 class="opw-step-title" tabindex="-1" data-i18n="opwS1T">Business information</h3>
             <p class="opw-step-lede" data-i18n="opwS1P">Tell us how you are joining — as a business, a traveller or a sender</p>
             <p class="opw-free" data-i18n="crmFreeLine">Join free — no payment, no card, no commitment</p>
-            <fieldset class="native-fieldset" aria-describedby="sTypeError">
+            <fieldset class="native-fieldset" id="sTypeFieldset" aria-describedby="sTypeError">
                         <legend data-i18n="sType">I am signing up as</legend>
                         <div class="radio-row">
                           <label class="radio-card"><input type="radio" name="sType" value="business" checked><span data-i18n="sBusiness">Business</span></label>
@@ -3269,7 +3308,7 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
             <div class="field"><label for="sMainRoutes"><span data-i18n="crmMainRoutes">Main routes</span> <span class="opt" data-i18n="optional">(optional)</span></label>
                         <input type="text" id="sMainRoutes" name="reg_routes" aria-describedby="sMainRoutesHint">
                         <p class="field-hint" id="sMainRoutesHint" data-i18n="crmMainRoutesHint">Example: Germany – Morocco</p></div>
-            <fieldset class="native-fieldset">
+            <fieldset class="native-fieldset" id="sServicesFieldset">
                         <legend><span data-i18n="crmServices">Services offered</span> <span class="opt" data-i18n="optional">(optional)</span></legend>
                         <div class="crm-checks">
                           <label class="crm-check"><input type="checkbox" name="sService" value="truck"><span data-i18n="crmSvcTruck">Truck transport</span></label>
@@ -3279,6 +3318,25 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
                           <label class="crm-check"><input type="checkbox" name="sService" value="shop"><span data-i18n="crmSvcShop">Parcel shop / agent</span></label>
                         </div>
                       </fieldset>
+            <fieldset class="native-fieldset" id="pcServicesFieldset" hidden aria-describedby="pcServicesError">
+                        <legend><span data-i18n="opPcServices">Services offered</span></legend>
+                        <div class="crm-checks">
+                          <label class="crm-check"><input type="checkbox" name="pcService" value="parcel_transport"><span data-i18n="opSvcParcel">Parcel transport</span></label>
+                          <label class="crm-check"><input type="checkbox" name="pcService" value="pallet_freight"><span data-i18n="opSvcPallet">Pallet freight</span></label>
+                          <label class="crm-check"><input type="checkbox" name="pcService" value="removals"><span data-i18n="opSvcRemovals">Removals</span></label>
+                          <label class="crm-check"><input type="checkbox" name="pcService" value="express_courier"><span data-i18n="opSvcExpress">Express courier</span></label>
+                          <label class="crm-check"><input type="checkbox" name="pcService" value="scheduled_linehaul"><span data-i18n="opSvcLinehaul">Scheduled linehaul</span></label>
+                          <label class="crm-check"><input type="checkbox" name="pcService" value="other"><span data-i18n="opSvcOther">Other</span></label>
+                        </div>
+                        <p class="field-error" id="pcServicesError" hidden></p>
+                      </fieldset>
+            <div class="field" id="pcOtherSvcField" hidden><label for="pcOtherSvc" data-i18n="opPcOtherSvc">Other services (optional)</label>
+                        <input type="text" id="pcOtherSvc" maxlength="120" aria-describedby="pcOtherSvcHint">
+                        <p class="field-hint" id="pcOtherSvcHint"></p></div>
+            <div class="field" id="pcLogoField" hidden><label for="pcLogo" data-i18n="opPcLogo">Business logo</label>
+                        <input type="file" id="pcLogo" accept="image/*" aria-describedby="pcLogoHint">
+                        <p class="field-hint" id="pcLogoHint" data-i18n="opPcLogoHint">Your logo shows on your profile. Add it now or later.</p>
+                        <div id="pcLogoPreview" aria-live="polite"></div></div>
             <div class="opw-nav"><button type="button" class="btn opw-next" data-op-next="2" data-i18n="opwContinue">Continue</button></div>
           </div>
           <div class="op-step" data-op-step="2" hidden>
@@ -3344,6 +3402,14 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
           </div>
         </form>
         <div class="native-result" id="signupNativeResult" hidden tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+  <section class="band" id="opProfileSection">
+    <div class="wrap">
+      <div class="panel" id="opMyProfilePanel">
+        <h3><span data-i18n="opMyProfileT">My operator profile</span></h3>
+        <div id="opMyProfileBody" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -8183,10 +8249,10 @@ tr:{"navCarriers":"Taşıyıcı olarak kaydolun", "navPartner":"At Last Passage 
 Object.keys(FC_I18N).forEach(function(lang){ if(I18N[lang]) Object.assign(I18N[lang], FC_I18N[lang]); });
 /* Piece 4 (2026-12-18): Operator signup wizard copy — all 11 languages. */
 var OPW_I18N={
-en:{"opwStepWord":"Step", "opwBack":"Back", "opwS1T":"Business information", "opwS1P":"Tell us how you are joining — as a business, a traveller or a sender", "opwS2T":"Contact information", "opwS2P":"How we reach you about your registration", "opwS3T":"Collection cities", "opwS3P":"Add every city you collect parcels from — cities from different countries are fine", "opwS4T":"Delivery destinations", "opwS4P":"Add every city you deliver parcels to", "opwS5T":"Routes and departure schedules", "opwS5P":"Pair a collection city with a destination city, then tap the dates you collect and deliver", "opwS6T":"Pricing and minimum charges", "opwS6P":"Your price per kilogram is your own — set it on each route in the previous step", "opwS7T":"Review and submit", "opwS7P":"Check everything below, then send your registration", "opwContinue":"Continue", "opwSenderNote":"As a sender you join the route waiting list — no routes or dates are needed, just the cities above", "opwSenderPrice":"As a sender you do not set prices — senders join the waiting list", "opwPriceT":"Your prices on each route", "opwPriceNone":"No price set yet — go back one step to add a price per kilogram", "opwNotSet":"Not set", "opwEdit":"Edit", "opwReviewEmpty":"Not added yet", "opwNextT":"What happens next", "opwNext1":"We will contact you at the address or number you gave", "opwNext2":"Keep your reference safe — quote it if you write to us", "opwNext3":"No payment details are needed to register"},
-fr:{"opwStepWord":"Étape", "opwBack":"Retour", "opwS1T":"Informations sur votre activité", "opwS1P":"Dites-nous comment vous vous inscrivez — en tant qu'entreprise, voyageur ou expéditeur", "opwS2T":"Coordonnées", "opwS2P":"Comment vous joindre au sujet de votre inscription", "opwS3T":"Villes de collecte", "opwS3P":"Ajoutez chaque ville où vous collectez des colis — des villes de pays différents sont possibles", "opwS4T":"Destinations de livraison", "opwS4P":"Ajoutez chaque ville où vous livrez des colis", "opwS5T":"Trajets et dates de départ", "opwS5P":"Associez une ville de collecte à une ville de destination, puis touchez les dates de collecte et de livraison", "opwS6T":"Tarifs et frais minimums", "opwS6P":"Votre prix au kilo vous appartient — définissez-le sur chaque trajet à l'étape précédente", "opwS7T":"Vérifier et envoyer", "opwS7P":"Vérifiez tout ci-dessous, puis envoyez votre inscription", "opwContinue":"Continuer", "opwSenderNote":"En tant qu'expéditeur, vous rejoignez la liste d'attente des trajets — aucun trajet ni date n'est nécessaire, juste les villes ci-dessus", "opwSenderPrice":"En tant qu'expéditeur, vous ne fixez pas de prix — les expéditeurs rejoignent la liste d'attente", "opwPriceT":"Vos prix sur chaque trajet", "opwPriceNone":"Aucun prix défini pour l'instant — revenez d'une étape pour ajouter un prix au kilo", "opwNotSet":"Non défini", "opwEdit":"Modifier", "opwReviewEmpty":"Pas encore ajouté", "opwNextT":"Et ensuite", "opwNext1":"Nous vous contacterons à l'adresse ou au numéro indiqué", "opwNext2":"Gardez votre référence — indiquez-la si vous nous écrivez", "opwNext3":"Aucune coordonnée bancaire n'est nécessaire pour vous inscrire"},
-ar:{"opwStepWord":"الخطوة", "opwBack":"رجوع", "opwS1T":"معلومات النشاط", "opwS1P":"أخبرنا كيف تنضم — كشركة أو مسافر أو مرسل", "opwS2T":"معلومات الاتصال", "opwS2P":"كيف نتواصل معك بشأن تسجيلك", "opwS3T":"مدن الاستلام", "opwS3P":"أضف كل مدينة تستلم منها الطرود — يمكن أن تكون المدن من بلدان مختلفة", "opwS4T":"وجهات التوصيل", "opwS4P":"أضف كل مدينة توصل إليها الطرود", "opwS5T":"المسارات ومواعيد المغادرة", "opwS5P":"اربط مدينة استلام بمدينة وجهة، ثم انقر على تواريخ الاستلام والتوصيل", "opwS6T":"الأسعار والحد الأدنى للرسوم", "opwS6P":"سعرك للكيلوغرام الواحد سعرك أنت — حدده لكل مسار في الخطوة السابقة", "opwS7T":"المراجعة والإرسال", "opwS7P":"تحقق من كل ما يلي، ثم أرسل تسجيلك", "opwContinue":"متابعة", "opwSenderNote":"بصفتك مرسلاً، تنضم إلى قائمة انتظار المسارات — لا حاجة إلى مسارات أو تواريخ، فقط المدن أعلاه", "opwSenderPrice":"بصفتك مرسلاً، لا تحدد الأسعار — ينضم المرسلون إلى قائمة الانتظار", "opwPriceT":"أسعارك على كل مسار", "opwPriceNone":"لم يتم تحديد سعر بعد — عُد خطوة إلى الوراء لإضافة سعر للكيلوغرام", "opwNotSet":"غير محدد", "opwEdit":"تعديل", "opwReviewEmpty":"لم تتم إضافته بعد", "opwNextT":"ماذا بعد", "opwNext1":"سنتواصل معك على العنوان أو الرقم الذي قدمته", "opwNext2":"احتفظ بمرجعك — اذكره إذا راسلتنا", "opwNext3":"لا حاجة إلى بيانات الدفع للتسجيل"},
-de:{"opwStepWord":"Schritt", "opwBack":"Zurück", "opwS1T":"Angaben zum Unternehmen", "opwS1P":"Sagen Sie uns, wie Sie sich anmelden — als Unternehmen, Reisender oder Absender", "opwS2T":"Kontaktangaben", "opwS2P":"Wie wir Sie zu Ihrer Anmeldung erreichen", "opwS3T":"Abholstädte", "opwS3P":"Fügen Sie jede Stadt hinzu, in der Sie Pakete abholen — Städte aus verschiedenen Ländern sind möglich", "opwS4T":"Lieferziele", "opwS4P":"Fügen Sie jede Stadt hinzu, in die Sie Pakete liefern", "opwS5T":"Routen und Abfahrtszeiten", "opwS5P":"Verbinden Sie eine Abholstadt mit einer Zielstadt und tippen Sie dann die Abhol- und Liefertermine an", "opwS6T":"Preise und Mindestgebühren", "opwS6P":"Ihr Preis pro Kilogramm gehört Ihnen — legen Sie ihn im vorherigen Schritt für jede Route fest", "opwS7T":"Prüfen und absenden", "opwS7P":"Prüfen Sie unten alles und senden Sie dann Ihre Anmeldung", "opwContinue":"Weiter", "opwSenderNote":"Als Absender treten Sie der Warteliste für Routen bei — keine Routen oder Termine nötig, nur die Städte oben", "opwSenderPrice":"Als Absender legen Sie keine Preise fest — Absender treten der Warteliste bei", "opwPriceT":"Ihre Preise auf jeder Route", "opwPriceNone":"Noch kein Preis festgelegt — gehen Sie einen Schritt zurück, um einen Preis pro Kilogramm hinzuzufügen", "opwNotSet":"Nicht festgelegt", "opwEdit":"Bearbeiten", "opwReviewEmpty":"Noch nicht hinzugefügt", "opwNextT":"Wie es weitergeht", "opwNext1":"Wir kontaktieren Sie unter der Adresse oder Nummer, die Sie angegeben haben", "opwNext2":"Bewahren Sie Ihre Referenz gut auf — nennen Sie sie, wenn Sie uns schreiben", "opwNext3":"Für die Anmeldung sind keine Zahlungsdaten nötig"},
+en:{"opwStepWord":"Step", "opwBack":"Back", "opwS1T":"Business information", "opwS1P":"Tell us how you are joining — as a business, a traveller or a sender", "opwS2T":"Contact information", "opwS2P":"How we reach you about your registration", "opwS3T":"Collection cities", "opwS3P":"Add every city you collect parcels from — cities from different countries are fine", "opwS4T":"Delivery destinations", "opwS4P":"Add every city you deliver parcels to", "opwS5T":"Routes and departure schedules", "opwS5P":"Pair a collection city with a destination city, then tap the dates you collect and deliver", "opwS6T":"Pricing and minimum charges", "opwS6P":"Your price per kilogram is your own — set it on each route in the previous step", "opwS7T":"Review and submit", "opwS7P":"Check everything below, then send your registration", "opwContinue":"Continue", "opwSenderNote":"As a sender you join the route waiting list — no routes or dates are needed, just the cities above", "opwSenderPrice":"As a sender you do not set prices — senders join the waiting list", "opwPriceT":"Your prices on each route", "opwPriceNone":"No price set yet — go back one step to add a price per kilogram", "opwNotSet":"Not set", "opwEdit":"Edit", "opwReviewEmpty":"Not added yet", "opwNextT":"What happens next", "opwNext1":"We will contact you at the address or number you gave", "opwNext2":"Keep your reference safe — quote it if you write to us", "opwNext3":"No payment details are needed to register", "opBtTransport":"Transport company", "opBtVan":"Van operator", "opBtForward":"Freight forwarder", "opBtTruck":"Independent truck driver", "opBtCourier":"Courier operator", "opBtShop":"Parcel shop / shipping agent", "opBtRemovals":"Removals company", "opSvcParcel":"Parcel transport", "opSvcPallet":"Pallet freight", "opSvcRemovals":"Removals", "opSvcExpress":"Express courier", "opSvcLinehaul":"Scheduled linehaul", "opSvcOther":"Other", "opMinT":"Create your operator account", "opMinP":"Six fields, under a minute. Your services, routes and prices come next, inside your account.", "opMinBizType":"Business type", "opMinEmail":"Email", "opMinPhone":"Telephone / WhatsApp", "opMinPassword":"Password", "opMinPasswordHint":"Choose a password for your account. Accounts open at launch — you'll sign in with this email and password.", "opMinSubmit":"Create my account", "opMinSending":"Creating your account…", "opMinBizTypeErr":"Choose your business type.", "opMinEmailErr":"Enter a valid email address.", "opMinPhoneErr":"Enter a valid telephone number.", "opMinPasswordErr":"Choose a password of at least 8 characters.", "opTravLink":"Travelling with spare space? Join as a traveller", "opSendLink":"Sending a parcel? Sign up as a sender", "opBackToBiz":"Back to business signup", "opMinNext1":"We save your registration and email your reference", "opMinNext2":"Complete your profile — add your services, routes and price per kilo, and your profile becomes visible to senders", "opMinNext3":"We can help you finish it — we will contact you", "opCompleteNow":"Complete your profile now", "opMinConfirmBody":"Your registration is saved. Complete your profile below — once it is complete, it becomes visible to senders. Your account sign-in opens at launch.", "opPcServices":"Services offered", "opPcServicesErr":"Choose at least one service you offer.", "opPcOtherSvc":"Other services (optional)", "opPcDatesOptional":"Dates are optional — a route without dates shows as dates on request.", "opPcSave":"Save my profile", "opPcSaving":"Saving your profile…", "opPcSavedT":"Your profile is saved", "opPcSavedP":"Your profile is saved. It will be visible to senders when booking opens at launch.", "opPcDatesOnRequest":"Dates on request", "opPcWebsite":"Website", "opPcLogo":"Business logo", "opPcLogoHint":"Your logo shows on your profile. Add it now or later.", "opMyProfileT":"My operator profile", "opMyProfileEmpty":"No operator profile on this device yet. Create your account above, then complete your profile here.", "opPcProgress":"Your profile is {pct}% complete", "opPcVisible":"Visible to senders", "opPcHidden":"Hidden — complete your profile to become visible", "opPcCheckCountry":"Base country", "opPcCheckServices":"Services", "opPcCheckCities":"Collection and delivery cities", "opPcCheckRoutes":"Routes and price per kilo", "opPcCheckDates":"Dates (optional)"},
+fr:{"opwStepWord":"Étape", "opwBack":"Retour", "opwS1T":"Informations sur votre activité", "opwS1P":"Dites-nous comment vous vous inscrivez — en tant qu'entreprise, voyageur ou expéditeur", "opwS2T":"Coordonnées", "opwS2P":"Comment vous joindre au sujet de votre inscription", "opwS3T":"Villes de collecte", "opwS3P":"Ajoutez chaque ville où vous collectez des colis — des villes de pays différents sont possibles", "opwS4T":"Destinations de livraison", "opwS4P":"Ajoutez chaque ville où vous livrez des colis", "opwS5T":"Trajets et dates de départ", "opwS5P":"Associez une ville de collecte à une ville de destination, puis touchez les dates de collecte et de livraison", "opwS6T":"Tarifs et frais minimums", "opwS6P":"Votre prix au kilo vous appartient — définissez-le sur chaque trajet à l'étape précédente", "opwS7T":"Vérifier et envoyer", "opwS7P":"Vérifiez tout ci-dessous, puis envoyez votre inscription", "opwContinue":"Continuer", "opwSenderNote":"En tant qu'expéditeur, vous rejoignez la liste d'attente des trajets — aucun trajet ni date n'est nécessaire, juste les villes ci-dessus", "opwSenderPrice":"En tant qu'expéditeur, vous ne fixez pas de prix — les expéditeurs rejoignent la liste d'attente", "opwPriceT":"Vos prix sur chaque trajet", "opwPriceNone":"Aucun prix défini pour l'instant — revenez d'une étape pour ajouter un prix au kilo", "opwNotSet":"Non défini", "opwEdit":"Modifier", "opwReviewEmpty":"Pas encore ajouté", "opwNextT":"Et ensuite", "opwNext1":"Nous vous contacterons à l'adresse ou au numéro indiqué", "opwNext2":"Gardez votre référence — indiquez-la si vous nous écrivez", "opwNext3":"Aucune coordonnée bancaire n'est nécessaire pour vous inscrire", "opBtTransport":"Entreprise de transport", "opBtVan":"Exploitant de fourgon", "opBtForward":"Transitaire", "opBtTruck":"Chauffeur routier indépendant", "opBtCourier":"Opérateur de messagerie", "opBtShop":"Point colis / agent d'expédition", "opBtRemovals":"Entreprise de déménagement", "opSvcParcel":"Transport de colis", "opSvcPallet":"Fret sur palettes", "opSvcRemovals":"Déménagement", "opSvcExpress":"Coursier express", "opSvcLinehaul":"Ligne régulière", "opSvcOther":"Autre", "opMinT":"Créez votre compte opérateur", "opMinP":"Six champs, moins d'une minute. Vos services, trajets et prix viennent ensuite, dans votre compte.", "opMinBizType":"Type d'entreprise", "opMinEmail":"E-mail", "opMinPhone":"Téléphone / WhatsApp", "opMinPassword":"Mot de passe", "opMinPasswordHint":"Choisissez un mot de passe pour votre compte. Les comptes ouvrent au lancement — vous vous connecterez avec cet e-mail et ce mot de passe.", "opMinSubmit":"Créer mon compte", "opMinSending":"Création de votre compte…", "opMinBizTypeErr":"Choisissez le type de votre entreprise.", "opMinEmailErr":"Entrez une adresse e-mail valide.", "opMinPhoneErr":"Entrez un numéro de téléphone valide.", "opMinPasswordErr":"Choisissez un mot de passe d'au moins 8 caractères.", "opTravLink":"Vous voyagez avec de la place libre ? Rejoignez-nous comme voyageur", "opSendLink":"Vous envoyez un colis ? Inscrivez-vous comme expéditeur", "opBackToBiz":"Retour à l'inscription entreprise", "opMinNext1":"Nous enregistrons votre inscription et vous envoyons votre référence par e-mail", "opMinNext2":"Complétez votre profil — ajoutez vos services, vos trajets et votre prix au kilo, et votre profil devient visible par les expéditeurs", "opMinNext3":"Nous pouvons vous aider à le terminer — nous vous contacterons", "opCompleteNow":"Compléter votre profil maintenant", "opMinConfirmBody":"Votre inscription est enregistrée. Complétez votre profil ci-dessous — une fois complet, il devient visible par les expéditeurs. La connexion à votre compte ouvre au lancement.", "opPcServices":"Services proposés", "opPcServicesErr":"Choisissez au moins un service que vous proposez.", "opPcOtherSvc":"Autres services (facultatif)", "opPcDatesOptional":"Les dates sont facultatives — un trajet sans dates s'affiche comme dates sur demande.", "opPcSave":"Enregistrer mon profil", "opPcSaving":"Enregistrement de votre profil…", "opPcSavedT":"Votre profil est enregistré", "opPcSavedP":"Votre profil est enregistré. Il sera visible par les expéditeurs à l'ouverture des réservations au lancement.", "opPcDatesOnRequest":"Dates sur demande", "opPcWebsite":"Site web", "opPcLogo":"Logo de l'entreprise", "opPcLogoHint":"Votre logo s'affiche sur votre profil. Ajoutez-le maintenant ou plus tard.", "opMyProfileT":"Mon profil opérateur", "opMyProfileEmpty":"Aucun profil opérateur sur cet appareil pour l'instant. Créez votre compte ci-dessus, puis complétez votre profil ici.", "opPcProgress":"Votre profil est complet à {pct} %", "opPcVisible":"Visible par les expéditeurs", "opPcHidden":"Masqué — complétez votre profil pour devenir visible", "opPcCheckCountry":"Pays de base", "opPcCheckServices":"Services", "opPcCheckCities":"Villes de collecte et de livraison", "opPcCheckRoutes":"Trajets et prix au kilo", "opPcCheckDates":"Dates (facultatif)"},
+ar:{"opwStepWord":"الخطوة", "opwBack":"رجوع", "opwS1T":"معلومات النشاط", "opwS1P":"أخبرنا كيف تنضم — كشركة أو مسافر أو مرسل", "opwS2T":"معلومات الاتصال", "opwS2P":"كيف نتواصل معك بشأن تسجيلك", "opwS3T":"مدن الاستلام", "opwS3P":"أضف كل مدينة تستلم منها الطرود — يمكن أن تكون المدن من بلدان مختلفة", "opwS4T":"وجهات التوصيل", "opwS4P":"أضف كل مدينة توصل إليها الطرود", "opwS5T":"المسارات ومواعيد المغادرة", "opwS5P":"اربط مدينة استلام بمدينة وجهة، ثم انقر على تواريخ الاستلام والتوصيل", "opwS6T":"الأسعار والحد الأدنى للرسوم", "opwS6P":"سعرك للكيلوغرام الواحد سعرك أنت — حدده لكل مسار في الخطوة السابقة", "opwS7T":"المراجعة والإرسال", "opwS7P":"تحقق من كل ما يلي، ثم أرسل تسجيلك", "opwContinue":"متابعة", "opwSenderNote":"بصفتك مرسلاً، تنضم إلى قائمة انتظار المسارات — لا حاجة إلى مسارات أو تواريخ، فقط المدن أعلاه", "opwSenderPrice":"بصفتك مرسلاً، لا تحدد الأسعار — ينضم المرسلون إلى قائمة الانتظار", "opwPriceT":"أسعارك على كل مسار", "opwPriceNone":"لم يتم تحديد سعر بعد — عُد خطوة إلى الوراء لإضافة سعر للكيلوغرام", "opwNotSet":"غير محدد", "opwEdit":"تعديل", "opwReviewEmpty":"لم تتم إضافته بعد", "opwNextT":"ماذا بعد", "opwNext1":"سنتواصل معك على العنوان أو الرقم الذي قدمته", "opwNext2":"احتفظ بمرجعك — اذكره إذا راسلتنا", "opwNext3":"لا حاجة إلى بيانات الدفع للتسجيل", "opBtTransport":"شركة نقل", "opBtVan":"مشغّل شاحنة صغيرة", "opBtForward":"وكيل شحن", "opBtTruck":"سائق شاحنة مستقل", "opBtCourier":"مشغّل توصيل", "opBtShop":"محل طرود / وكيل شحن", "opBtRemovals":"شركة نقل أثاث", "opSvcParcel":"نقل الطرود", "opSvcPallet":"شحن المنصّات", "opSvcRemovals":"نقل الأثاث", "opSvcExpress":"توصيل سريع", "opSvcLinehaul":"خط منتظم", "opSvcOther":"أخرى", "opMinT":"أنشئ حساب المشغّل", "opMinP":"ستة حقول، أقل من دقيقة. خدماتك ومساراتك وأسعارك تأتي بعد ذلك، داخل حسابك.", "opMinBizType":"نوع الشركة", "opMinEmail":"البريد الإلكتروني", "opMinPhone":"الهاتف / واتساب", "opMinPassword":"كلمة المرور", "opMinPasswordHint":"اختر كلمة مرور لحسابك. تفتح الحسابات عند الإطلاق — وستسجّل الدخول بهذا البريد وكلمة المرور.", "opMinSubmit":"إنشاء حسابي", "opMinSending":"جارٍ إنشاء حسابك…", "opMinBizTypeErr":"اختر نوع شركتك.", "opMinEmailErr":"أدخل بريداً إلكترونياً صحيحاً.", "opMinPhoneErr":"أدخل رقم هاتف صحيحاً.", "opMinPasswordErr":"اختر كلمة مرور من 8 أحرف على الأقل.", "opTravLink":"تسافر ولديك مساحة فائضة؟ انضم كمسافر", "opSendLink":"ترسل طرداً؟ سجّل كمرسل", "opBackToBiz":"عودة إلى تسجيل الشركة", "opMinNext1":"نحفظ تسجيلك ونرسل مرجعك بالبريد الإلكتروني", "opMinNext2":"أكمل ملفك — أضف خدماتك ومساراتك وسعرك للكيلو، ويصبح ملفك مرئياً للمرسلين", "opMinNext3":"يمكننا مساعدتك على إكماله — سنتواصل معك", "opCompleteNow":"أكمل ملفك الآن", "opMinConfirmBody":"تم حفظ تسجيلك. أكمل ملفك أدناه — بمجرد اكتماله يصبح مرئياً للمرسلين. تسجيل الدخول إلى حسابك يفتح عند الإطلاق.", "opPcServices":"الخدمات المقدمة", "opPcServicesErr":"اختر خدمة واحدة على الأقل تقدمها.", "opPcOtherSvc":"خدمات أخرى (اختياري)", "opPcDatesOptional":"التواريخ اختيارية — يظهر المسار بدون تواريخ كتواريخ عند الطلب.", "opPcSave":"حفظ ملفي", "opPcSaving":"جارٍ حفظ ملفك…", "opPcSavedT":"تم حفظ ملفك", "opPcSavedP":"تم حفظ ملفك. سيظهر للمرسلين عند فتح الحجز عند الإطلاق.", "opPcDatesOnRequest":"التواريخ عند الطلب", "opPcWebsite":"الموقع الإلكتروني", "opPcLogo":"شعار الشركة", "opPcLogoHint":"يظهر شعارك على ملفك. أضفه الآن أو لاحقاً.", "opMyProfileT":"ملف المشغّل الخاص بي", "opMyProfileEmpty":"لا يوجد ملف مشغّل على هذا الجهاز بعد. أنشئ حسابك أعلاه، ثم أكمل ملفك هنا.", "opPcProgress":"ملفك مكتمل بنسبة {pct}٪", "opPcVisible":"مرئي للمرسلين", "opPcHidden":"مخفي — أكمل ملفك لتصبح مرئياً", "opPcCheckCountry":"بلد المقر", "opPcCheckServices":"الخدمات", "opPcCheckCities":"مدن الاستلام والتسليم", "opPcCheckRoutes":"المسارات والسعر للكيلو", "opPcCheckDates":"التواريخ (اختياري)"},
+de:{"opwStepWord":"Schritt", "opwBack":"Zurück", "opwS1T":"Angaben zum Unternehmen", "opwS1P":"Sagen Sie uns, wie Sie sich anmelden — als Unternehmen, Reisender oder Absender", "opwS2T":"Kontaktangaben", "opwS2P":"Wie wir Sie zu Ihrer Anmeldung erreichen", "opwS3T":"Abholstädte", "opwS3P":"Fügen Sie jede Stadt hinzu, in der Sie Pakete abholen — Städte aus verschiedenen Ländern sind möglich", "opwS4T":"Lieferziele", "opwS4P":"Fügen Sie jede Stadt hinzu, in die Sie Pakete liefern", "opwS5T":"Routen und Abfahrtszeiten", "opwS5P":"Verbinden Sie eine Abholstadt mit einer Zielstadt und tippen Sie dann die Abhol- und Liefertermine an", "opwS6T":"Preise und Mindestgebühren", "opwS6P":"Ihr Preis pro Kilogramm gehört Ihnen — legen Sie ihn im vorherigen Schritt für jede Route fest", "opwS7T":"Prüfen und absenden", "opwS7P":"Prüfen Sie unten alles und senden Sie dann Ihre Anmeldung", "opwContinue":"Weiter", "opwSenderNote":"Als Absender treten Sie der Warteliste für Routen bei — keine Routen oder Termine nötig, nur die Städte oben", "opwSenderPrice":"Als Absender legen Sie keine Preise fest — Absender treten der Warteliste bei", "opwPriceT":"Ihre Preise auf jeder Route", "opwPriceNone":"Noch kein Preis festgelegt — gehen Sie einen Schritt zurück, um einen Preis pro Kilogramm hinzuzufügen", "opwNotSet":"Nicht festgelegt", "opwEdit":"Bearbeiten", "opwReviewEmpty":"Noch nicht hinzugefügt", "opwNextT":"Wie es weitergeht", "opwNext1":"Wir kontaktieren Sie unter der Adresse oder Nummer, die Sie angegeben haben", "opwNext2":"Bewahren Sie Ihre Referenz gut auf — nennen Sie sie, wenn Sie uns schreiben", "opwNext3":"Für die Anmeldung sind keine Zahlungsdaten nötig", "opBtTransport":"Transportunternehmen", "opBtVan":"Kleintransporter", "opBtForward":"Spediteur", "opBtTruck":"Selbstständiger Lkw-Fahrer", "opBtCourier":"Kurierdienst", "opBtShop":"Paketshop / Versandagent", "opBtRemovals":"Umzugsunternehmen", "opSvcParcel":"Pakettransport", "opSvcPallet":"Palettenfracht", "opSvcRemovals":"Umzüge", "opSvcExpress":"Expresskurier", "opSvcLinehaul":"Regelmäßiger Linienverkehr", "opSvcOther":"Sonstiges", "opMinT":"Erstellen Sie Ihr Anbieterkonto", "opMinP":"Sechs Felder, unter einer Minute. Ihre Leistungen, Routen und Preise folgen danach in Ihrem Konto.", "opMinBizType":"Art des Unternehmens", "opMinEmail":"E-Mail", "opMinPhone":"Telefon / WhatsApp", "opMinPassword":"Passwort", "opMinPasswordHint":"Wählen Sie ein Passwort für Ihr Konto. Konten öffnen zum Start — Sie melden sich dann mit dieser E-Mail-Adresse und diesem Passwort an.", "opMinSubmit":"Mein Konto erstellen", "opMinSending":"Konto wird erstellt…", "opMinBizTypeErr":"Wählen Sie die Art Ihres Unternehmens.", "opMinEmailErr":"Geben Sie eine gültige E-Mail-Adresse ein.", "opMinPhoneErr":"Geben Sie eine gültige Telefonnummer ein.", "opMinPasswordErr":"Wählen Sie ein Passwort mit mindestens 8 Zeichen.", "opTravLink":"Reisen Sie mit freiem Platz? Werden Sie Reisender", "opSendLink":"Senden Sie ein Paket? Melden Sie sich als Absender an", "opBackToBiz":"Zurück zur Unternehmensanmeldung", "opMinNext1":"Wir speichern Ihre Anmeldung und senden Ihnen Ihre Referenz per E-Mail", "opMinNext2":"Vervollständigen Sie Ihr Profil — fügen Sie Ihre Leistungen, Routen und Ihren Preis pro Kilo hinzu, und Ihr Profil wird für Absender sichtbar", "opMinNext3":"Wir helfen Ihnen gerne dabei — wir melden uns bei Ihnen", "opCompleteNow":"Profil jetzt vervollständigen", "opMinConfirmBody":"Ihre Anmeldung ist gespeichert. Vervollständigen Sie unten Ihr Profil — sobald es vollständig ist, wird es für Absender sichtbar. Die Anmeldung in Ihrem Konto öffnet zum Start.", "opPcServices":"Angebotene Leistungen", "opPcServicesErr":"Wählen Sie mindestens eine Leistung, die Sie anbieten.", "opPcOtherSvc":"Sonstige Leistungen (optional)", "opPcDatesOptional":"Termine sind optional — eine Route ohne Termine wird als Termine auf Anfrage angezeigt.", "opPcSave":"Mein Profil speichern", "opPcSaving":"Profil wird gespeichert…", "opPcSavedT":"Ihr Profil ist gespeichert", "opPcSavedP":"Ihr Profil ist gespeichert. Es wird für Absender sichtbar, sobald die Buchung zum Start öffnet.", "opPcDatesOnRequest":"Termine auf Anfrage", "opPcWebsite":"Website", "opPcLogo":"Firmenlogo", "opPcLogoHint":"Ihr Logo erscheint auf Ihrem Profil. Fügen Sie es jetzt oder später hinzu.", "opMyProfileT":"Mein Anbieterprofil", "opMyProfileEmpty":"Noch kein Anbieterprofil auf diesem Gerät. Erstellen Sie oben Ihr Konto und vervollständigen Sie dann hier Ihr Profil.", "opPcProgress":"Ihr Profil ist zu {pct} % vollständig", "opPcVisible":"Für Absender sichtbar", "opPcHidden":"Versteckt — vervollständigen Sie Ihr Profil, um sichtbar zu werden", "opPcCheckCountry":"Heimatland", "opPcCheckServices":"Leistungen", "opPcCheckCities":"Abhol- und Lieferstädte", "opPcCheckRoutes":"Routen und Preis pro Kilo", "opPcCheckDates":"Termine (optional)"},
 es:{"opwStepWord":"Paso", "opwBack":"Atrás", "opwS1T":"Información de la empresa", "opwS1P":"Dinos cómo te unes — como empresa, viajero o remitente", "opwS2T":"Información de contacto", "opwS2P":"Cómo contactarte sobre tu registro", "opwS3T":"Ciudades de recogida", "opwS3P":"Añade cada ciudad donde recoges paquetes — valen ciudades de distintos países", "opwS4T":"Destinos de entrega", "opwS4P":"Añade cada ciudad a la que entregas paquetes", "opwS5T":"Rutas y fechas de salida", "opwS5P":"Empareja una ciudad de recogida con una ciudad de destino y toca las fechas de recogida y entrega", "opwS6T":"Precios y cargos mínimos", "opwS6P":"Tu precio por kilo es tuyo — fíjalo en cada ruta en el paso anterior", "opwS7T":"Revisar y enviar", "opwS7P":"Revisa todo abajo y envía tu registro", "opwContinue":"Continuar", "opwSenderNote":"Como remitente te unes a la lista de espera de rutas — no hacen falta rutas ni fechas, solo las ciudades de arriba", "opwSenderPrice":"Como remitente no fijas precios — los remitentes se unen a la lista de espera", "opwPriceT":"Tus precios en cada ruta", "opwPriceNone":"Aún no hay precio — vuelve un paso atrás para añadir un precio por kilo", "opwNotSet":"Sin definir", "opwEdit":"Editar", "opwReviewEmpty":"Aún no añadido", "opwNextT":"Qué sigue", "opwNext1":"Te contactaremos en la dirección o el número que nos diste", "opwNext2":"Guarda tu referencia — indícala si nos escribes", "opwNext3":"No hacen falta datos de pago para registrarse"},
 it:{"opwStepWord":"Passaggio", "opwBack":"Indietro", "opwS1T":"Informazioni sull'attività", "opwS1P":"Dicci come ti iscrivi — come azienda, viaggiatore o mittente", "opwS2T":"Informazioni di contatto", "opwS2P":"Come contattarti per la tua iscrizione", "opwS3T":"Città di ritiro", "opwS3P":"Aggiungi ogni città in cui ritiri pacchi — vanno bene città di paesi diversi", "opwS4T":"Destinazioni di consegna", "opwS4P":"Aggiungi ogni città in cui consegni pacchi", "opwS5T":"Tratte e date di partenza", "opwS5P":"Abbina una città di ritiro a una città di destinazione, poi tocca le date di ritiro e consegna", "opwS6T":"Prezzi e costi minimi", "opwS6P":"Il tuo prezzo al chilo è tuo — impostalo su ogni tratta nel passaggio precedente", "opwS7T":"Controlla e invia", "opwS7P":"Controlla tutto qui sotto, poi invia la tua iscrizione", "opwContinue":"Continua", "opwSenderNote":"Come mittente ti iscrivi alla lista d'attesa delle tratte — non servono tratte o date, solo le città sopra", "opwSenderPrice":"Come mittente non imposti prezzi — i mittenti si iscrivono alla lista d'attesa", "opwPriceT":"I tuoi prezzi su ogni tratta", "opwPriceNone":"Ancora nessun prezzo — torna indietro di un passaggio per aggiungere un prezzo al chilo", "opwNotSet":"Non impostato", "opwEdit":"Modifica", "opwReviewEmpty":"Non ancora aggiunto", "opwNextT":"Cosa succede dopo", "opwNext1":"Ti contatteremo all'indirizzo o al numero che hai indicato", "opwNext2":"Conserva il tuo riferimento — indicalo se ci scrivi", "opwNext3":"Non servono dati di pagamento per iscriversi"},
 pt:{"opwStepWord":"Passo", "opwBack":"Voltar", "opwS1T":"Informações da empresa", "opwS1P":"Diz-nos como te inscreves — como empresa, viajante ou remetente", "opwS2T":"Informações de contacto", "opwS2P":"Como te contactamos sobre o teu registo", "opwS3T":"Cidades de recolha", "opwS3P":"Adiciona cada cidade onde recolhes encomendas — valem cidades de países diferentes", "opwS4T":"Destinos de entrega", "opwS4P":"Adiciona cada cidade onde entregas encomendas", "opwS5T":"Rotas e datas de partida", "opwS5P":"Emparelha uma cidade de recolha com uma cidade de destino e toca nas datas de recolha e entrega", "opwS6T":"Preços e encargos mínimos", "opwS6P":"O teu preço por quilo é teu — define-o em cada rota no passo anterior", "opwS7T":"Rever e enviar", "opwS7P":"Revê tudo abaixo e envia o teu registo", "opwContinue":"Continuar", "opwSenderNote":"Como remetente juntas-te à lista de espera de rotas — não precisas de rotas nem datas, só das cidades acima", "opwSenderPrice":"Como remetente não defines preços — os remetentes juntam-se à lista de espera", "opwPriceT":"Os teus preços em cada rota", "opwPriceNone":"Ainda sem preço — volta um passo atrás para adicionar um preço por quilo", "opwNotSet":"Não definido", "opwEdit":"Editar", "opwReviewEmpty":"Ainda não adicionado", "opwNextT":"O que acontece a seguir", "opwNext1":"Vamos contactar-te no endereço ou número que indicaste", "opwNext2":"Guarda a tua referência — indica-a se nos escreveres", "opwNext3":"Não são precisos dados de pagamento para te registares"},
@@ -11194,36 +11260,84 @@ function renderSignupResult(focus){
     });
   } else {
     box.className="native-result success"; box.setAttribute("role","status");
-    var nextHtml="<h4>"+esc(t("opwNextT"))+"</h4><ul><li>"+esc(t("opwNext1"))+"</li><li>"+esc(t("opwNext2"))+"</li><li>"+esc(t("opwNext3"))+"</li></ul>";
-    var title=t("sConfirmTitleNoRef");
     var refLine=d.reference?"<p><strong>"+esc(tpl(t("sRefLabel"),{reference:d.reference}))+"</strong></p>":"";
-    var emailLine="";
-    if(d.emailSent) emailLine="<p>"+esc(tpl(t("sConfirmEmail"),{contact:d.contact}))+"</p>";
-    else if(d.emailSkipped) emailLine="<p>"+esc(tpl(t("sConfirmWhats"),{contact:d.contact}))+"</p>";
-    else emailLine="<p>"+esc(tpl(t("sConfirmNoEmail"),{contact:d.contact}))+"</p>";
-    var routesHtml="";
-    if(d.routes&&d.routes.length){
-      routesHtml="<ul>"+d.routes.map(function(sr){
-        var line="<strong>"+esc(sr.from_city+", "+countryNameEn(sr.from_code)+" → "+sr.to_city+", "+countryNameEn(sr.to_code))+"</strong>";
-        if(sr.collect.length) line+="<br>"+esc(t("opSumCollect"))+": "+sr.collect.map(fmtDateShort).join(", ");
-        if(sr.deliver.length) line+=" · "+esc(t("opSumDeliver"))+": "+sr.deliver.map(fmtDateShort).join(", ");
-        if(sr.rate!==null&&sr.rate!==undefined) line+="<br>"+esc(fmtAmount(sr.rate,"EUR"))+"/kg";
-        if(sr.cap!==null&&sr.cap!==undefined) line+=" · "+esc(String(sr.cap))+" kg";
-        return "<li>"+line+"</li>";
-      }).join("")+"</ul>";
+    if(d.minimal){
+      /* Minimal signup confirmation: the account is created; the profile
+         is completed next, inside the account. */
+      var minNextHtml="<h4>"+esc(t("opwNextT"))+"</h4><ul><li>"+esc(t("opMinNext1"))+"</li><li>"+esc(t("opMinNext2"))+"</li><li>"+esc(t("opMinNext3"))+"</li></ul>";
+      var minEmailLine="";
+      if(d.emailSent) minEmailLine="<p>"+esc(tpl(t("sConfirmEmail"),{contact:d.contact}))+"</p>";
+      else if(d.emailSkipped) minEmailLine="<p>"+esc(tpl(t("sConfirmWhats"),{contact:d.contact}))+"</p>";
+      else minEmailLine="<p>"+esc(tpl(t("sConfirmNoEmail"),{contact:d.contact}))+"</p>";
+      box.innerHTML="<h3>"+esc(t("sConfirmTitleNoRef"))+"</h3>"+refLine+"<p>"+esc(t("opMinConfirmBody"))+"</p>"
+        +minEmailLine+minNextHtml
+        +'<button type="button" class="btn" id="opCompleteNowBtn">'+esc(t("opCompleteNow"))+"</button>"
+        +'<button type="button" class="btn secondary" id="sBackBtn">'+esc(t("opBack"))+"</button>";
+      $("opCompleteNowBtn").addEventListener("click",function(){ opEnterCompletion(d.reference); });
+      $("sBackBtn").addEventListener("click",function(){
+        nativeSignupResult=null; renderSignupResult(false);
+        $("opMinimalForm").hidden=false; $("opMinimalForm").reset();
+        opFillMinBizType();
+        showView("operator");
+      });
+    } else if(d.completion){
+      /* Profile completion confirmation: the profile is saved; it becomes
+         visible to senders once complete (and is listed when booking
+         opens at launch). */
+      var visLine=d.profileComplete?"<p><strong>"+esc(t("opPcVisible"))+"</strong></p>":"<p><strong>"+esc(t("opPcHidden"))+"</strong></p>";
+      var compSchedWarn=d.schedWarn?"<p>"+esc(tpl(t("opSchedWarn"),{reference:d.reference}))+"</p>":"";
+      var compRoutesHtml="";
+      if(d.routes&&d.routes.length){
+        compRoutesHtml="<ul>"+d.routes.map(function(sr){
+          var line="<strong>"+esc(sr.from_city+", "+countryNameEn(sr.from_code)+" → "+sr.to_city+", "+countryNameEn(sr.to_code))+"</strong>";
+          if(sr.collect.length) line+="<br>"+esc(t("opSumCollect"))+": "+sr.collect.map(fmtDateShort).join(", ");
+          else line+="<br>"+esc(t("opPcDatesOnRequest"));
+          if(sr.deliver.length) line+=" · "+esc(t("opSumDeliver"))+": "+sr.deliver.map(fmtDateShort).join(", ");
+          if(sr.rate!==null&&sr.rate!==undefined) line+="<br>"+esc(fmtAmount(sr.rate,"EUR"))+"/kg";
+          if(sr.cap!==null&&sr.cap!==undefined) line+=" · "+esc(String(sr.cap))+" kg";
+          return "<li>"+line+"</li>";
+        }).join("")+"</ul>";
+      }
+      box.innerHTML="<h3>"+esc(t("opPcSavedT"))+"</h3>"+refLine+"<p>"+esc(t("opPcSavedP"))+"</p>"
+        +visLine+compRoutesHtml+compSchedWarn
+        +'<button type="button" class="btn" id="sBackBtn">'+esc(t("opBack"))+"</button>";
+      $("sBackBtn").addEventListener("click",function(){
+        nativeSignupResult=null; renderSignupResult(false);
+        opExitCompletion();
+        showView("operator");
+        var sec=$("opProfileSection"); if(sec) sec.scrollIntoView({behavior:"smooth",block:"start"});
+      });
+    } else {
+      var nextHtml="<h4>"+esc(t("opwNextT"))+"</h4><ul><li>"+esc(t("opwNext1"))+"</li><li>"+esc(t("opwNext2"))+"</li><li>"+esc(t("opwNext3"))+"</li></ul>";
+      var title=t("sConfirmTitleNoRef");
+      var emailLine="";
+      if(d.emailSent) emailLine="<p>"+esc(tpl(t("sConfirmEmail"),{contact:d.contact}))+"</p>";
+      else if(d.emailSkipped) emailLine="<p>"+esc(tpl(t("sConfirmWhats"),{contact:d.contact}))+"</p>";
+      else emailLine="<p>"+esc(tpl(t("sConfirmNoEmail"),{contact:d.contact}))+"</p>";
+      var routesHtml="";
+      if(d.routes&&d.routes.length){
+        routesHtml="<ul>"+d.routes.map(function(sr){
+          var line="<strong>"+esc(sr.from_city+", "+countryNameEn(sr.from_code)+" → "+sr.to_city+", "+countryNameEn(sr.to_code))+"</strong>";
+          if(sr.collect.length) line+="<br>"+esc(t("opSumCollect"))+": "+sr.collect.map(fmtDateShort).join(", ");
+          if(sr.deliver.length) line+=" · "+esc(t("opSumDeliver"))+": "+sr.deliver.map(fmtDateShort).join(", ");
+          if(sr.rate!==null&&sr.rate!==undefined) line+="<br>"+esc(fmtAmount(sr.rate,"EUR"))+"/kg";
+          if(sr.cap!==null&&sr.cap!==undefined) line+=" · "+esc(String(sr.cap))+" kg";
+          return "<li>"+line+"</li>";
+        }).join("")+"</ul>";
+      }
+      var schedWarn=d.schedWarn?"<p>"+esc(tpl(t("opSchedWarn"),{reference:d.reference}))+"</p>":"";
+      box.innerHTML="<h3>"+esc(title)+"</h3>"+refLine+"<p>"+esc(tpl(t("sConfirmBody"),{contact:d.contact}))+"</p>"
+        +emailLine
+        +routesHtml+schedWarn+nextHtml
+        +'<button type="button" class="btn" id="sBackBtn">'+esc(t("opBack"))+"</button>";
+      $("sBackBtn").addEventListener("click",function(){
+        nativeSignupResult=null; renderSignupResult(false);
+        $("signupNativeForm").hidden=false; $("signupNativeForm").reset();
+        resetOpBuilder(); updateSignupRole(); updateSignupSubmit();
+        if(typeof opwResetWizard==="function") opwResetWizard();
+        showView("operator");
+      });
     }
-    var schedWarn=d.schedWarn?"<p>"+esc(tpl(t("opSchedWarn"),{reference:d.reference}))+"</p>":"";
-    box.innerHTML="<h3>"+esc(title)+"</h3>"+refLine+"<p>"+esc(tpl(t("sConfirmBody"),{contact:d.contact}))+"</p>"
-      +emailLine
-      +routesHtml+schedWarn+nextHtml
-      +'<button type="button" class="btn" id="sBackBtn">'+esc(t("opBack"))+"</button>";
-    $("sBackBtn").addEventListener("click",function(){
-      nativeSignupResult=null; renderSignupResult(false);
-      $("signupNativeForm").hidden=false; $("signupNativeForm").reset();
-      resetOpBuilder(); updateSignupRole(); updateSignupSubmit();
-      if(typeof opwResetWizard==="function") opwResetWizard();
-      showView("operator");
-    });
   }
   if(focus) box.focus({preventScroll:false});
 }
@@ -11231,7 +11345,7 @@ function updateSignupSubmit(){
   var btn=$("sSubmit"); if(!btn) return;
   btn.disabled=nativeSignupSending;
   btn.classList.toggle("ux-busy", !!nativeSignupSending);
-  btn.textContent=nativeSignupSending?t("sSending"):t("sSend");
+  btn.textContent=nativeSignupSending?(opCompletionMode?t("opPcSaving"):t("sSending")):(opCompletionMode?t("opPcSave"):t("sSend"));
   $("signupNativeForm").setAttribute("aria-busy",nativeSignupSending?"true":"false");
 }
 /* ---------- Operator routes builder (multi-city, multi-date) ----------
@@ -11382,10 +11496,11 @@ function renderOpRoutes(){
       '<div class="route-card-head"><h4>'+esc(tpl(t("opRouteN"),{n:idx+1}))+'</h4>'+(opRoutes.length>1?'<button type="button" class="btn secondary route-remove">'+esc(t("opRemoveRoute"))+'</button>':"")+'</div>'
       +'<div class="grid2"><div class="field"><label>'+esc(t("opFrom"))+'</label><select class="rt-from" aria-label="'+esc(t("opFrom"))+'"></select></div>'
       +'<div class="field"><label>'+esc(t("opTo"))+'</label><select class="rt-to" aria-label="'+esc(t("opTo"))+'"></select></div></div>'
-      +'<div class="grid2"><div class="field"><label>'+esc(t("opRateKg"))+' <span class="opt">'+esc(t("optional"))+'</span></label><input type="number" class="rt-rate" min="0.1" step="0.1" inputmode="decimal"><p class="op-cal-hint">'+esc(t("opRateHint"))+'</p></div>'
+      +'<div class="grid2"><div class="field"><label>'+esc(t("opRateKg"))+(opCompletionMode?"":' <span class="opt">'+esc(t("optional"))+'</span>')+'</label><input type="number" class="rt-rate" min="0.1" step="0.1" inputmode="decimal"><p class="op-cal-hint">'+esc(t("opRateHint"))+'</p></div>'
       +'<div class="field"><label>'+esc(t("opCapacity"))+' <span class="opt">'+esc(t("optional"))+'</span></label><input type="number" class="rt-cap" min="1" step="1" inputmode="decimal"><p class="op-cal-hint">'+esc(t("opCapHint"))+'</p></div></div>'
-      +'<div class="field"><label>'+esc(t("opCollectDates"))+'</label><div class="mini-cal rt-collect-cal"></div><p class="op-cal-hint">'+esc(t("opPickDates"))+'</p><div class="op-chip-list rt-collect-chips"></div></div>'
-      +'<div class="field"><label>'+esc(t("opDeliverDates"))+'</label><div class="mini-cal rt-deliver-cal"></div><p class="op-cal-hint">'+esc(t("opPickDates"))+'</p><div class="op-chip-list rt-deliver-chips"></div></div>'
+      +'<div class="field"><label>'+esc(t("opCollectDates"))+(opCompletionMode?' <span class="opt">'+esc(t("optional"))+'</span>':'')+'</label><div class="mini-cal rt-collect-cal"></div><p class="op-cal-hint">'+esc(t("opPickDates"))+'</p><div class="op-chip-list rt-collect-chips"></div></div>'
+      +'<div class="field"><label>'+esc(t("opDeliverDates"))+(opCompletionMode?' <span class="opt">'+esc(t("optional"))+'</span>':'')+'</label><div class="mini-cal rt-deliver-cal"></div><p class="op-cal-hint">'+esc(t("opPickDates"))+'</p><div class="op-chip-list rt-deliver-chips"></div></div>'
+      +(opCompletionMode?'<p class="op-cal-hint">'+esc(t("opPcDatesOptional"))+'</p>':'')
       +'<p class="field-error rt-error" hidden></p>';
     wrap.appendChild(card);
     var fromSel=card.querySelector(".rt-from"), toSel=card.querySelector(".rt-to");
@@ -11478,6 +11593,7 @@ function opwShowStep(n,focusTitle){
   var note=$("opwSenderNote"); if(note) note.hidden=!opwTypeIsSender();
   if(n===5) opwRenderPriceSummary();
   if(n===6) opwRenderReview();
+  if(opCompletionMode) opUpdatePcBanner();
   if(focusTitle){
     var panel=document.querySelector('#signupNativeForm .op-step[data-op-step="'+n+'"] .opw-step-title');
     if(panel) panel.focus({preventScroll:true});
@@ -11492,11 +11608,23 @@ function opwValidateRoutes(){
     var card=document.querySelector('#opRoutes .route-card[data-op-route="'+ri+'"]');
     var rErr=card?card.querySelector(".rt-error"):null;
     var bad=null;
-    if(!r.from) bad=t("opRouteFromReq");
-    else if(!r.to) bad=t("opRouteToReq");
-    else if(!Object.keys(r.collect).length) bad=t("opNeedCollectDates");
-    else if(!Object.keys(r.deliver).length) bad=t("opNeedDeliverDates");
-    else if(opSortedDates(r.deliver)[0]<opSortedDates(r.collect)[0]) bad=t("opDatesOrder");
+    if(opCompletionMode){
+      /* Profile completion: dates are optional (a route without dates
+         shows as dates on request), but the price per kilo is required
+         on every route — a profile without a price cannot be quoted. */
+      if(!r.from) bad=t("opRouteFromReq");
+      else if(!r.to) bad=t("opRouteToReq");
+      else if(r.rate===""||r.rate===null||r.rate===undefined||!(isFinite(parseFloat(r.rate))&&parseFloat(r.rate)>0)) bad=t("opRateErr");
+      else if(Object.keys(r.collect).length&&!Object.keys(r.deliver).length) bad=t("opNeedDeliverDates");
+      else if(Object.keys(r.deliver).length&&!Object.keys(r.collect).length) bad=t("opNeedCollectDates");
+      else if(Object.keys(r.collect).length&&Object.keys(r.deliver).length&&opSortedDates(r.deliver)[0]<opSortedDates(r.collect)[0]) bad=t("opDatesOrder");
+    } else {
+      if(!r.from) bad=t("opRouteFromReq");
+      else if(!r.to) bad=t("opRouteToReq");
+      else if(!Object.keys(r.collect).length) bad=t("opNeedCollectDates");
+      else if(!Object.keys(r.deliver).length) bad=t("opNeedDeliverDates");
+      else if(opSortedDates(r.deliver)[0]<opSortedDates(r.collect)[0]) bad=t("opDatesOrder");
+    }
     if(!bad && r.rate!=="" && !(isFinite(parseFloat(r.rate))&&parseFloat(r.rate)>0)) bad=t("opRateErr");
     if(!bad && r.cap!=="" && !(isFinite(parseFloat(r.cap))&&parseFloat(r.cap)>0)) bad=t("opCapErr");
     if(rErr){ rErr.textContent=bad||""; rErr.hidden=!bad; }
@@ -11538,13 +11666,22 @@ function opwValidateStep(n){
     var ct=$("sContact").value.trim();
     if(!ct) fail("sContact","sContactError",t("sRequired"));
     else if(!validContact(ct)) fail("sContact","sContactError",t("sContactErr"));
+    else if(opCompletionMode&&!validEmailAddress(ct)) fail("sContact","sContactError",t("opMinEmailErr"));
     else nativeFieldError("sContact","sContactError","");
+    if(opCompletionMode){
+      /* Profile completion: at least one service is required for the
+         profile to become visible to senders. */
+      var pcSvcs=document.querySelectorAll('input[name="pcService"]:checked');
+      if(!pcSvcs.length){ nativeFieldError(null,"pcServicesError",t("opPcServicesErr")); ok=false; if(!firstBad) firstBad=document.querySelector('input[name="pcService"]'); }
+      else nativeFieldError(null,"pcServicesError","");
+    }
     var ph=$("sRegPhone").value.trim();
     if(ph){
       var phDigits=ph.replace(/\D/g,"");
       if(!/^[+()\-.\s\d]+$/.test(ph)||phDigits.length<7||phDigits.length>15) fail("sRegPhone","sRegPhoneError",t("crmPhoneErr"));
       else nativeFieldError("sRegPhone","sRegPhoneError","");
-    } else nativeFieldError("sRegPhone","sRegPhoneError","");
+    } else if(opCompletionMode) fail("sRegPhone","sRegPhoneError",t("sRequired"));
+    else nativeFieldError("sRegPhone","sRegPhoneError","");
     var ws=$("sWebsite").value.trim();
     if(ws){
       if(!/^(https?:\/\/)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(ws)) fail("sWebsite","sWebsiteError",t("crmWebsiteErr"));
@@ -11624,7 +11761,14 @@ function opwRenderReview(){
   if(ws) s1+="<br>"+esc(ws);
   var mr=$("sMainRoutes").value.trim();
   if(mr) s1+="<br>"+esc(mr);
-  var svcs=[]; document.querySelectorAll('input[name="sService"]:checked').forEach(function(c){ svcs.push(crmSvcLabel(c.value)); });
+  var svcs=[];
+  if(opCompletionMode){
+    document.querySelectorAll('input[name="pcService"]:checked').forEach(function(c){ svcs.push(opSvcLabel(c.value)); });
+    var otherSvc=$("pcOtherSvc").value.trim();
+    if(otherSvc) svcs.push(otherSvc);
+  } else {
+    document.querySelectorAll('input[name="sService"]:checked').forEach(function(c){ svcs.push(crmSvcLabel(c.value)); });
+  }
   if(svcs.length) s1+="<br>"+esc(svcs.join(", "));
   html+=opwReviewSec(t("opwS1T"),1,s1);
   var coll=opCollCities.map(function(c){ return opCityLabel(c.code,c.city); });
@@ -11682,9 +11826,348 @@ function opInitWizard(){
   opwShowStep(1,false);
 }
 
+/* ---------- Minimal operator signup + profile completion (2026-12-19) ----------
+   Owner decision 2026-12-19 13:30 CET: signup is minimal (account + login
+   only) and the operational details are completed AFTER signup, inside the
+   account. The wizard below is now the profile-completion flow for
+   businesses (completion mode) and the unchanged signup flow for
+   travellers/senders.
+   Preview limits (honest): there is no Supabase Auth yet, so the password
+   collected at signup is NOT sent to Supabase and is not stored anywhere
+   (there is no password column; a plaintext password must never be saved
+   in operator_signups). The account is created in Phase 1 (Supabase Auth).
+   Anon is INSERT-only, so the profile fields cannot UPDATE the signup row:
+   the completed profile is saved to localStorage on this device (the
+   profile store) and the routes are saved as operator_schedules rows. */
+var OP_BIZTYPES=[["transport_company","opBtTransport"],["van_operator","opBtVan"],["freight_forwarder","opBtForward"],["independent_truck_driver","opBtTruck"],["courier_operator","opBtCourier"],["parcel_shop","opBtShop"],["removals_company","opBtRemovals"]];
+var OP_SERVICES=[["parcel_transport","opSvcParcel"],["pallet_freight","opSvcPallet"],["removals","opSvcRemovals"],["express_courier","opSvcExpress"],["scheduled_linehaul","opSvcLinehaul"],["other","opSvcOther"]];
+var OP_PROFILE_LS="atlastOpProfile.v1";
+var opCompletionMode=null;   /* {reference} while completing a profile, else null */
+var opMinSending=false;
+var opCompletionLogoName="";
+function opBizTypeLabel(v){ for(var i=0;i<OP_BIZTYPES.length;i++){ if(OP_BIZTYPES[i][0]===v) return t(OP_BIZTYPES[i][1]); } return v||t("opwNotSet"); }
+function opSvcLabel(v){ for(var i=0;i<OP_SERVICES.length;i++){ if(OP_SERVICES[i][0]===v) return t(OP_SERVICES[i][1]); } return v||t("opwNotSet"); }
+function opProfileStore(){ try{ var v=JSON.parse(localStorage.getItem(OP_PROFILE_LS)||"{}"); return (v&&typeof v==="object")?v:{}; }catch(e){ return {}; } }
+function opProfileSave(store){ try{ localStorage.setItem(OP_PROFILE_LS,JSON.stringify(store)); }catch(e){} }
+function opProfileGet(ref){ return opProfileStore()[ref]||null; }
+function opProfileIsComplete(p){
+  if(!p) return false;
+  if(!p.baseCountry) return false;
+  if(!p.services||!p.services.length) return false;
+  if(!p.collCities||!p.collCities.length) return false;
+  if(!p.destCities||!p.destCities.length) return false;
+  if(!p.routes||!p.routes.length) return false;
+  for(var i=0;i<p.routes.length;i++){ var r=p.routes[i]; if(!r.from||!r.to) return false; if(!(isFinite(parseFloat(r.rate))&&parseFloat(r.rate)>0)) return false; }
+  return true;
+}
+function opProfileProgress(p){
+  if(!p) return 0;
+  var done=0, total=4;
+  if(p.baseCountry) done++;
+  if(p.services&&p.services.length) done++;
+  if(p.collCities&&p.collCities.length&&p.destCities&&p.destCities.length) done++;
+  if(p.routes&&p.routes.length&&p.routes.every(function(r){ return r.from&&r.to&&isFinite(parseFloat(r.rate))&&parseFloat(r.rate)>0; })) done++;
+  return Math.round(done/total*100);
+}
+/* Visibility gate (owner rule): a profile is only shown to senders once
+   its required fields are filled. An incomplete profile is never shown.
+   In the preview, completeness is only knowable on the operator's own
+   device (the profile store); Supabase reads are anon INSERT-only, so a
+   schedule whose profile cannot be verified as complete is hidden. */
+function opScheduleVisible(s){
+  if(!s||!s.signup_reference) return false;
+  return opProfileIsComplete(opProfileGet(s.signup_reference));
+}
+function opFillMinBizType(){
+  var sel=$("mBizType"); if(!sel) return; var cur=sel.value; sel.innerHTML="";
+  var o0=document.createElement("option"); o0.value=""; o0.textContent="—"; sel.appendChild(o0);
+  OP_BIZTYPES.forEach(function(bt){ var o=document.createElement("option"); o.value=bt[0]; o.textContent=t(bt[1]); sel.appendChild(o); });
+  if(cur&&sel.querySelector('option[value="'+cur+'"]')) sel.value=cur;
+}
+function opShowMinimal(){
+  opExitCompletion();
+  var m=$("opMinimalForm"); if(m) m.hidden=false;
+  if(m) m.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function opShowWizard(role){
+  opExitCompletion();
+  $("opMinimalForm").hidden=true;
+  $("signupNativeForm").hidden=false;
+  $("opCompletionBanner").hidden=true;
+  if(role) nativeSetRadio("sType",role);
+  updateSignupRole();
+  opwShowStep(1,true);
+}
+function opStoredToRoute(sr){
+  var now=new Date();
+  var collect={}, deliver={};
+  (sr.collect||[]).forEach(function(d){ collect[d]=true; });
+  (sr.deliver||[]).forEach(function(d){ deliver[d]=true; });
+  return {from:sr.from||"",to:sr.to||"",rate:(sr.rate===null||sr.rate===undefined)?"":String(sr.rate),cap:(sr.cap===null||sr.cap===undefined)?"":String(sr.cap),collect:collect,deliver:deliver,collectYM:{y:now.getFullYear(),m:now.getMonth()},deliverYM:{y:now.getFullYear(),m:now.getMonth()}};
+}
+function opEnterCompletion(ref){
+  var p=opProfileGet(ref);
+  opCompletionMode={reference:ref};
+  opCompletionLogoName=(p&&p.logoName)||"";
+  $("opMinimalForm").hidden=true;
+  $("signupNativeForm").hidden=false;
+  $("opCompletionBanner").hidden=false;
+  $("opBackToBizRow").hidden=true;
+  nativeSetRadio("sType","business");
+  $("sTypeFieldset").hidden=true;
+  $("sServicesFieldset").hidden=true;
+  $("pcServicesFieldset").hidden=false;
+  $("pcLogoField").hidden=false;
+  if(p){
+    $("sBusinessName").value=p.businessName||"";
+    $("sContactName").value=p.contactName||"";
+    $("sContact").value=p.email||"";
+    $("sRegPhone").value=p.phone||"";
+    if(p.businessType) $("sBizType").value=p.businessType;
+    if(p.baseCountry) $("sCountry").value=p.baseCountry;
+    if(p.website) $("sWebsite").value=p.website;
+    document.querySelectorAll('input[name="pcService"]').forEach(function(c){ c.checked=(p.services||[]).indexOf(c.value)>=0; });
+    var otherOn=(p.services||[]).indexOf("other")>=0;
+    $("pcOtherSvcField").hidden=!otherOn;
+    if(p.otherServices) $("pcOtherSvc").value=p.otherServices;
+    opCollCities=(p.collCities||[]).map(function(c){ return {code:c.code,city:c.city}; });
+    opDestCities=(p.destCities||[]).map(function(c){ return {code:c.code,city:c.city}; });
+    opRoutes=(p.routes&&p.routes.length)?p.routes.map(opStoredToRoute):[opNewRoute()];
+    renderOpCityChips("coll"); renderOpCityChips("dest"); renderOpRoutes(); refreshRouteSelects();
+    var prev=$("pcLogoPreview");
+    if(prev) prev.innerHTML=p.logoName?("<p>"+esc(p.logoName)+"</p>"):"";
+  } else {
+    resetOpBuilder();
+  }
+  updateSignupRole();
+  opwShowStep(1,true);
+  opUpdatePcBanner();
+  renderOpMyProfile();
+}
+function opExitCompletion(keepMinimalHidden){
+  opCompletionMode=null;
+  opCompletionLogoName="";
+  if($("sTypeFieldset")) $("sTypeFieldset").hidden=false;
+  if($("sServicesFieldset")) $("sServicesFieldset").hidden=false;
+  if($("pcServicesFieldset")) $("pcServicesFieldset").hidden=true;
+  if($("pcOtherSvcField")) $("pcOtherSvcField").hidden=true;
+  if($("pcLogoField")) $("pcLogoField").hidden=true;
+  if($("opCompletionBanner")) $("opCompletionBanner").hidden=true;
+  if($("opBackToBizRow")) $("opBackToBizRow").hidden=false;
+  var f=$("signupNativeForm"); if(f) f.hidden=true;
+  /* After a successful completion the operator is signed up, so the
+     minimal signup form stays hidden (keepMinimalHidden=true) — the
+     confirmation and the My profile panel are the end state. */
+  var m=$("opMinimalForm"); if(m&&!keepMinimalHidden) m.hidden=false;
+  updateSignupSubmit();
+  renderOpMyProfile();
+}
+function opCurrentCompletionProfile(){
+  var services=[]; document.querySelectorAll('input[name="pcService"]:checked').forEach(function(c){ services.push(c.value); });
+  return {
+    baseCountry:$("sCountry")?$("sCountry").value:"",
+    services:services,
+    collCities:opCollCities,
+    destCities:opDestCities,
+    routes:opRoutes.map(function(r){ return {from:r.from,to:r.to,rate:r.rate}; })
+  };
+}
+function opUpdatePcBanner(){
+  var line=$("opPcProgressLine"); if(!line) return;
+  var p=opCurrentCompletionProfile();
+  var pct=opProfileProgress(p);
+  line.textContent=tpl(t("opPcProgress"),{pct:pct});
+  var vis=$("opPcVisibleLine");
+  if(vis) vis.textContent=opProfileIsComplete(p)?t("opPcVisible"):t("opPcHidden");
+}
+function renderOpMyProfile(){
+  var body=$("opMyProfileBody"); if(!body) return;
+  var store=opProfileStore();
+  var refs=Object.keys(store);
+  if(!refs.length){ body.innerHTML="<p>"+esc(t("opMyProfileEmpty"))+"</p>"; return; }
+  var p=null;
+  refs.forEach(function(ref){ var q=store[ref]; if(!p||(q.updatedAt||"")>(p.updatedAt||"")) p=q; });
+  var pct=opProfileProgress(p);
+  var complete=opProfileIsComplete(p);
+  function check(label,done){ return "<li>"+(done?"✓ ":"— ")+esc(label)+"</li>"; }
+  var routesOk=!!(p.routes&&p.routes.length&&p.routes.every(function(r){ return r.from&&r.to&&isFinite(parseFloat(r.rate))&&parseFloat(r.rate)>0; }));
+  var datesOk=!!(p.routes&&p.routes.some(function(r){ return (r.collect&&r.collect.length)||(r.deliver&&r.deliver.length); }));
+  var logoHtml="";
+  if(p.logoName) logoHtml="<p>"+esc(p.logoName)+"</p>";
+  else logoHtml='<p><span class="bb-wordmark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8z" fill="#ea580c"/><path d="M3.3 7 12 12l8.7-5M12 22V12" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>At Last Passage</span></p>';
+  body.innerHTML="<p><strong>"+esc(p.businessName||"")+"</strong>"+(p.businessType?" · "+esc(opBizTypeLabel(p.businessType)):"")+"</p>"
+    +logoHtml
+    +'<div class="opw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div class="opw-bar-fill" style="width:'+pct+'%"></div></div>'
+    +"<p>"+esc(tpl(t("opPcProgress"),{pct:pct}))+"</p>"
+    +"<p><strong>"+esc(complete?t("opPcVisible"):t("opPcHidden"))+"</strong></p>"
+    +"<ul>"
+    +check(t("opPcCheckCountry"),!!p.baseCountry)
+    +check(t("opPcCheckServices"),!!(p.services&&p.services.length))
+    +check(t("opPcCheckCities"),!!(p.collCities&&p.collCities.length&&p.destCities&&p.destCities.length))
+    +check(t("opPcCheckRoutes"),routesOk)
+    +check(t("opPcCheckDates"),datesOk)
+    +"</ul>"
+    +'<button type="button" class="btn" id="opMyProfileCompleteBtn">'+esc(t("opCompleteNow"))+"</button>";
+  $("opMyProfileCompleteBtn").addEventListener("click",function(){ opEnterCompletion(p.reference); });
+}
+function submitOpMinimalSignup(e){
+  e.preventDefault();
+  if(opMinSending) return;
+  var biz=$("mBizName").value.trim();
+  var bizType=$("mBizType").value;
+  var contactName=$("mContactName").value.trim();
+  var email=$("mEmail").value.trim();
+  var phone=$("mPhone").value.trim();
+  var password=$("mPassword").value;
+  var ok=true, firstBad=null;
+  function fail(inputId,errorId,message){ nativeFieldError(inputId,errorId,message); ok=false; if(!firstBad) firstBad=$(inputId); }
+  if(!biz) fail("mBizName","mBizNameError",t("sBusinessRequired"));
+  else nativeFieldError("mBizName","mBizNameError","");
+  if(!bizType) fail("mBizType","mBizTypeError",t("opMinBizTypeErr"));
+  else nativeFieldError("mBizType","mBizTypeError","");
+  if(!contactName) fail("mContactName","mContactNameError",t("sRequired"));
+  else nativeFieldError("mContactName","mContactNameError","");
+  if(!email) fail("mEmail","mEmailError",t("sRequired"));
+  else if(!validEmailAddress(email)) fail("mEmail","mEmailError",t("opMinEmailErr"));
+  else nativeFieldError("mEmail","mEmailError","");
+  if(!phone) fail("mPhone","mPhoneError",t("sRequired"));
+  else { var d=phone.replace(/\D/g,""); if(!/^[+()\-.\s\d]+$/.test(phone)||d.length<7||d.length>15) fail("mPhone","mPhoneError",t("opMinPhoneErr")); else nativeFieldError("mPhone","mPhoneError",""); }
+  if(!password||password.length<8) fail("mPassword","mPasswordError",t("opMinPasswordErr"));
+  else nativeFieldError("mPassword","mPasswordError","");
+  if(!ok){ if(firstBad) firstBad.focus(); return; }
+  /* The password is NOT sent to Supabase and is not stored anywhere:
+     there is no auth yet (Phase 1 creates the account with Supabase
+     Auth). A plaintext password must never be saved in operator_signups. */
+  var payload={
+    reference:makeReference("AP-OP"),
+    signup_type:"business",
+    business_name:biz,
+    contact_name:contactName,
+    email_or_whatsapp:email,
+    phone:phone,
+    business_type:bizType,
+    base_country:null,
+    website:null,
+    services_offered:null,
+    assisted_by_admin:false,
+    cities_na:null,
+    cities_eu:null,
+    rate_per_kg:null,
+    departure_days:null,
+    route_from:null,
+    route_to:null,
+    weight_kg:null
+  };
+  opMinSending=true; var btn=$("mSubmit"); btn.disabled=true; btn.textContent=t("opMinSending");
+  supabaseInsert("/rest/v1/operator_signups",payload).then(function(){
+    return fetch(SUPABASE_URL+"/functions/v1/send-signup-email",{
+      method:"POST",
+      headers:{"apikey":SUPABASE_ANON_KEY,"Authorization":"Bearer "+SUPABASE_ANON_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({record:payload})
+    }).then(function(res){
+      return res.text().then(function(text){
+        var data=null; try{ data=text?JSON.parse(text):null; }catch(err){}
+        var emailSent=false, emailSkipped=false;
+        if(data&&Array.isArray(data.results)){
+          data.results.forEach(function(r){ if(r&&r.kind==="sender_confirmation"&&r.ok) emailSent=true; });
+          if(data.sender_skipped_reason) emailSkipped=true;
+        }
+        return {emailSent:emailSent,emailSkipped:emailSkipped};
+      });
+    }).catch(function(){ return {emailSent:false,emailSkipped:false}; });
+  }).then(function(outcome){
+    opMinSending=false; btn.disabled=false; btn.textContent=t("opMinSubmit");
+    var store=opProfileStore();
+    store[payload.reference]={reference:payload.reference,businessName:biz,businessType:bizType,contactName:contactName,email:email,phone:phone,baseCountry:"",services:[],otherServices:"",website:"",logoName:"",collCities:[],destCities:[],routes:[],complete:false,updatedAt:new Date().toISOString()};
+    opProfileSave(store);
+    nativeSignupResult={kind:"success",data:{reference:payload.reference,contact:email,routes:[],minimal:true,emailSent:outcome.emailSent,emailSkipped:outcome.emailSkipped}};
+    $("opMinimalForm").hidden=true;
+    renderSignupResult(true);
+    renderOpMyProfile();
+  }).catch(function(){
+    opMinSending=false; btn.disabled=false; btn.textContent=t("opMinSubmit");
+    nativeSignupResult={kind:"error",data:{}};
+    renderSignupResult(true);
+  });
+}
+function submitOpCompletion(){
+  var badStep=0;
+  for(var n=1;n<=5;n++){ if(!opwValidateStep(n)){ badStep=n; break; } }
+  if(badStep){ opwShowStep(badStep,true); return; }
+  var ref=opCompletionMode.reference;
+  var services=[]; document.querySelectorAll('input[name="pcService"]:checked').forEach(function(c){ services.push(c.value); });
+  var schedRoutes=[];
+  for(var ri=0;ri<opRoutes.length;ri++){
+    var r=opRoutes[ri];
+    var fp=opSplitKey(r.from), tp=opSplitKey(r.to);
+    schedRoutes.push({from_code:fp.code,from_city:fp.city,to_code:tp.code,to_city:tp.city,
+      collect:opSortedDates(r.collect),deliver:opSortedDates(r.deliver),
+      rate:r.rate===""?null:parseFloat(r.rate),cap:r.cap===""?null:parseFloat(r.cap)});
+  }
+  var profile={
+    reference:ref,
+    businessName:$("sBusinessName").value.trim(),
+    businessType:$("sBizType").value,
+    contactName:$("sContactName").value.trim(),
+    email:$("sContact").value.trim(),
+    phone:$("sRegPhone").value.trim(),
+    baseCountry:$("sCountry").value,
+    services:services,
+    otherServices:$("pcOtherSvc").value.trim(),
+    website:$("sWebsite").value.trim(),
+    logoName:opCompletionLogoName||"",
+    collCities:opCollCities.map(function(c){ return {code:c.code,city:c.city}; }),
+    destCities:opDestCities.map(function(c){ return {code:c.code,city:c.city}; }),
+    routes:opRoutes.map(function(r){ return {from:r.from,to:r.to,rate:r.rate,cap:r.cap,collect:opSortedDates(r.collect),deliver:opSortedDates(r.deliver)}; }),
+    complete:false,
+    updatedAt:new Date().toISOString()
+  };
+  profile.complete=opProfileIsComplete(profile);
+  nativeSignupSending=true; updateSignupSubmit();
+  var schedOk=true;
+  var schedPromises=schedRoutes.map(function(sr){
+    /* Routes are saved as operator_schedules rows. A route without dates
+       gets a row with empty date arrays (collect_dates/deliver_dates are
+       NOT NULL arrays, so {} is valid) — that is how a dateless route
+       persists in Supabase, and it renders as "dates on request". */
+    return supabaseInsert("/rest/v1/operator_schedules",{
+      signup_reference:ref,
+      from_country:countryNameEn(sr.from_code),
+      from_city:sr.from_city,
+      to_country:countryNameEn(sr.to_code),
+      to_city:sr.to_city,
+      collect_dates:sr.collect,
+      deliver_dates:sr.deliver,
+      rate_per_kg:sr.rate,
+      capacity_kg:sr.cap
+    }).catch(function(){ schedOk=false; });
+  });
+  Promise.all(schedPromises).then(function(){
+    nativeSignupSending=false; updateSignupSubmit();
+    var store=opProfileStore();
+    var prev=store[ref]||{};
+    store[ref]=Object.assign({},prev,profile);
+    opProfileSave(store);
+    nativeSignupResult={kind:"success",data:{reference:ref,contact:profile.email,routes:schedRoutes,completion:true,schedWarn:!schedOk,profileComplete:profile.complete,emailSent:false,emailSkipped:false}};
+    $("signupNativeForm").hidden=true;
+    renderSignupResult(true);
+    /* The completion flow is done: hide the progress banner and leave
+       completion mode, so it can never go stale (it reads the live form
+       state, which a later language change or re-render would reset to
+       0% even though the stored profile is complete). The confirmation
+       and the My profile panel are the end state; the minimal form stays
+       hidden because this operator is already signed up. */
+    opExitCompletion(true);
+    renderOpMyProfile();
+  });
+}
+
 function submitSignupNative(e){
   e.preventDefault();
   if(nativeSignupSending) return;
+  /* Profile completion (business) saves through submitOpCompletion, not
+     as a new signup. */
+  if(opCompletionMode){ submitOpCompletion(); return; }
   var type=signupType();
   var businessName=$("sBusinessName").value.trim();
   var contactName=$("sContactName").value.trim();
@@ -11768,6 +12251,12 @@ function submitSignupNative(e){
     business_name:(type==="business"&&businessName)?businessName:null,
     contact_name:contactName,
     email_or_whatsapp:contact,
+    phone:($("sRegPhone").value||"").trim()||null,
+    business_type:(type==="business"&&$("sBizType").value)?$("sBizType").value:null,
+    base_country:(type==="business"&&$("sCountry").value)?$("sCountry").value:null,
+    website:($("sWebsite").value||"").trim()||null,
+    services_offered:(function(){ var sv=[]; document.querySelectorAll('input[name="sService"]:checked').forEach(function(c){ sv.push(c.value); }); return sv.length?sv.join(", "):null; })(),
+    assisted_by_admin:false,
     cities_na:citiesNa,
     cities_eu:citiesEu,
     rate_per_kg:(firstRoute&&firstRoute.rate!==null)?String(firstRoute.rate):null,
@@ -11858,6 +12347,39 @@ function initNativeForms(){
   $("quoteNativeForm").dataset.nativeReady="1";
   $("quoteNativeForm").addEventListener("submit",submitQuoteNative);
   $("signupNativeForm").addEventListener("submit",submitSignupNative);
+  if($("opMinimalForm")) $("opMinimalForm").addEventListener("submit",submitOpMinimalSignup);
+  if($("mTravLink")) $("mTravLink").addEventListener("click",function(){ opShowWizard("traveller"); });
+  if($("mSendLink")) $("mSendLink").addEventListener("click",function(){ opShowWizard("sender"); });
+  if($("opBackToBizBtn")) $("opBackToBizBtn").addEventListener("click",function(){ opShowMinimal(); });
+  /* Completion-mode "other services" field + logo preview. */
+  document.querySelectorAll('input[name="pcService"]').forEach(function(el){
+    if(!el.dataset.pcBound){ el.dataset.pcBound="1"; el.addEventListener("change",function(){
+      var other=document.querySelector('input[name="pcService"][value="other"]');
+      $("pcOtherSvcField").hidden=!(other&&other.checked);
+      nativeFieldError(null,"pcServicesError","");
+    }); }
+  });
+  var logoEl=$("pcLogo");
+  if(logoEl&&!logoEl.dataset.pcBound){
+    logoEl.dataset.pcBound="1";
+    logoEl.addEventListener("change",function(){
+      var prev=$("pcLogoPreview"); if(!prev) return;
+      var f=logoEl.files&&logoEl.files[0];
+      if(!f){ prev.innerHTML=""; opCompletionLogoName=""; return; }
+      opCompletionLogoName=f.name;
+      try{
+        var url=URL.createObjectURL(f);
+        prev.innerHTML='<img src="'+esc(url)+'" alt="" style="max-width:120px;max-height:120px;border-radius:8px"><p>'+esc(f.name)+"</p>";
+      }catch(e){ prev.innerHTML="<p>"+esc(f.name)+"</p>"; }
+    });
+  }
+  /* Clear minimal-form errors as the operator types. */
+  ["mBizName","mContactName","mEmail","mPhone","mPassword"].forEach(function(id){
+    var el=$(id); if(el) el.addEventListener("input",function(){ nativeFieldError(id,id+"Error",""); });
+  });
+  var mbt=$("mBizType"); if(mbt) mbt.addEventListener("change",function(){ nativeFieldError("mBizType","mBizTypeError",""); });
+  opFillMinBizType();
+  renderOpMyProfile();
   initOpBuilder();
   if(typeof opInitWizard==="function") opInitWizard();
   document.querySelectorAll('input[name="sType"]').forEach(function(el){
@@ -11930,7 +12452,7 @@ function crmSave(key,val){ try{ localStorage.setItem(key,JSON.stringify(val)); }
 function crmUid(){ return "crm-"+Date.now().toString(36)+"-"+Math.floor(Math.random()*1296).toString(36); }
 function crmToday(){ var d=new Date(); function p(n){ return (n<10?"0":"")+n; } return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate()); }
 function crmStageLabel(s){ return t(CRM_STAGE_KEYS[s]||"crmStageProspect"); }
-function crmBizTypeLabel(v){ for(var i=0;i<CRM_BIZTYPES.length;i++){ if(CRM_BIZTYPES[i][0]===v) return t(CRM_BIZTYPES[i][1]); } return v||t("opwNotSet"); }
+function crmBizTypeLabel(v){ for(var i=0;i<CRM_BIZTYPES.length;i++){ if(CRM_BIZTYPES[i][0]===v) return t(CRM_BIZTYPES[i][1]); } for(var j=0;j<OP_BIZTYPES.length;j++){ if(OP_BIZTYPES[j][0]===v) return t(OP_BIZTYPES[j][1]); } return v||t("opwNotSet"); }
 function crmSvcLabel(v){ return t(CRM_SVC_KEYS[v]||"crmSvcTruck"); }
 function crmCountryLabel(code){ if(!code) return t("opwNotSet"); try{ return (COUNTRIES[state.lang]&&COUNTRIES[state.lang][code])||countryNameEn(code)||code; }catch(e){ return code; } }
 function crmProspects(){ var l=crmLoad(CRM_LS_PROSPECTS,[]); return Array.isArray(l)?l:[]; }
@@ -11943,7 +12465,10 @@ function crmRegExtras(){ return crmLoad(CRM_LS_EXTRAS,{}); }
 function crmFillBizTypeSelect(sel){
   if(!sel) return; var cur=sel.value; sel.innerHTML="";
   var o0=document.createElement("option"); o0.value=""; o0.textContent="—"; sel.appendChild(o0);
-  CRM_BIZTYPES.forEach(function(bt){ var o=document.createElement("option"); o.value=bt[0]; o.textContent=t(bt[1]); sel.appendChild(o); });
+  /* The signup form uses the 7 canonical business types (brief §2.2);
+     the CRM prospect forms keep their own list. */
+  var list=(sel.id==="sBizType")?OP_BIZTYPES:CRM_BIZTYPES;
+  list.forEach(function(bt){ var o=document.createElement("option"); o.value=bt[0]; o.textContent=t(bt[1]); sel.appendChild(o); });
   if(cur&&sel.querySelector('option[value="'+cur+'"]')) sel.value=cur;
 }
 function crmFillRegCountry(){
@@ -12385,7 +12910,7 @@ function crmInit(){
     new MutationObserver(function(muts){
       var langChanged=muts.some(function(m){ return m.attributeName==="lang"; });
       if(!langChanged) return;
-      crmFillRegCountry(); crmFillBizTypeSelect($("sBizType"));
+      crmFillRegCountry(); crmFillBizTypeSelect($("sBizType")); opFillMinBizType(); opUpdatePcBanner();
       if($("view-crm")&&$("view-crm").classList.contains("active")) crmRenderAll();
     }).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
   }
@@ -12404,10 +12929,12 @@ function crmMaybeInit(){
 }
 window.addEventListener("load",function(){
   crmFillRegCountry(); crmFillBizTypeSelect($("sBizType")); crmBindRegExtras();
+  opFillMinBizType(); renderOpMyProfile();
   if((location.hash||"").replace(/^#\/?/,"")==="crm") crmMaybeInit();
 });
 window.addEventListener("hashchange",function(){
   if((location.hash||"").replace(/^#\/?/,"")==="crm") crmMaybeInit();
+  renderOpMyProfile();
 });
 
 /* ---------- Init ---------- */
@@ -13209,7 +13736,10 @@ function m5FindCountry(city){
 function m5LoadSchedules(){
   return m5get("operator_schedules", "?select=from_city,to_city,collect_dates,deliver_dates,signup_reference&limit=100")
     .then(function(rows){
-      M5.schedules = Array.isArray(rows) ? rows : [];
+      /* Visibility gate (owner rule, 2026-12-19): only schedules whose
+         operator profile is complete are shown to senders. An incomplete
+         profile never appears in search or listings. */
+      M5.schedules = (Array.isArray(rows) ? rows : []).filter(opScheduleVisible);
       var list = m5el("capSchedList"), empty = m5el("capSchedEmpty");
       if(list){
         list.innerHTML = "";
@@ -13217,7 +13747,7 @@ function m5LoadSchedules(){
           var li = document.createElement("li");
           li.innerHTML = "<strong>" + m5esc(s.from_city) + " &rarr; " + m5esc(s.to_city) + "</strong>" +
             "<span class=\"m5-tag real\">" + m5esc(t("capRealTag")) + "</span><br>" +
-            m5esc((s.collect_dates || []).join(", ") || "");
+            m5esc((s.collect_dates || []).join(", ") || t("opPcDatesOnRequest"));
           list.appendChild(li);
         });
         if(empty) empty.hidden = M5.schedules.length > 0;
@@ -13309,13 +13839,14 @@ function m5RunSearch(){
       m5esc(a.capacity) + " kg &middot; " + m5esc(a.depDays || a.freq || "");
     res.appendChild(li);
   });
-  (M5.schedules || []).forEach(function(s){
+  (M5.schedules || []).filter(opScheduleVisible).forEach(function(s){
     if(from.city && s.from_city !== from.city) return;
     if(to.city && s.to_city !== to.city) return;
     found++;
     var li2 = document.createElement("li");
     li2.innerHTML = "<strong>" + m5esc(s.from_city) + " &rarr; " + m5esc(s.to_city) + "</strong>" +
-      "<span class=\"m5-tag real\">" + m5esc(t("capRealTag")) + "</span>";
+      "<span class=\"m5-tag real\">" + m5esc(t("capRealTag")) + "</span><br>" +
+      m5esc((s.collect_dates || []).join(", ") || t("opPcDatesOnRequest"));
     res.appendChild(li2);
   });
   if(noMatch) noMatch.hidden = found > 0;
@@ -13360,7 +13891,7 @@ function m5FindSignup(){
         cap.innerHTML = "";
         sched.forEach(function(s){
           var li2 = document.createElement("li");
-          li2.textContent = s.from_city + " → " + s.to_city + " — " + (s.collect_dates || []).join(", ");
+          li2.textContent = s.from_city + " → " + s.to_city + " — " + ((s.collect_dates || []).join(", ") || t("opPcDatesOnRequest"));
           cap.appendChild(li2);
         });
         var e2 = m5el("dbRCapEmpty"); if(e2) e2.hidden = sched.length > 0;
