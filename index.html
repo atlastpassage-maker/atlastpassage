@@ -3038,6 +3038,7 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
             <button type="submit" class="btn native-submit" id="qSubmit" data-i18n="qSend">Send request</button>
           </form>
           <div class="native-result" id="quoteNativeResult" hidden tabindex="-1"></div>
+          <p class="note" style="margin-top:14px"><span data-i18n="swTeaser">Not sending a parcel yet? Leave your name and email and we'll email you once we're operational.</span> <a href="#/waitlist" data-goto="waitlist" data-i18n="swTeaserLink">Join the sender waiting list</a></p>
         </div>
       </div>
     </div>
@@ -3184,6 +3185,22 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
         <h3 style="font-size:1.3rem;margin-bottom:8px"><span data-i18n="joinRouteWait">Join a route waiting list</span></h3>
         <p style="color:var(--grey)" id="info-routeWaitNote" data-i18n="routeWaitNote">Join the waiting list for your route on the signup form on this page. In the form, choose “Sender” and add your collection and destination cities.</p>
         <button type="button" class="btn block btn-desc" data-signup-goto><span class="btn-title" data-i18n="joinRouteWait">Join a route waiting list</span></button>
+      </div>
+      <div class="card route-wait-form" style="margin-top:16px">
+        <h3 style="font-size:1.3rem;margin-bottom:8px"><span data-i18n="swTitle">Join the sender waiting list</span></h3>
+        <p style="color:var(--grey)" data-i18n="swLede">Leave your name and email — we'll email you once we're operational.</p>
+        <form class="native-form" id="senderWaitForm" novalidate style="margin-top:12px">
+          <div class="grid2">
+            <div class="field"><label for="swName" data-i18n="qName">Your name</label>
+              <input type="text" id="swName" name="name" autocomplete="name" required aria-describedby="swNameError">
+              <p class="field-error" id="swNameError" hidden></p></div>
+            <div class="field"><label for="swEmail" data-i18n="qEmail">Your email</label>
+              <input type="email" id="swEmail" name="email" autocomplete="email" inputmode="email" dir="ltr" required aria-describedby="swEmailError">
+              <p class="field-error" id="swEmailError" hidden></p></div>
+          </div>
+          <button type="submit" class="btn terra block" id="swSubmit" data-i18n="swSubmit">Join the waiting list</button>
+        </form>
+        <div class="native-result" id="senderWaitResult" hidden tabindex="-1"></div>
       </div>
     </div>
   </section>
@@ -6072,7 +6089,7 @@ Object.keys(PLAIN_I18N).forEach(function(lang){ Object.assign(I18N[lang], PLAIN_
 
 /* Waiting list copy (plain, short) */
 var WAIT_I18N = {
-en:{navWaitlist:"Waiting list",mWaitlist:"Wait list",joinWaitTitle:"Join the waiting list",
+en:{navWaitlist:"Waiting list",mWaitlist:"Wait list",joinWaitTitle:"Join the waiting list",swTitle:"Join the sender waiting list",swLede:"Leave your name and email — we'll email you once we're operational.",swSubmit:"Join the waiting list",swConfirmTitle:"You're on the list",swConfirmBody:"We'll email you once we're operational.",swRefLabel:"Your reference: {reference}",swTeaser:"Not sending a parcel yet? Leave your name and email and we'll email you once we're operational.",swTeaserLink:"Join the sender waiting list",
 joinWaitBig:"Join the waiting list — get your agency listed",
 subWaitlist:"Agencies: sign up. No ID upload yet",
 subWaitJump:"Goes to the short form on this page",
@@ -6103,7 +6120,7 @@ waitNote:"This only prepares a waiting-list summary you can copy or download —
 
 
 asstA_business:"You set your own price per kilo on any route. Agencies join the waiting list and sign up first — no ID upload yet; licence/CMR verification comes later by secure link. Here, the form only makes a summary."},
-fr:{navWaitlist:"Liste d’attente",mWaitlist:"Attente",joinWaitTitle:"Rejoindre la liste d’attente",
+fr:{navWaitlist:"Liste d’attente",mWaitlist:"Attente",joinWaitTitle:"Rejoindre la liste d’attente",swTitle:"Rejoindre la liste d’attente des expéditeurs",swLede:"Laissez votre nom et votre e-mail — nous vous écrirons dès que nous serons opérationnels.",swSubmit:"Rejoindre la liste d’attente",swConfirmTitle:"Vous êtes sur la liste",swConfirmBody:"Nous vous écrirons dès que nous serons opérationnels.",swRefLabel:"Votre référence : {reference}",swTeaser:"Pas encore de colis à envoyer ? Laissez votre nom et votre e-mail et nous vous écrirons dès que nous serons opérationnels.",swTeaserLink:"Rejoindre la liste d’attente des expéditeurs",
 joinWaitBig:"Rejoindre la liste d’attente — faites référencer votre agence",
 subWaitlist:"Agences : inscrivez-vous. Aucun envoi d’identité pour l’instant",
 subWaitJump:"Va au formulaire court sur cette page",
@@ -6134,7 +6151,7 @@ waitNote:"Ceci prépare seulement un récapitulatif à copier ou télécharger �
 
 
 asstA_business:"Vous fixez votre prix au kilo sur tout trajet. Les agences rejoignent la liste d’attente et s’inscrivent d’abord — aucun envoi d’identité pour l’instant ; licence/CMR plus tard par lien sécurisé. Ici, le formulaire crée seulement un récapitulatif."},
-ar:{navWaitlist:"قائمة الانتظار",mWaitlist:"الانتظار",joinWaitTitle:"انضم إلى قائمة الانتظار",
+ar:{navWaitlist:"قائمة الانتظار",mWaitlist:"الانتظار",joinWaitTitle:"انضم إلى قائمة الانتظار",swTitle:"انضم إلى قائمة انتظار المُرسلين",swLede:"اترك اسمك وبريدك الإلكتروني — سنراسلك بالبريد الإلكتروني بمجرد أن نبدأ العمل.",swSubmit:"انضم إلى قائمة الانتظار",swConfirmTitle:"أنت على القائمة",swConfirmBody:"سنراسلك بالبريد الإلكتروني بمجرد أن نبدأ العمل.",swRefLabel:"مرجعك: {reference}",swTeaser:"ليس لديك طرد لإرساله بعد؟ اترك اسمك وبريدك الإلكتروني وسنراسلك بمجرد أن نبدأ العمل.",swTeaserLink:"انضم إلى قائمة انتظار المُرسلين",
 joinWaitBig:"انضم إلى قائمة الانتظار — أدرج وكالتك",
 subWaitlist:"للوكالات: سجّلوا. لا رفع هوية بعد",
 subWaitJump:"يذهب إلى النموذج القصير في هذه الصفحة",
@@ -12417,11 +12434,53 @@ function renderNativeForms(){
   renderSignupResult(false);
   if(typeof opwRenderCurrent==="function") opwRenderCurrent();
 }
+/* ---------- Sender waiting list (simple name + email) ----------
+   Senders who are not sending a parcel yet leave just a name and email.
+   Saves as a sender signup in public.operator_signups (same table as the
+   full signup form, signup_type "sender"). No email is sent for this
+   form — the confirmation only promises an email once operational. */
+var senderWaitSending=false;
+function updateSenderWaitSubmit(){
+  var btn=$("swSubmit"); if(!btn) return;
+  btn.disabled=senderWaitSending; btn.classList.toggle("ux-busy", !!senderWaitSending);
+  btn.textContent=senderWaitSending?t("qSending"):t("swSubmit");
+}
+function submitSenderWait(e){
+  e.preventDefault();
+  if(senderWaitSending) return;
+  var name=$("swName").value.trim(), email=$("swEmail").value.trim();
+  var ok=true, firstBad=null;
+  if(!name){ nativeFieldError("swName","swNameError",t("qRequired")); ok=false; firstBad=$("swName"); }
+  else nativeFieldError("swName","swNameError","");
+  if(!email){ nativeFieldError("swEmail","swEmailError",t("qRequired")); ok=false; if(!firstBad) firstBad=$("swEmail"); }
+  else if(!validEmailAddress(email)){ nativeFieldError("swEmail","swEmailError",t("qInvalidEmail")); ok=false; if(!firstBad) firstBad=$("swEmail"); }
+  else nativeFieldError("swEmail","swEmailError","");
+  if(!ok){ if(firstBad) firstBad.focus(); return; }
+  senderWaitSending=true; updateSenderWaitSubmit();
+  var ref=makeReference("AP-OP");
+  var payload={reference:ref, signup_type:"sender", contact_name:name, email_or_whatsapp:email};
+  supabaseInsert("/rest/v1/operator_signups",payload).then(function(){
+    senderWaitSending=false; updateSenderWaitSubmit();
+    $("senderWaitForm").hidden=true;
+    var box=$("senderWaitResult"); box.hidden=false; box.className="native-result success"; box.setAttribute("role","status"); box.setAttribute("tabindex","-1");
+    box.innerHTML="<h3>"+esc(t("swConfirmTitle"))+"</h3><p>"+esc(t("swConfirmBody"))+"</p><p><strong>"+esc(tpl(t("swRefLabel"),{reference:ref}))+"</strong></p>";
+    box.focus();
+  }).catch(function(){
+    senderWaitSending=false; updateSenderWaitSubmit();
+    var box=$("senderWaitResult"); box.hidden=false; box.className="native-result failure"; box.setAttribute("role","alert");
+    box.innerHTML="<h3>"+esc(t("qErrorTitle"))+"</h3><p>"+esc(t("qErrorBody"))+"</p>"
+      +'<button type="button" class="btn" id="swRetryBtn">'+esc(t("qErrorRetry"))+"</button>";
+    $("swRetryBtn").addEventListener("click",function(){
+      box.hidden=true; box.innerHTML=""; $("senderWaitForm").hidden=false; $("swName").focus();
+    });
+  });
+}
 function initNativeForms(){
   if(!$("quoteNativeForm") || $("quoteNativeForm").dataset.nativeReady) return;
   $("quoteNativeForm").dataset.nativeReady="1";
   $("quoteNativeForm").addEventListener("submit",submitQuoteNative);
   $("signupNativeForm").addEventListener("submit",submitSignupNative);
+  if($("senderWaitForm")) $("senderWaitForm").addEventListener("submit",submitSenderWait);
   if($("opMinimalForm")) $("opMinimalForm").addEventListener("submit",submitOpMinimalSignup);
   if($("mTravLink")) $("mTravLink").addEventListener("click",function(){ opShowWizard("traveller"); });
   if($("mSendLink")) $("mSendLink").addEventListener("click",function(){ opShowWizard("sender"); });
