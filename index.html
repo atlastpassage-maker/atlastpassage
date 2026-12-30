@@ -361,6 +361,8 @@ footer{background:var(--band);margin-top:12px;padding:24px 0 54px;color:var(--gr
 .close-btn{border:0;background:var(--chip);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:1.05rem;flex:none}
 .sheet .disclaimer{text-align:start}
 .summary-box{background:var(--band);border-radius:16px;padding:16px 18px;white-space:pre-wrap;font-size:.92rem;margin:16px 0}
+.promo-code{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;font-size:1.3rem;letter-spacing:.14em;color:var(--navy);background:var(--terra-soft);border:1.5px dashed var(--terra);border-radius:12px;padding:10px 16px}
+.promo-code-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}
 .btn-row{display:flex;gap:10px;flex-wrap:wrap}
 .toast{z-index:80;position:fixed;inset-inline:0;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   display:flex;justify-content:center;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 16px}
@@ -3039,6 +3041,7 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
           </form>
           <div class="native-result" id="quoteNativeResult" hidden tabindex="-1"></div>
           <p class="note" style="margin-top:14px"><span data-i18n="swTeaser">Not sending a parcel yet? Leave your name and email and we'll email you once we're operational.</span> <a href="#/waitlist" data-goto="waitlist" data-i18n="swTeaserLink">Join the sender waiting list</a></p>
+          <p class="note" style="margin-top:8px"><span data-i18n="swPromoNote">Join the waiting list and save this code: PASSAGE10 — 10% off your parcel once we're operational.</span></p>
         </div>
       </div>
     </div>
@@ -3201,6 +3204,11 @@ dialog::backdrop { background: rgba(11, 30, 48, .55); }
           <button type="submit" class="btn terra block" id="swSubmit" data-i18n="swSubmit">Join the waiting list</button>
         </form>
         <div class="native-result" id="senderWaitResult" hidden tabindex="-1"></div>
+        <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+          <h4 style="font-size:1.05rem;margin-bottom:6px"><span data-i18n="promoTitle">Save this code</span></h4>
+          <p style="color:var(--grey)" data-i18n="promoBody">PASSAGE10 is worth 10% off your parcel once we're operational.</p>
+          <p class="promo-code-row"><code class="promo-code" dir="ltr">PASSAGE10</code><button type="button" class="btn secondary" id="promoCopyBtn"><span data-i18n="promoCopy">Copy code</span></button></p>
+        </div>
       </div>
     </div>
   </section>
@@ -6089,7 +6097,7 @@ Object.keys(PLAIN_I18N).forEach(function(lang){ Object.assign(I18N[lang], PLAIN_
 
 /* Waiting list copy (plain, short) */
 var WAIT_I18N = {
-en:{navWaitlist:"Waiting list",mWaitlist:"Wait list",joinWaitTitle:"Join the waiting list",swTitle:"Join the sender waiting list",swLede:"Leave your name and email — we'll email you once we're operational.",swSubmit:"Join the waiting list",swConfirmTitle:"You're on the list",swConfirmBody:"We'll email you once we're operational.",swRefLabel:"Your reference: {reference}",swTeaser:"Not sending a parcel yet? Leave your name and email and we'll email you once we're operational.",swTeaserLink:"Join the sender waiting list",
+en:{navWaitlist:"Waiting list",mWaitlist:"Wait list",joinWaitTitle:"Join the waiting list",swTitle:"Join the sender waiting list",swLede:"Leave your name and email — we'll email you once we're operational.",swSubmit:"Join the waiting list",swConfirmTitle:"You're on the list",swConfirmBody:"We'll email you once we're operational.",swRefLabel:"Your reference: {reference}",swTeaser:"Not sending a parcel yet? Leave your name and email and we'll email you once we're operational.",swTeaserLink:"Join the sender waiting list",promoTitle:"Save this code",promoBody:"PASSAGE10 is worth 10% off your parcel once we're operational.",promoCopy:"Copy code",promoCopied:"Code copied",swPromoNote:"Join the waiting list and save this code: PASSAGE10 — 10% off your parcel once we're operational.",
 joinWaitBig:"Join the waiting list — get your agency listed",
 subWaitlist:"Agencies: sign up. No ID upload yet",
 subWaitJump:"Goes to the short form on this page",
@@ -6120,7 +6128,7 @@ waitNote:"This only prepares a waiting-list summary you can copy or download —
 
 
 asstA_business:"You set your own price per kilo on any route. Agencies join the waiting list and sign up first — no ID upload yet; licence/CMR verification comes later by secure link. Here, the form only makes a summary."},
-fr:{navWaitlist:"Liste d’attente",mWaitlist:"Attente",joinWaitTitle:"Rejoindre la liste d’attente",swTitle:"Rejoindre la liste d’attente des expéditeurs",swLede:"Laissez votre nom et votre e-mail — nous vous écrirons dès que nous serons opérationnels.",swSubmit:"Rejoindre la liste d’attente",swConfirmTitle:"Vous êtes sur la liste",swConfirmBody:"Nous vous écrirons dès que nous serons opérationnels.",swRefLabel:"Votre référence : {reference}",swTeaser:"Pas encore de colis à envoyer ? Laissez votre nom et votre e-mail et nous vous écrirons dès que nous serons opérationnels.",swTeaserLink:"Rejoindre la liste d’attente des expéditeurs",
+fr:{navWaitlist:"Liste d’attente",mWaitlist:"Attente",joinWaitTitle:"Rejoindre la liste d’attente",swTitle:"Rejoindre la liste d’attente des expéditeurs",swLede:"Laissez votre nom et votre e-mail — nous vous écrirons dès que nous serons opérationnels.",swSubmit:"Rejoindre la liste d’attente",swConfirmTitle:"Vous êtes sur la liste",swConfirmBody:"Nous vous écrirons dès que nous serons opérationnels.",swRefLabel:"Votre référence : {reference}",swTeaser:"Pas encore de colis à envoyer ? Laissez votre nom et votre e-mail et nous vous écrirons dès que nous serons opérationnels.",swTeaserLink:"Rejoindre la liste d’attente des expéditeurs",promoTitle:"Gardez ce code",promoBody:"PASSAGE10 vaut 10 % de réduction sur votre colis dès que nous serons opérationnels.",promoCopy:"Copier le code",promoCopied:"Code copié",swPromoNote:"Rejoignez la liste d’attente et gardez ce code : PASSAGE10 — 10 % de réduction sur votre colis dès que nous serons opérationnels.",
 joinWaitBig:"Rejoindre la liste d’attente — faites référencer votre agence",
 subWaitlist:"Agences : inscrivez-vous. Aucun envoi d’identité pour l’instant",
 subWaitJump:"Va au formulaire court sur cette page",
@@ -6151,7 +6159,7 @@ waitNote:"Ceci prépare seulement un récapitulatif à copier ou télécharger �
 
 
 asstA_business:"Vous fixez votre prix au kilo sur tout trajet. Les agences rejoignent la liste d’attente et s’inscrivent d’abord — aucun envoi d’identité pour l’instant ; licence/CMR plus tard par lien sécurisé. Ici, le formulaire crée seulement un récapitulatif."},
-ar:{navWaitlist:"قائمة الانتظار",mWaitlist:"الانتظار",joinWaitTitle:"انضم إلى قائمة الانتظار",swTitle:"انضم إلى قائمة انتظار المُرسلين",swLede:"اترك اسمك وبريدك الإلكتروني — سنراسلك بالبريد الإلكتروني بمجرد أن نبدأ العمل.",swSubmit:"انضم إلى قائمة الانتظار",swConfirmTitle:"أنت على القائمة",swConfirmBody:"سنراسلك بالبريد الإلكتروني بمجرد أن نبدأ العمل.",swRefLabel:"مرجعك: {reference}",swTeaser:"ليس لديك طرد لإرساله بعد؟ اترك اسمك وبريدك الإلكتروني وسنراسلك بمجرد أن نبدأ العمل.",swTeaserLink:"انضم إلى قائمة انتظار المُرسلين",
+ar:{navWaitlist:"قائمة الانتظار",mWaitlist:"الانتظار",joinWaitTitle:"انضم إلى قائمة الانتظار",swTitle:"انضم إلى قائمة انتظار المُرسلين",swLede:"اترك اسمك وبريدك الإلكتروني — سنراسلك بالبريد الإلكتروني بمجرد أن نبدأ العمل.",swSubmit:"انضم إلى قائمة الانتظار",swConfirmTitle:"أنت على القائمة",swConfirmBody:"سنراسلك بالبريد الإلكتروني بمجرد أن نبدأ العمل.",swRefLabel:"مرجعك: {reference}",swTeaser:"ليس لديك طرد لإرساله بعد؟ اترك اسمك وبريدك الإلكتروني وسنراسلك بمجرد أن نبدأ العمل.",swTeaserLink:"انضم إلى قائمة انتظار المُرسلين",promoTitle:"احتفظ بهذا الرمز",promoBody:"PASSAGE10 يمنحك خصم 10% على طردك بمجرد أن نبدأ العمل.",promoCopy:"نسخ الرمز",promoCopied:"تم نسخ الرمز",swPromoNote:"انضم إلى قائمة الانتظار واحتفظ بهذا الرمز: PASSAGE10 — خصم 10% على طردك بمجرد أن نبدأ العمل.",
 joinWaitBig:"انضم إلى قائمة الانتظار — أدرج وكالتك",
 subWaitlist:"للوكالات: سجّلوا. لا رفع هوية بعد",
 subWaitJump:"يذهب إلى النموذج القصير في هذه الصفحة",
@@ -12463,7 +12471,7 @@ function submitSenderWait(e){
     senderWaitSending=false; updateSenderWaitSubmit();
     $("senderWaitForm").hidden=true;
     var box=$("senderWaitResult"); box.hidden=false; box.className="native-result success"; box.setAttribute("role","status"); box.setAttribute("tabindex","-1");
-    box.innerHTML="<h3>"+esc(t("swConfirmTitle"))+"</h3><p>"+esc(t("swConfirmBody"))+"</p><p><strong>"+esc(tpl(t("swRefLabel"),{reference:ref}))+"</strong></p>";
+    box.innerHTML="<h3>"+esc(t("swConfirmTitle"))+"</h3><p>"+esc(t("swConfirmBody"))+"</p><p><strong>"+esc(tpl(t("swRefLabel"),{reference:ref}))+"</strong></p><p>"+esc(t("promoBody"))+"</p>";
     box.focus();
   }).catch(function(){
     senderWaitSending=false; updateSenderWaitSubmit();
@@ -12481,6 +12489,10 @@ function initNativeForms(){
   $("quoteNativeForm").addEventListener("submit",submitQuoteNative);
   $("signupNativeForm").addEventListener("submit",submitSignupNative);
   if($("senderWaitForm")) $("senderWaitForm").addEventListener("submit",submitSenderWait);
+  if($("promoCopyBtn")) $("promoCopyBtn").addEventListener("click",function(){
+    if(navigator.clipboard) navigator.clipboard.writeText("PASSAGE10").then(function(){toast(t("promoCopied"))});
+    else toast(t("promoCopied"));
+  });
   if($("opMinimalForm")) $("opMinimalForm").addEventListener("submit",submitOpMinimalSignup);
   if($("mTravLink")) $("mTravLink").addEventListener("click",function(){ opShowWizard("traveller"); });
   if($("mSendLink")) $("mSendLink").addEventListener("click",function(){ opShowWizard("sender"); });
